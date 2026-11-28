@@ -95,8 +95,10 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
 │                             Hero = house wash time-lapse (images/landing/quote/hero-house-wash-timelapse.mp4, from Video Editing
 │                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
-│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Before/afters slide in one
-│                             at a time on scroll (.q-reveal); no "How it works" section (Zach, 2026-11-28).
+│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards show a still and
+│                             play a short "working -> clean" clip (svc-*.mp4) on hover, or when centred on screen on phones. Every
+│                             clip must end on the clean result (Zach). Before/afters = one-at-a-time slider (arrows, dots, auto 5 s).
+│                             No gutter footage exists yet, so that card is a photo only. No "How it works" section (Zach, 2026-11-28).
 ├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
 │                               contents: Claude Design ".dc.html" files, image-slot.js, support.js, uploads/, screenshots/) that the
 │                               lp/ pages were originally built from. It's an archive/source folder, not deployed anywhere. To change

@@ -74,7 +74,15 @@
         /* services */
         .q-svc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
         .q-svc { display: flex; gap: 14px; width: 100%; background: #fff; border: 1px solid rgba(46,79,102,0.14); border-radius: 14px; overflow: hidden; }
-        .q-svc img, .q-svc video { width: 112px; height: auto; flex: none; object-fit: cover; align-self: stretch; background: #1c2a33; }
+        .q-svc > img, .q-svc-media { width: 112px; flex: none; align-self: stretch; background: #1c2a33; }
+        .q-svc > img { height: auto; object-fit: cover; }
+        .q-svc-media { position: relative; overflow: hidden; }
+        .q-svc-media img, .q-svc-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .q-svc-media img { z-index: 1; transition: opacity 0.35s ease; }
+        .q-svc-media.is-playing img { opacity: 0; }
+        .q-play { position: absolute; z-index: 2; left: 6px; bottom: 6px; display: flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 50px; background: rgba(28,42,51,0.8); color: #fff; font-size: 0.7rem; font-weight: 700; pointer-events: none; transition: opacity 0.3s ease; }
+        .q-play::before { content: ''; width: 0; height: 0; border-left: 7px solid #fff; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+        .q-svc-media.is-playing .q-play { opacity: 0; }
         .q-svc-body { padding: 14px 14px 14px 0; }
         .q-svc h3 { font-family: 'Bevan', serif; font-weight: 400; font-size: 1.1rem; line-height: 1.2; color: #2E4F66; margin: 0 0 0.35rem; }
         .q-svc ul { list-style: none; margin: 0; padding: 0; }
@@ -84,21 +92,25 @@
         .q-svc li strong { color: #1c2a33; }
 
         /* before / after */
-        .q-ba-grid { display: flex; flex-direction: column; gap: 44px; max-width: 560px; margin: 0 auto; }
-        .q-work { margin: 0 auto; width: 78%; max-width: 380px; background: #1c2a33; padding: 4px; border-radius: 14px; }
-        .q-work video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #1c2a33; }
-        .q-work figcaption { color: #dbe6ee; font-size: 0.8rem; padding: 4px 6px; }
-        /* slide-in: only when JS is on (html.q-js), so no-JS visitors still see everything */
-        .q-js .q-reveal { opacity: 0; transform: translateX(-48px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .q-js .q-reveal.from-right { transform: translateX(48px); }
-        .q-js .q-reveal.is-in { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .q-js .q-reveal, .q-js .q-reveal.from-right { transform: none; transition: opacity 0.4s ease; } }
+        .q-ba-wrap { position: relative; max-width: 520px; margin: 0 auto; }
+        .q-ba-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 14px; }
+        .q-ba-track::-webkit-scrollbar { display: none; }
         .q-ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #1c2a33; padding: 4px; border-radius: 14px; margin: 0; }
         .q-ba-pair figure { position: relative; margin: 0; overflow: hidden; border-radius: 10px; aspect-ratio: 3 / 4; }
         .q-ba-pair img { width: 100%; height: 100%; object-fit: cover; }
         .q-ba-tag { position: absolute; top: 8px; left: 8px; font-family: 'Bevan', serif; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; padding: 4px 11px; border-radius: 20px; background: rgba(28,42,51,0.88); }
         .q-ba-tag.after { background: #c24a12; }
         .q-ba-cap { grid-column: 1 / -1; color: #dbe6ee; font-size: 0.8rem; padding: 4px 6px 4px; margin: 0; }
+        .q-ba-track .q-ba-pair { flex: 0 0 100%; scroll-snap-align: start; }
+        .q-ba-arrow { position: absolute; top: 42%; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: rgba(28,42,51,0.82); color: #fff; font-size: 1.3rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+        .q-ba-arrow:hover { background: #E85D04; }
+        .q-ba-prev { left: -10px; }
+        .q-ba-next { right: -10px; }
+        .q-ba-dots { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+        .q-ba-dots button { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .q-ba-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #b9c6cf; }
+        .q-ba-dots button[aria-current="true"]::before { background: #E85D04; }
+        @media (prefers-reduced-motion: reduce) { .q-ba-track { scroll-behavior: auto; } }
 
         /* reviews */
         .q-rev-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -162,9 +174,10 @@
             .q-logo { height: 58px; }
             .q-brand-name { font-size: 1.5rem; }
             .q-svc { width: calc(33.333% - 11px); flex-direction: column; gap: 0; }
-            .q-svc img, .q-svc video { width: 100%; height: 190px; align-self: auto; }
+            .q-svc > img, .q-svc-media { width: 100%; height: 190px; align-self: auto; }
             .q-svc-body { padding: 16px; }
-            .q-ba-grid { gap: 64px; }
+            .q-ba-prev { left: -60px; }
+            .q-ba-next { right: -60px; }
             .q-rev-grid { grid-template-columns: repeat(3, 1fr); }
             .q-section { padding: 60px 0; }
         }
@@ -433,7 +446,7 @@ oaiq('init', {
                 <p class="q-lead">Pick as many as you want. We'll quote them together and do it all in <strong>one visit</strong>.</p>
                 <div class="q-svc-grid">
                     <article class="q-svc">
-                        <video style="object-position:center 22%" data-src="/images/landing/quote/house-wash-spray.mp4" poster="/images/landing/quote/house-wash-spray.webp" width="480" height="640" autoplay loop muted playsinline preload="none" aria-label="Our crew soft washing white vinyl siding around a bay window"></video>
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-house.mp4"><img src="/images/landing/quote/svc-house.webp" width="600" height="800" loading="lazy" alt="Our crew soft washing the stained siding on a two-story house"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>House washing</h3>
                             <ul>
@@ -444,7 +457,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <img src="/images/landing/quote/concrete-clean-vs-dirty.webp" style="object-position:center 62%" width="600" height="800" loading="lazy" alt="A concrete patio mid-clean, the washed strip bright next to the dirty side">
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-concrete.mp4"><img src="/images/landing/quote/concrete-clean-vs-dirty.webp" style="object-position:center 62%" width="600" height="800" loading="lazy" alt="A concrete patio mid-clean, the washed strip bright next to the dirty side"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Driveways and concrete</h3>
                             <ul>
@@ -455,7 +468,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <img src="/images/landing/quote/deck-clean-vs-dirty.webp" width="600" height="800" loading="lazy" alt="A wood deck mid-clean, the washed boards bright next to boards still green with algae">
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-deck.mp4"><img src="/images/landing/quote/deck-clean-vs-dirty.webp" width="600" height="800" loading="lazy" alt="A wood deck mid-clean, the washed boards bright next to boards still green with algae"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Decks and wood</h3>
                             <ul>
@@ -466,7 +479,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <img src="/images/landing/roof-washing/roof-algae-streaks.webp" width="407" height="542" loading="lazy" alt="Asphalt shingle roof with dark algae streaks">
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-roof.mp4"><img src="/images/landing/quote/svc-roof.webp" style="object-position:center 30%" width="600" height="800" loading="lazy" alt="A crew member soft washing a streaked shingle roof"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Roof cleaning</h3>
                             <ul>
@@ -477,7 +490,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <img src="/images/landing/quote/window-squeegee-soap.webp" width="596" height="800" loading="lazy" alt="A crew member pulling a squeegee through soap on a window, the clean glass showing a pool outside">
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-window.mp4"><img src="/images/landing/quote/window-squeegee-soap.webp" width="600" height="800" loading="lazy" alt="A crew member pulling a squeegee through soap on a window, the clean glass showing a pool outside"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Window cleaning</h3>
                             <ul>
@@ -505,30 +518,33 @@ oaiq('init', {
         <section class="q-section" aria-labelledby="ba-heading" style="padding-top:8px">
             <div class="q-wrap">
                 <h2 id="ba-heading" class="q-h2">Before and after</h2>
-                <p class="q-lead">Real jobs in Eastern NC. Keep scrolling to see a few, plus the crew at work.</p>
-                <div class="q-ba-grid">
-                    <div class="q-ba-pair q-reveal">
-                        <figure><img src="/images/landing/pressure-washing/before-2.webp" width="449" height="598" loading="lazy" alt="House siding before soft washing, stained with algae and grime"><span class="q-ba-tag">Before</span></figure>
-                        <figure><img src="/images/landing/pressure-washing/after-2.webp" width="449" height="598" loading="lazy" alt="Same house siding after soft washing, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
-                        <p class="q-ba-cap">House washing</p>
+                <p class="q-lead">Real jobs in Eastern NC, same spot, same day.</p>
+                <div class="q-ba-wrap" role="region" aria-roledescription="carousel" aria-label="Before and after photos">
+                    <button type="button" class="q-ba-arrow q-ba-prev" aria-label="Previous photo">&#8249;</button>
+                    <div class="q-ba-track" id="qBaTrack" tabindex="0">
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/pressure-washing/before-2.webp" width="449" height="598" loading="lazy" alt="House siding before soft washing, stained with algae and grime"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/pressure-washing/after-2.webp" width="449" height="598" loading="lazy" alt="Same house siding after soft washing, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">House washing</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/surface-cleaning/driveway-before.webp" width="407" height="542" loading="lazy" alt="Concrete driveway before surface cleaning, covered in dark dirt and algae stains"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/surface-cleaning/driveway-after.webp" width="407" height="542" loading="lazy" alt="Same concrete driveway after surface cleaning, restored to a bright, uniform finish"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Driveway</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/soft-washing/before-1.webp" width="407" height="542" loading="lazy" alt="Vinyl fence gate before soft washing, covered in algae and black grime"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/soft-washing/after-1.webp" width="407" height="542" loading="lazy" alt="Same vinyl fence gate after soft washing, restored to a bright white finish"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Fence gate</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/surface-cleaning/steps-before.webp" width="406" height="542" loading="lazy" alt="Brick porch steps before surface cleaning, covered in dirt and grime"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/surface-cleaning/steps-after.webp" width="406" height="542" loading="lazy" alt="Same brick porch steps after surface cleaning, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Porch steps</p>
+                        </div>
                     </div>
-                    <div class="q-ba-pair q-reveal from-right">
-                        <figure><img src="/images/landing/surface-cleaning/driveway-before.webp" width="407" height="542" loading="lazy" alt="Concrete driveway before surface cleaning, covered in dark dirt and algae stains"><span class="q-ba-tag">Before</span></figure>
-                        <figure><img src="/images/landing/surface-cleaning/driveway-after.webp" width="407" height="542" loading="lazy" alt="Same concrete driveway after surface cleaning, restored to a bright, uniform finish"><span class="q-ba-tag after">After</span></figure>
-                        <p class="q-ba-cap">Driveway</p>
-                    </div>
-                    <figure class="q-work q-reveal"><video data-src="/images/landing/quote/deck-wash-spray.mp4" poster="/images/landing/quote/deck-wash-spray.webp" width="600" height="800" autoplay loop muted playsinline preload="none" aria-label="Our crew washing algae off a wood deck"></video><figcaption>Deck cleaning, on the job</figcaption></figure>
-                    <div class="q-ba-pair q-reveal from-right">
-                        <figure><img src="/images/landing/soft-washing/before-1.webp" width="407" height="542" loading="lazy" alt="Vinyl fence gate before soft washing, covered in algae and black grime"><span class="q-ba-tag">Before</span></figure>
-                        <figure><img src="/images/landing/soft-washing/after-1.webp" width="407" height="542" loading="lazy" alt="Same vinyl fence gate after soft washing, restored to a bright white finish"><span class="q-ba-tag after">After</span></figure>
-                        <p class="q-ba-cap">Fence gate</p>
-                    </div>
-                    <figure class="q-work q-reveal"><video data-src="/images/landing/quote/water-fed-pole.mp4" poster="/images/landing/quote/water-fed-pole.webp" width="600" height="800" autoplay loop muted playsinline preload="none" aria-label="Our crew cleaning an arched window on a stone house with a water-fed pole"></video><figcaption>Water-fed pole on the outside windows</figcaption></figure>
-                    <div class="q-ba-pair q-reveal from-right">
-                        <figure><img src="/images/landing/surface-cleaning/steps-before.webp" width="406" height="542" loading="lazy" alt="Brick porch steps before surface cleaning, covered in dirt and grime"><span class="q-ba-tag">Before</span></figure>
-                        <figure><img src="/images/landing/surface-cleaning/steps-after.webp" width="406" height="542" loading="lazy" alt="Same brick porch steps after surface cleaning, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
-                        <p class="q-ba-cap">Porch steps</p>
-                    </div>
+                    <button type="button" class="q-ba-arrow q-ba-next" aria-label="Next photo">&#8250;</button>
+                    <div class="q-ba-dots" id="qBaDots"></div>
                 </div>
             </div>
         </section>
@@ -636,21 +652,83 @@ function initAutocomplete() {
     })();
     </script>
     <script>
-    // Before/after pairs and crew clips slide in one at a time as you scroll down.
+    // Service cards: still photo by default; the clip plays on hover (computers) or when the card is centred on screen (phones).
     (function () {
         try {
-            var items = [].slice.call(document.querySelectorAll('.q-reveal'));
-            if (!items.length || !('IntersectionObserver' in window)) return;
-            document.documentElement.classList.add('q-js');
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+            var cards = [].slice.call(document.querySelectorAll('.q-svc-media[data-svc-video]'));
+            if (!cards.length) return;
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            function play(m) {
+                var v = m.querySelector('video');
+                if (!v.getAttribute('src')) { v.src = m.getAttribute('data-svc-video'); }
+                var p = v.play();
+                if (p && p.then) { p.then(function () { m.classList.add('is-playing'); }).catch(function () {}); }
+                else { m.classList.add('is-playing'); }
+            }
+            function stop(m) {
+                var v = m.querySelector('video');
+                m.classList.remove('is-playing');
+                if (!v.paused) { v.pause(); }
+                try { v.currentTime = 0; } catch (e) {}
+            }
+            if (reduce) { return; }
+            if (hover) {
+                cards.forEach(function (m) {
+                    var card = m.closest('.q-svc') || m;
+                    card.addEventListener('mouseenter', function () { play(m); });
+                    card.addEventListener('mouseleave', function () { stop(m); });
                 });
-            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-            items.forEach(function (el) { io.observe(el); });
-        } catch (e) {
-            [].forEach.call(document.querySelectorAll('.q-reveal'), function (el) { el.classList.add('is-in'); });
-        }
+                return;
+            }
+            if (!('IntersectionObserver' in window)) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); } else { stop(e.target); } });
+            }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+            cards.forEach(function (m) { io.observe(m); });
+        } catch (e) { /* photos simply stay as photos */ }
+    })();
+
+    // Before/after slider: arrows, swipe, dots; moves on its own every 5 s until someone touches it.
+    (function () {
+        try {
+            var track = document.getElementById('qBaTrack');
+            var dotsBox = document.getElementById('qBaDots');
+            if (!track) return;
+            var slides = [].slice.call(track.children);
+            var wrap = track.parentNode;
+            var prev = wrap.querySelector('.q-ba-prev'), next = wrap.querySelector('.q-ba-next');
+            var dots = slides.map(function (sl, i) {
+                var b = document.createElement('button');
+                b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + slides.length);
+                b.addEventListener('click', function () { userTook(); go(i); });
+                dotsBox.appendChild(b); return b;
+            });
+            function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+            function mark() { var c = current(); dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); }); }
+            function go(i) { var n = slides.length; i = (i + n) % n; track.scrollTo({ left: i * track.clientWidth }); }
+            var timer = null, stopped = false, paused = false;
+            function tick() { if (!stopped && !paused && !document.hidden) { go(current() + 1); } }
+            function userTook() { stopped = true; if (timer) { clearInterval(timer); timer = null; } }
+            prev.addEventListener('click', function () { userTook(); go(current() - 1); });
+            next.addEventListener('click', function () { userTook(); go(current() + 1); });
+            track.addEventListener('touchstart', userTook, { passive: true });
+            track.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') { userTook(); go(current() + 1); e.preventDefault(); }
+                if (e.key === 'ArrowLeft') { userTook(); go(current() - 1); e.preventDefault(); }
+            });
+            wrap.addEventListener('mouseenter', function () { paused = true; });
+            wrap.addEventListener('mouseleave', function () { paused = false; });
+            var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+            mark();
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduce && 'IntersectionObserver' in window) {
+                new IntersectionObserver(function (en) {
+                    if (en[0].isIntersecting && !timer && !stopped) { timer = setInterval(tick, 5000); }
+                    else if (!en[0].isIntersecting && timer) { clearInterval(timer); timer = null; }
+                }, { threshold: 0.5 }).observe(track);
+            }
+        } catch (e) { /* slider still swipes and scrolls without JS */ }
     })();
     </script>
     <script src="/js/lazy-video.js" defer></script><script src="/js/analytics-config.js" defer></script>
