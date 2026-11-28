@@ -51,6 +51,32 @@ function ccbValidateSection(section) {
     if (has('input[name="services"]') && !document.querySelectorAll('input[name="services"]:checked').length) { ccbStepError(section, 'Please select at least one service.'); return false; }
     return true;
 }
+// After Next/Back, bring the top of the form (progress bar included) back on
+// screen just under the sticky header. Without this, on a phone the new step
+// opened below the visitor and they had to scroll up (ticket 1edc2058,
+// 2026-11-22). Only called from Next/Back, never on page load. Never blocks.
+function ccbScrollFormIntoView() {
+    try {
+        var top = document.querySelector('#leadForm .form-progress') ||
+            document.querySelector('.form-progress') ||
+            document.getElementById('leadForm');
+        if (!top || !top.getBoundingClientRect) return;
+        var header = document.querySelector('.header');
+        var headerH = header ? header.getBoundingClientRect().height : 0;
+        var gap = 12;
+        var rectTop = top.getBoundingClientRect().top;
+        // Already fully visible below the header: leave the page where it is.
+        if (rectTop >= headerH && rectTop <= window.innerHeight - 40) return;
+        var y = window.pageYOffset + rectTop - headerH - gap;
+        if (y < 0) y = 0;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+            window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+        } catch (e2) {
+            window.scrollTo(0, y);
+        }
+    } catch (e) { /* never block the form */ }
+}
 function ccbShowStep(target) {
     var sections = ccbFormSections();
     var steps = document.querySelectorAll('.form-progress-step');
@@ -66,6 +92,7 @@ function ccbShowStep(target) {
     }
     var card = document.getElementById('hero-quote-form');
     if (card) card.scrollTop = 0;
+    ccbScrollFormIntoView();
     // Tell analytics (js/analytics-config.js) which step is showing.
     try { document.dispatchEvent(new CustomEvent('ccb:form-step', { detail: { step: target } })); } catch (e) { /* never block the form */ }
 }

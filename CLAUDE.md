@@ -86,7 +86,13 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   ├── roof-washing/index.html
 │   ├── gutter-cleaning/index.html
 │   ├── brand-awareness/index.html
-│   └── window-cleaning/index.html   ← added 2026-09-20
+│   ├── window-cleaning/index.html   ← added 2026-09-20
+│   └── quote/index.html   ← added 2026-11-28: ONE general page for ALL Meta ads (every service; Meta visitors usually want
+│                             several things cleaned). Unlike the other lp/ pages it uses the SHARED 3-step #leadForm copied
+│                             byte-for-byte from index.html (only data-form-source="landing_page" differs) + js/quote-form.js,
+│                             same head tracking/pixels as index.html. Logo-only header, no nav, no internal links, footer =
+│                             phone + Privacy/Terms only (no "My account", Zach's call). No prices. noindex, not in sitemap.
+│                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
 ├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
 │                               contents: Claude Design ".dc.html" files, image-slot.js, support.js, uploads/, screenshots/) that the
 │                               lp/ pages were originally built from. It's an archive/source folder, not deployed anywhere. To change
