@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Free Exterior Cleaning Quote | Carolina Cleaning Boys, Greenville NC</title>
-    <meta name="description" content="Get a free quote for house washing, driveways, roofs, windows and gutters. Carolina Cleaning Boys, Greenville NC. We reply within 12 hours.">
+    <meta name="description" content="Get a free quote for house washing, driveways, decks, roofs, windows and gutters. Carolina Cleaning Boys, Greenville NC. We reply within 12 hours.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="facebook-domain-verification" content="mcpc1rubjxw8fpxpry9wfr1wie9icn" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -74,13 +74,25 @@
         /* services */
         .q-svc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
         .q-svc { display: flex; gap: 14px; width: 100%; background: #fff; border: 1px solid rgba(46,79,102,0.14); border-radius: 14px; overflow: hidden; }
-        .q-svc img { width: 112px; height: auto; flex: none; object-fit: cover; align-self: stretch; }
+        .q-svc img, .q-svc video { width: 112px; height: auto; flex: none; object-fit: cover; align-self: stretch; background: #1c2a33; }
         .q-svc-body { padding: 14px 14px 14px 0; }
         .q-svc h3 { font-family: 'Bevan', serif; font-weight: 400; font-size: 1.1rem; line-height: 1.2; color: #2E4F66; margin: 0 0 0.35rem; }
-        .q-svc p { font-size: 0.92rem; line-height: 1.5; color: #42525c; margin: 0; }
+        .q-svc ul { list-style: none; margin: 0; padding: 0; }
+        .q-svc li { position: relative; padding-left: 18px; font-size: 0.92rem; line-height: 1.45; color: #42525c; margin-bottom: 5px; }
+        .q-svc li:last-child { margin-bottom: 0; }
+        .q-svc li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: #E85D04; }
+        .q-svc li strong { color: #1c2a33; }
 
         /* before / after */
-        .q-ba-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .q-ba-grid { display: flex; flex-direction: column; gap: 44px; max-width: 560px; margin: 0 auto; }
+        .q-work { margin: 0 auto; width: 78%; max-width: 380px; background: #1c2a33; padding: 4px; border-radius: 14px; }
+        .q-work video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #1c2a33; }
+        .q-work figcaption { color: #dbe6ee; font-size: 0.8rem; padding: 4px 6px; }
+        /* slide-in: only when JS is on (html.q-js), so no-JS visitors still see everything */
+        .q-js .q-reveal { opacity: 0; transform: translateX(-48px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .q-js .q-reveal.from-right { transform: translateX(48px); }
+        .q-js .q-reveal.is-in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .q-js .q-reveal, .q-js .q-reveal.from-right { transform: none; transition: opacity 0.4s ease; } }
         .q-ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #1c2a33; padding: 4px; border-radius: 14px; margin: 0; }
         .q-ba-pair figure { position: relative; margin: 0; overflow: hidden; border-radius: 10px; aspect-ratio: 3 / 4; }
         .q-ba-pair img { width: 100%; height: 100%; object-fit: cover; }
@@ -103,13 +115,6 @@
         @media (prefers-reduced-motion: reduce) { .q-marquee { overflow-x: auto; } .q-marquee-track { animation: none; } }
         .q-rev-link { text-align: center; margin: 14px 0 0; }
         .q-rev-link a { color: #2E4F66; font-weight: 700; text-decoration: underline; display: inline-block; padding: 10px; }
-
-        /* steps */
-        .q-steps { display: grid; grid-template-columns: 1fr; gap: 14px; list-style: none; margin: 0; padding: 0; }
-        .q-step { background: #fff; border: 1px solid rgba(46,79,102,0.14); border-radius: 14px; padding: 18px; display: flex; gap: 14px; align-items: flex-start; }
-        .q-step-num { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #2E4F66; color: #fff; font-family: 'Bevan', serif; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-        .q-step h3 { font-family: 'Bevan', serif; font-weight: 400; font-size: 1.05rem; color: #1c2a33; margin: 0 0 0.25rem; }
-        .q-step p { margin: 0; font-size: 0.92rem; color: #42525c; line-height: 1.5; }
 
         /* area */
         .q-area { background: #2E4F66; color: #e8eef3; text-align: center; padding: 32px 0; }
@@ -157,11 +162,10 @@
             .q-logo { height: 58px; }
             .q-brand-name { font-size: 1.5rem; }
             .q-svc { width: calc(33.333% - 11px); flex-direction: column; gap: 0; }
-            .q-svc img { width: 100%; height: 190px; align-self: auto; }
+            .q-svc img, .q-svc video { width: 100%; height: 190px; align-self: auto; }
             .q-svc-body { padding: 16px; }
-            .q-ba-grid { grid-template-columns: 1fr 1fr; }
+            .q-ba-grid { gap: 64px; }
             .q-rev-grid { grid-template-columns: repeat(3, 1fr); }
-            .q-steps { grid-template-columns: repeat(3, 1fr); }
             .q-section { padding: 60px 0; }
         }
     </style>
@@ -259,7 +263,7 @@ oaiq('init', {
     } catch(e) {}
 })();
 </script>
-    <link rel="preload" as="image" href="/images/work/soft-washing/house-wash-timelapse-start.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/images/landing/quote/hero-house-wash-timelapse-start.webp" fetchpriority="high">
 </head>
 <body>
     <a href="#hero-quote-form" class="skip-link">Skip to the quote form</a>
@@ -276,13 +280,13 @@ oaiq('init', {
                 <div class="q-hero-copy">
                     <h1 id="hero-heading">Get your free quote within 12 hours.</h1>
                     <p class="q-hero-sub">Fill out the short form and tell us what needs cleaning. We'll send your quote by text or email. No pressure, no obligation.</p>
-                    <p class="q-hero-services">House washing, driveways and concrete, roofs, windows and gutters.</p>
+                    <p class="q-hero-services">House washing, driveways and concrete, decks, roofs, windows and gutters.</p>
                     <ul class="q-trust">
                         <li><span class="q-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><span data-review-count>258</span> five-star reviews</span></li>
                         <li>Student-owned, Greenville NC</li>
                         <li>Licensed &amp; insured</li>
                     </ul>
-                    <div class="q-hero-media"><video class="q-hero-video" data-src="/images/work/soft-washing/house-wash-timelapse.mp4" poster="/images/work/soft-washing/house-wash-timelapse-start.webp" width="540" height="960" autoplay loop muted playsinline preload="none" aria-label="Time-lapse of one of our house washes, dirty to clean"></video><p class="q-media-cap">One of our house washes, start to finish</p></div>
+                    <div class="q-hero-media"><video class="q-hero-video" data-src="/images/landing/quote/hero-house-wash-timelapse.mp4" poster="/images/landing/quote/hero-house-wash-timelapse-start.webp" width="640" height="1136" autoplay loop muted playsinline preload="none" aria-label="Time-lapse of our crew soft washing a two-story house, green to clean"></video><p class="q-media-cap">One of our house washes, start to finish</p></div>
                 </div>
 
                 <div class="hero-form-card" id="hero-quote-form">
@@ -426,41 +430,72 @@ oaiq('init', {
         <section class="q-section" aria-labelledby="svc-heading">
             <div class="q-wrap">
                 <h2 id="svc-heading" class="q-h2">Everything outside, one crew</h2>
-                <p class="q-lead">Most people who fill out the form want more than one thing cleaned. Check as many as you like and we'll quote them together, in one visit.</p>
+                <p class="q-lead">Pick as many as you want. We'll quote them together and do it all in <strong>one visit</strong>.</p>
                 <div class="q-svc-grid">
                     <article class="q-svc">
-                        <img src="/images/landing/quote/house-wash-crew-deck.webp" width="600" height="800" loading="lazy" alt="Two Carolina Cleaning Boys crew members soft washing the back of a white two-story house from the deck">
+                        <video style="object-position:center 22%" data-src="/images/landing/quote/house-wash-spray.mp4" poster="/images/landing/quote/house-wash-spray.webp" width="480" height="640" autoplay loop muted playsinline preload="none" aria-label="Our crew soft washing white vinyl siding around a bay window"></video>
                         <div class="q-svc-body">
                             <h3>House washing</h3>
-                            <p>A low-pressure soft wash that kills algae, mold and mildew at the root. Safe for vinyl siding, brick and painted surfaces.</p>
+                            <ul>
+                                <li><strong>Low-pressure soft wash</strong></li>
+                                <li>Kills <strong>algae, mold and mildew</strong> at the root</li>
+                                <li>Safe on <strong>vinyl, brick and paint</strong></li>
+                            </ul>
                         </div>
                     </article>
                     <article class="q-svc">
                         <img src="/images/landing/quote/concrete-clean-vs-dirty.webp" style="object-position:center 62%" width="600" height="800" loading="lazy" alt="A concrete patio mid-clean, the washed strip bright next to the dirty side">
                         <div class="q-svc-body">
                             <h3>Driveways and concrete</h3>
-                            <p>Driveways, sidewalks, patios and pool decks. We clean the surface evenly, then treat it so the algae doesn't come right back.</p>
+                            <ul>
+                                <li><strong>Driveways, sidewalks, patios</strong> and pool decks</li>
+                                <li>An <strong>even, streak-free</strong> finish</li>
+                                <li>Treated so algae <strong>doesn't come right back</strong></li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="q-svc">
+                        <img src="/images/landing/quote/deck-clean-vs-dirty.webp" width="600" height="800" loading="lazy" alt="A wood deck mid-clean, the washed boards bright next to boards still green with algae">
+                        <div class="q-svc-body">
+                            <h3>Decks and wood</h3>
+                            <ul>
+                                <li><strong>Decks, fences, railings</strong> and steps</li>
+                                <li>Lifts the <strong>green and black growth</strong> off the boards</li>
+                                <li>Looks <strong>like new wood</strong> again</li>
+                            </ul>
                         </div>
                     </article>
                     <article class="q-svc">
                         <img src="/images/landing/roof-washing/roof-algae-streaks.webp" width="407" height="542" loading="lazy" alt="Asphalt shingle roof with dark algae streaks">
                         <div class="q-svc-body">
                             <h3>Roof cleaning</h3>
-                            <p>A soft wash that removes black streaks, algae and moss without hurting your shingles. No high pressure on a roof, ever.</p>
+                            <ul>
+                                <li><strong>Soft wash only</strong>, never high pressure</li>
+                                <li>Removes <strong>black streaks, algae and moss</strong></li>
+                                <li><strong>Safe for your shingles</strong></li>
+                            </ul>
                         </div>
                     </article>
                     <article class="q-svc">
                         <img src="/images/landing/quote/window-squeegee-soap.webp" width="596" height="800" loading="lazy" alt="A crew member pulling a squeegee through soap on a window, the clean glass showing a pool outside">
                         <div class="q-svc-body">
                             <h3>Window cleaning</h3>
-                            <p>Washed by hand with a mop and squeegee, and a water-fed pole for the high ones. Screens and inside glass are available too.</p>
+                            <ul>
+                                <li><strong>Water-fed pole</strong> on every outside window, <strong>sill and trim</strong></li>
+                                <li><strong>Mop and squeegee</strong> on the inside glass</li>
+                                <li><strong>Screens</strong> cleaned too, if you want them</li>
+                            </ul>
                         </div>
                     </article>
                     <article class="q-svc">
                         <img src="/images/landing/gutter-cleaning/gutter-debris-before.webp" width="407" height="542" loading="lazy" alt="A gutter run packed with debris before cleaning">
                         <div class="q-svc-body">
                             <h3>Gutter cleaning</h3>
-                            <p>We clear the gutters and downspouts, remove the debris and clean up the ground, so water flows the way it should.</p>
+                            <ul>
+                                <li>Gutters and <strong>downspouts cleared</strong></li>
+                                <li>Debris removed and the <strong>ground cleaned up</strong></li>
+                                <li>Water <strong>flows the way it should</strong></li>
+                            </ul>
                         </div>
                     </article>
                 </div>
@@ -470,24 +505,26 @@ oaiq('init', {
         <section class="q-section" aria-labelledby="ba-heading" style="padding-top:8px">
             <div class="q-wrap">
                 <h2 id="ba-heading" class="q-h2">Before and after</h2>
-                <p class="q-lead">Real jobs in Eastern NC, same spot, same day.</p>
+                <p class="q-lead">Real jobs in Eastern NC. Keep scrolling to see a few, plus the crew at work.</p>
                 <div class="q-ba-grid">
-                    <div class="q-ba-pair">
+                    <div class="q-ba-pair q-reveal">
                         <figure><img src="/images/landing/pressure-washing/before-2.webp" width="449" height="598" loading="lazy" alt="House siding before soft washing, stained with algae and grime"><span class="q-ba-tag">Before</span></figure>
                         <figure><img src="/images/landing/pressure-washing/after-2.webp" width="449" height="598" loading="lazy" alt="Same house siding after soft washing, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
                         <p class="q-ba-cap">House washing</p>
                     </div>
-                    <div class="q-ba-pair">
+                    <div class="q-ba-pair q-reveal from-right">
                         <figure><img src="/images/landing/surface-cleaning/driveway-before.webp" width="407" height="542" loading="lazy" alt="Concrete driveway before surface cleaning, covered in dark dirt and algae stains"><span class="q-ba-tag">Before</span></figure>
                         <figure><img src="/images/landing/surface-cleaning/driveway-after.webp" width="407" height="542" loading="lazy" alt="Same concrete driveway after surface cleaning, restored to a bright, uniform finish"><span class="q-ba-tag after">After</span></figure>
                         <p class="q-ba-cap">Driveway</p>
                     </div>
-                    <div class="q-ba-pair">
+                    <figure class="q-work q-reveal"><video data-src="/images/landing/quote/deck-wash-spray.mp4" poster="/images/landing/quote/deck-wash-spray.webp" width="600" height="800" autoplay loop muted playsinline preload="none" aria-label="Our crew washing algae off a wood deck"></video><figcaption>Deck cleaning, on the job</figcaption></figure>
+                    <div class="q-ba-pair q-reveal from-right">
                         <figure><img src="/images/landing/soft-washing/before-1.webp" width="407" height="542" loading="lazy" alt="Vinyl fence gate before soft washing, covered in algae and black grime"><span class="q-ba-tag">Before</span></figure>
                         <figure><img src="/images/landing/soft-washing/after-1.webp" width="407" height="542" loading="lazy" alt="Same vinyl fence gate after soft washing, restored to a bright white finish"><span class="q-ba-tag after">After</span></figure>
                         <p class="q-ba-cap">Fence gate</p>
                     </div>
-                    <div class="q-ba-pair">
+                    <figure class="q-work q-reveal"><video data-src="/images/landing/quote/water-fed-pole.mp4" poster="/images/landing/quote/water-fed-pole.webp" width="600" height="800" autoplay loop muted playsinline preload="none" aria-label="Our crew cleaning an arched window on a stone house with a water-fed pole"></video><figcaption>Water-fed pole on the outside windows</figcaption></figure>
+                    <div class="q-ba-pair q-reveal from-right">
                         <figure><img src="/images/landing/surface-cleaning/steps-before.webp" width="406" height="542" loading="lazy" alt="Brick porch steps before surface cleaning, covered in dirt and grime"><span class="q-ba-tag">Before</span></figure>
                         <figure><img src="/images/landing/surface-cleaning/steps-after.webp" width="406" height="542" loading="lazy" alt="Same brick porch steps after surface cleaning, restored to a bright, clean finish"><span class="q-ba-tag after">After</span></figure>
                         <p class="q-ba-cap">Porch steps</p>
@@ -505,22 +542,10 @@ oaiq('init', {
             </div>
         </section>
 
-        <section class="q-section" aria-labelledby="how-heading" style="padding-top:8px">
-            <div class="q-wrap">
-                <h2 id="how-heading" class="q-h2">How it works</h2>
-                <p class="q-lead">Three steps. You don't pay until you're happy with the work.</p>
-                <ol class="q-steps">
-                    <li class="q-step"><span class="q-step-num" aria-hidden="true">1</span><div><h3>Fill out the form</h3><p>Tell us what needs cleaning and where. It takes about a minute.</p></div></li>
-                    <li class="q-step"><span class="q-step-num" aria-hidden="true">2</span><div><h3>We send your quote</h3><p>You'll hear back within 12 hours with a free quote by text or email.</p></div></li>
-                    <li class="q-step"><span class="q-step-num" aria-hidden="true">3</span><div><h3>We clean, you pay when happy</h3><p>Walk the property when we finish. If something isn't right, we fix it before you pay.</p></div></li>
-                </ol>
-            </div>
-        </section>
-
         <section class="q-area" aria-labelledby="area-heading">
             <div class="q-wrap">
                 <h2 id="area-heading">Where we work</h2>
-                <p>Greenville, Winterville, Ayden, Farmville, Grifton, Washington, Kinston, Wilson and the towns around them in Eastern NC.</p>
+                <p>Greenville, Winterville, Washington, Chocowinity, New Bern, Ayden and Wilson, plus Farmville, Kinston, Grifton and the towns around them in Eastern NC.</p>
             </div>
         </section>
 
@@ -528,7 +553,7 @@ oaiq('init', {
             <div class="q-wrap">
                 <h2 id="faq-heading" class="q-h2">Questions people ask</h2>
                 <div class="q-faq">
-                    <details><summary>Can you do more than one thing in the same visit?</summary><p>Yes. Most customers do. We're one crew that handles the house wash, driveway, roof, windows and gutters, so you get one visit, one invoice and one company to call.</p></details>
+                    <details><summary>Can you do more than one thing in the same visit?</summary><p>Yes. Most customers do. We're one crew that handles the house wash, driveway, deck, roof, windows and gutters, so you get one visit, one invoice and one company to call.</p></details>
                     <details><summary>What's the difference between pressure washing and soft washing?</summary><p>Pressure washing uses high-pressure water and works best on hard surfaces like concrete and brick. Soft washing uses low pressure and a cleaning solution, which is better for vinyl siding and other house materials.</p></details>
                     <details><summary>Will you damage my siding or roof?</summary><p>No. We soft wash siding and roofs at low pressure, so nothing gets cracked, dented or pushed behind the siding. The solution kills the mold, mildew and algae at the root.</p></details>
                     <details><summary>When do I pay?</summary><p>After the job. You walk the property, look everything over, and pay once you're happy with it. If something isn't right, we make it right before the job is closed out.</p></details>
@@ -608,6 +633,24 @@ function initAutocomplete() {
             bar.classList.add('is-hidden');
             document.documentElement.classList.add('q-js');
         } catch (e) { /* bar simply stays off */ }
+    })();
+    </script>
+    <script>
+    // Before/after pairs and crew clips slide in one at a time as you scroll down.
+    (function () {
+        try {
+            var items = [].slice.call(document.querySelectorAll('.q-reveal'));
+            if (!items.length || !('IntersectionObserver' in window)) return;
+            document.documentElement.classList.add('q-js');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) { io.observe(el); });
+        } catch (e) {
+            [].forEach.call(document.querySelectorAll('.q-reveal'), function (el) { el.classList.add('is-in'); });
+        }
     })();
     </script>
     <script src="/js/lazy-video.js" defer></script><script src="/js/analytics-config.js" defer></script>

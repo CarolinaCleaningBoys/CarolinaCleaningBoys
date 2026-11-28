@@ -93,9 +93,10 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             same head tracking/pixels as index.html. Logo-only header, no nav, no internal links, footer =
 │                             phone + Privacy/Terms only (no "My account", Zach's call). No prices. noindex, not in sitemap.
 │                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
-│                             Hero = house wash time-lapse (images/work/soft-washing/house-wash-timelapse.mp4, cropped from
-│                             soft-washing-video.mp4). Service photos in images/landing/quote/ are frames pulled from raw footage in
-│                             Desktop/CarolinaCleaningBoys/Video Editing/01-Footage-Raw (more window/house footage lives there).
+│                             Hero = house wash time-lapse (images/landing/quote/hero-house-wash-timelapse.mp4, from Video Editing
+│                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
+│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Before/afters slide in one
+│                             at a time on scroll (.q-reveal); no "How it works" section (Zach, 2026-11-28).
 ├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
 │                               contents: Claude Design ".dc.html" files, image-slot.js, support.js, uploads/, screenshots/) that the
 │                               lp/ pages were originally built from. It's an archive/source folder, not deployed anywhere. To change
