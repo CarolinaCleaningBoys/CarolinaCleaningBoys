@@ -56,9 +56,43 @@
         #leadForm .sms-consent-text { font-size: 0.75rem; line-height: 1.4; }
         #leadForm .sms-consent-text strong { font-size: 0.9rem; }
 
+        /* header: logo + one quiet button (button only on wide screens; phones have the sticky bar) */
+        .q-hbtn { display: none; }
+        @media (min-width: 820px) {
+            .q-hbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.3rem; border-radius: 50px; background: linear-gradient(135deg, #FF6B35 0%, #F7C531 100%); color: #1a1a1a; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+        }
+        .q-eyebrow { font-size: 0.85rem; font-weight: 700; color: #c24a12; letter-spacing: 0.02em; margin: 0 0 0.4rem; }
+        .q-risk { text-align: center; font-size: 0.85rem; font-weight: 700; color: #2E4F66; margin: 12px 0 0; }
+
+        /* 3-step strip under the hero */
+        .q-strip { background: #fff; border-top: 1px solid rgba(46,79,102,0.12); border-bottom: 1px solid rgba(46,79,102,0.12); padding: 18px 0; }
+        .q-strip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .q-strip li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; line-height: 1.45; color: #42525c; }
+        .q-strip li strong { color: #1c2a33; }
+        .q-strip-n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2E4F66; color: #fff; font-family: 'Bevan', serif; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+        @media (min-width: 820px) { .q-strip ol { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+        /* problem -> outcome */
+        .q-why { max-width: 720px; margin: 0 auto; text-align: center; }
+        .q-why p { font-size: 1rem; line-height: 1.6; color: #33424c; margin: 0 0 0.9rem; }
+        .q-why p:last-child { margin-bottom: 0; }
+
+        /* good fit / not a fit */
+        .q-fit { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; margin: 0 auto; }
+        .q-fit-card { background: #fff; border: 1px solid rgba(46,79,102,0.14); border-radius: 14px; padding: 18px 20px; }
+        .q-fit-card h3 { font-family: 'Bevan', serif; font-weight: 400; font-size: 1.1rem; color: #2E4F66; margin: 0 0 0.6rem; }
+        .q-fit-card ul { list-style: none; margin: 0; padding: 0; }
+        .q-fit-card li { position: relative; padding-left: 26px; font-size: 0.93rem; line-height: 1.45; color: #42525c; margin-bottom: 8px; }
+        .q-fit-card li:last-child { margin-bottom: 0; }
+        .q-fit-card li svg { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; }
+        .q-fit-yes li svg { color: #2f8a4e; }
+        .q-fit-no li svg { color: #b4402a; }
+        @media (min-width: 720px) { .q-fit { grid-template-columns: 1fr 1fr; } }
+
         /* header: logo only */
         .q-header { background: #fff; border-bottom: 1px solid rgba(46,79,102,0.14); }
         .q-header .q-wrap { display: flex; justify-content: center; align-items: center; padding-top: 6px; padding-bottom: 6px; }
+        @media (min-width: 820px) { .q-header .q-wrap { justify-content: space-between; } }
         .q-brand { display: flex; align-items: center; gap: 10px; }
         .q-logo { height: 46px; width: auto; display: block; }
         .q-brand-name { font-family: 'Bevan', serif; font-size: 1.15rem; line-height: 1.1; color: #2E4F66; letter-spacing: 0.3px; }
@@ -290,6 +324,7 @@ oaiq('init', {
     <header class="q-header">
         <div class="q-wrap">
             <div class="q-brand"><img class="q-logo" src="/images/logo-guys.png" width="116" height="105" alt=""><span class="q-brand-name">Carolina Cleaning Boys</span></div>
+            <a href="#hero-quote-form" class="q-hbtn">Get my free quote</a>
         </div>
     </header>
 
@@ -297,6 +332,7 @@ oaiq('init', {
         <section class="q-hero" aria-labelledby="hero-heading">
             <div class="q-wrap q-hero-grid">
                 <div class="q-hero-copy">
+                    <p class="q-eyebrow">For homeowners in Greenville, Winterville and Eastern NC</p>
                     <h1 id="hero-heading">Get your free quote within 12 hours.</h1>
                     <p class="q-hero-sub">Fill out the short form and tell us what needs cleaning. We'll send your quote by text or email. No pressure, no obligation.</p>
                     <p class="q-hero-services">House washing, driveways and concrete, decks, roofs, windows and gutters.</p>
@@ -442,7 +478,26 @@ oaiq('init', {
                                 </div>
                             </div>
                         </form>
+                        <p class="q-risk">Free quote. No obligation. You pay after the job is done.</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="q-strip" aria-label="How it works">
+            <div class="q-wrap">
+                <ol>
+                    <li><span class="q-strip-n" aria-hidden="true">1</span><span><strong>Tell us what needs cleaning.</strong> Takes about a minute.</span></li>
+                    <li><span class="q-strip-n" aria-hidden="true">2</span><span><strong>Get your quote</strong> by text or email within 12 hours.</span></li>
+                    <li><span class="q-strip-n" aria-hidden="true">3</span><span><strong>We clean, you pay after.</strong> You don't need to be home for outside work.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="q-section" aria-labelledby="why-heading">
+            <div class="q-wrap q-why">
+                <h2 id="why-heading" class="q-h2">That green film won't wash off with the rain</h2>
+                <p>Algae, mildew and black streaks spread across siding, roofs and concrete a little more every season. Walkways get slick. Wood stays damp and starts to rot. And the longer it sits, the harder it is to get off.</p>
+                <p><strong>After we clean, you pull into the driveway and the house looks the way it did when you bought it.</strong> Bright siding, clean concrete and windows you can actually see through.</p>
             </div>
         </section>
 
@@ -594,8 +649,37 @@ oaiq('init', {
             </div>
         </section>
 
+        <section class="q-section" aria-labelledby="fit-heading" style="padding-top:8px">
+            <div class="q-wrap">
+                <h2 id="fit-heading" class="q-h2">Is this a fit for you?</h2>
+                <p class="q-lead">We do the job right, not fast and cheap. Here's who we're a good fit for.</p>
+                <div class="q-fit">
+                    <div class="q-fit-card q-fit-yes">
+                        <h3>A good fit if you</h3>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Want your home to look its best and <strong>stay that way</strong></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Care <strong>how the job is done</strong>, not just the price</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Want <strong>one crew</strong> for the house, driveway, roof, windows and gutters</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Want a clean that <strong>lasts</strong>, not one you redo in a few months</li>
+                        </ul>
+                    </div>
+                    <div class="q-fit-card q-fit-no">
+                        <h3>Probably not a fit if you</h3>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Want the <strong>cheapest clean</strong> in town</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Need it done <strong>fast, whatever it looks like</strong></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Plan to hire <strong>whoever quotes lowest</strong></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Don't mind if it <strong>turns green again</strong> in a few months</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="q-area" aria-labelledby="area-heading">
             <div class="q-wrap">
+                <h2 id="about-heading">Who we are</h2>
+                <p style="margin-bottom:1.4rem">We're a student-run crew from East Carolina University, based right here in Greenville. We're licensed and insured, and <span data-review-count>258</span> people have given us five stars on Google.</p>
                 <h2 id="area-heading">Where we work</h2>
                 <p>Greenville, Winterville, Washington, Chocowinity, New Bern, Ayden and Wilson, plus Farmville, Kinston, Grifton and the towns around them in Eastern NC.</p>
             </div>
@@ -606,9 +690,10 @@ oaiq('init', {
                 <h2 id="faq-heading" class="q-h2">Questions people ask</h2>
                 <div class="q-faq">
                     <details><summary>Can you do more than one thing in the same visit?</summary><p>Yes. Most customers do. We're one crew that handles the house wash, driveway, deck, roof, windows and gutters, so you get one visit, one invoice and one company to call.</p></details>
-                    <details><summary>What's the difference between pressure washing and soft washing?</summary><p>Pressure washing uses high-pressure water and works best on hard surfaces like concrete and brick. Soft washing uses low pressure and a cleaning solution, which is better for vinyl siding and other house materials.</p></details>
-                    <details><summary>Will you damage my siding or roof?</summary><p>No. We soft wash siding and roofs at low pressure, so nothing gets cracked, dented or pushed behind the siding. The solution kills the mold, mildew and algae at the root.</p></details>
-                    <details><summary>When do I pay?</summary><p>After the job. You walk the property, look everything over, and pay once you're happy with it. If something isn't right, we make it right before the job is closed out.</p></details>
+                    <details><summary>Will you damage my siding or roof?</summary><p>No. We soft wash siding and roofs at low pressure, so nothing gets cracked, dented or pushed behind the siding. We rinse your plants before and after, and cover them where needed.</p></details>
+                    <details><summary>Do I need to be home?</summary><p>No, not for outside work. We only need you there if we're cleaning inside windows.</p></details>
+                    <details><summary>How long does it take?</summary><p>Most jobs take about an hour to an hour and a half, depending on the size of the house and what you're having cleaned.</p></details>
+                    <details><summary>When and how do I pay?</summary><p>After the job is done. We take Venmo, Zelle, cash, check, tap to pay, or card online.</p></details>
                     <details><summary>How fast will I hear back?</summary><p>Within 12 hours. We'll send your free quote by text or email. If you'd rather talk, call us at <a href="tel:252-359-0002">(252) 359-0002</a>.</p></details>
                 </div>
             </div>
@@ -617,8 +702,9 @@ oaiq('init', {
         <section class="q-final" aria-labelledby="final-heading">
             <div class="q-wrap">
                 <h2 id="final-heading" class="q-h2">Ready for your free quote?</h2>
-                <p>Fill out the form and we'll reply within 12 hours.</p>
+                <p>Fill out the form and we'll send your free quote within 12 hours.</p>
                 <a href="#hero-quote-form" class="q-btn" id="finalCta">Get my free quote</a>
+                <p class="q-risk">Free quote. No obligation. You pay after the job is done.</p>
             </div>
         </section>
     </main>
