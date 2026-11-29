@@ -501,7 +501,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <img src="/images/landing/gutter-cleaning/gutter-debris-before.webp" width="407" height="542" loading="lazy" alt="A gutter run packed with debris before cleaning">
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-gutter.mp4"><img src="/images/landing/gutter-cleaning/gutter-debris-before.webp" width="407" height="542" loading="lazy" alt="A gutter run packed with debris before cleaning"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Gutter cleaning</h3>
                             <ul>
@@ -533,9 +533,39 @@ oaiq('init', {
                             <p class="q-ba-cap">Driveway</p>
                         </div>
                         <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/deck-steps-before.webp" width="450" height="600" loading="lazy" alt="Wood deck steps before cleaning, grey and stained"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/deck-steps-after.webp" width="450" height="600" loading="lazy" alt="Same deck steps after cleaning, the wood bright again"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Deck steps</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/gutter-before.webp" width="450" height="600" loading="lazy" alt="Gutter before cleaning, packed with leaves and debris"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/gutter-after.webp" width="450" height="600" loading="lazy" alt="Same gutter after cleaning, cleared out"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Gutters</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/siding-before.webp" width="450" height="600" loading="lazy" alt="Vinyl siding gable before soft washing, streaked with mildew"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/siding-after.webp" width="450" height="600" loading="lazy" alt="Same gable after soft washing, clean and white"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Siding</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/window-before.webp" width="450" height="600" loading="lazy" alt="Sliding glass doors before cleaning, cloudy and spotted"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/window-after.webp" width="450" height="600" loading="lazy" alt="Same doors after cleaning, clear glass"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Sliding glass doors</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/fence-before.webp" width="450" height="600" loading="lazy" alt="Vinyl fence before soft washing, green with algae"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/fence-after.webp" width="450" height="600" loading="lazy" alt="Same fence after soft washing, bright white"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Vinyl fence</p>
+                        </div>
+                        <div class="q-ba-pair">
                             <figure><img src="/images/landing/soft-washing/before-1.webp" width="407" height="542" loading="lazy" alt="Vinyl fence gate before soft washing, covered in algae and black grime"><span class="q-ba-tag">Before</span></figure>
                             <figure><img src="/images/landing/soft-washing/after-1.webp" width="407" height="542" loading="lazy" alt="Same vinyl fence gate after soft washing, restored to a bright white finish"><span class="q-ba-tag after">After</span></figure>
                             <p class="q-ba-cap">Fence gate</p>
+                        </div>
+                        <div class="q-ba-pair">
+                            <figure><img src="/images/landing/quote/ba/porch-ceiling-before.webp" width="450" height="600" loading="lazy" alt="Porch ceiling before cleaning, stained with mildew"><span class="q-ba-tag">Before</span></figure>
+                            <figure><img src="/images/landing/quote/ba/porch-ceiling-after.webp" width="450" height="600" loading="lazy" alt="Same porch ceiling after cleaning, bright white"><span class="q-ba-tag after">After</span></figure>
+                            <p class="q-ba-cap">Porch ceiling</p>
                         </div>
                         <div class="q-ba-pair">
                             <figure><img src="/images/landing/surface-cleaning/steps-before.webp" width="406" height="542" loading="lazy" alt="Brick porch steps before surface cleaning, covered in dirt and grime"><span class="q-ba-tag">Before</span></figure>
@@ -690,38 +720,57 @@ function initAutocomplete() {
     })();
 
     // Before/after slider: arrows, swipe, dots; moves on its own every 5 s until someone touches it.
+    // Loops forward forever: a copy of the first slide sits at the end, and once it's showing we jump
+    // (invisibly) back to the real first slide, so it never rewinds from the last photo to the first.
     (function () {
         try {
             var track = document.getElementById('qBaTrack');
             var dotsBox = document.getElementById('qBaDots');
             if (!track) return;
             var slides = [].slice.call(track.children);
+            var n = slides.length;
+            var copy = slides[0].cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            [].forEach.call(copy.querySelectorAll('img'), function (im) { im.removeAttribute('loading'); });
+            track.appendChild(copy);
             var wrap = track.parentNode;
             var prev = wrap.querySelector('.q-ba-prev'), next = wrap.querySelector('.q-ba-next');
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var how = reduce ? 'auto' : 'smooth';
+            function w() { return track.clientWidth; }
+            function at() { return Math.round(track.scrollLeft / w()); }
+            function jump(i) { track.style.scrollBehavior = 'auto'; track.scrollLeft = i * w(); void track.offsetWidth; track.style.scrollBehavior = ''; }
+            function to(i) { track.scrollTo({ left: i * w(), behavior: how }); }
+            function later(f) { setTimeout(f, 30); }
+            function forward() { var c = at(); if (c >= n) { jump(0); later(function () { to(1); }); } else { to(c + 1); } }
+            function back() { var c = at(); if (c <= 0) { jump(n - 1); mark(); } else { to(c - 1); } }
             var dots = slides.map(function (sl, i) {
                 var b = document.createElement('button');
-                b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + slides.length);
-                b.addEventListener('click', function () { userTook(); go(i); });
+                b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + n);
+                b.addEventListener('click', function () { userTook(); to(i); });
                 dotsBox.appendChild(b); return b;
             });
-            function current() { return Math.round(track.scrollLeft / track.clientWidth); }
-            function mark() { var c = current(); dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); }); }
-            function go(i) { var n = slides.length; i = (i + n) % n; track.scrollTo({ left: i * track.clientWidth }); }
+            function mark() { var c = at() % n; dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); }); }
             var timer = null, stopped = false, paused = false;
-            function tick() { if (!stopped && !paused && !document.hidden) { go(current() + 1); } }
+            function tick() { if (!stopped && !paused && !document.hidden) { forward(); } }
             function userTook() { stopped = true; if (timer) { clearInterval(timer); timer = null; } }
-            prev.addEventListener('click', function () { userTook(); go(current() - 1); });
-            next.addEventListener('click', function () { userTook(); go(current() + 1); });
+            prev.addEventListener('click', function () { userTook(); back(); });
+            next.addEventListener('click', function () { userTook(); forward(); });
             track.addEventListener('touchstart', userTook, { passive: true });
             track.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowRight') { userTook(); go(current() + 1); e.preventDefault(); }
-                if (e.key === 'ArrowLeft') { userTook(); go(current() - 1); e.preventDefault(); }
+                if (e.key === 'ArrowRight') { userTook(); forward(); e.preventDefault(); }
+                if (e.key === 'ArrowLeft') { userTook(); back(); e.preventDefault(); }
             });
             wrap.addEventListener('mouseenter', function () { paused = true; });
             wrap.addEventListener('mouseleave', function () { paused = false; });
-            var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+            function settle() { if (at() >= n) { jump(0); } mark(); }
+            if ('onscrollend' in window) {
+                track.addEventListener('scrollend', settle);
+            } else {
+                var t;
+                track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(settle, 140); }, { passive: true });
+            }
             mark();
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (!reduce && 'IntersectionObserver' in window) {
                 new IntersectionObserver(function (en) {
                     if (en[0].isIntersecting && !timer && !stopped) { timer = setInterval(tick, 5000); }
