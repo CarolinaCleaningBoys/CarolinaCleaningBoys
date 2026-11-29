@@ -468,7 +468,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-deck-v2.mp4"><img src="/images/landing/quote/ba/deck-steps-before.webp" width="450" height="600" loading="lazy" alt="Wood deck steps before cleaning, grey and stained"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-deck-v3.mp4"><img src="/images/landing/quote/ba/deck-steps-before.webp" width="450" height="600" loading="lazy" alt="Wood deck steps before cleaning, grey and stained"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Decks and wood</h3>
                             <ul>
@@ -501,7 +501,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-gutter.mp4"><img src="/images/landing/quote/ba/gutter-before.webp" width="450" height="600" loading="lazy" alt="Gutter before cleaning, packed with leaves and debris"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-gutter-v3.mp4"><img src="/images/landing/quote/ba/gutter-before.webp" width="450" height="600" loading="lazy" alt="Gutter before cleaning, packed with leaves and debris"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Gutter cleaning</h3>
                             <ul>
@@ -711,6 +711,10 @@ function initAutocomplete() {
                 });
                 return;
             }
+            // Phones: tap the photo to play/stop (works even when Low Power Mode blocks auto-play).
+            cards.forEach(function (m) {
+                m.addEventListener('click', function () { if (m.classList.contains('is-playing')) { stop(m); } else { play(m); } });
+            });
             if (!('IntersectionObserver' in window)) return;
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); } else { stop(e.target); } });
