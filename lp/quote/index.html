@@ -450,9 +450,9 @@ oaiq('init', {
                         <div class="q-svc-body">
                             <h3>House washing</h3>
                             <ul>
-                                <li><strong>Low-pressure soft wash</strong></li>
-                                <li>Kills <strong>algae, mold and mildew</strong> at the root</li>
-                                <li>Safe on <strong>vinyl, brick and paint</strong></li>
+                                <li><strong>Soft wash, not high pressure.</strong> Our cleaner does the work</li>
+                                <li><strong>Kills mold, mildew and algae</strong> at the root, so it stays clean longer</li>
+                                <li><strong>Plants protected:</strong> rinsed before and after, covered where needed</li>
                             </ul>
                         </div>
                     </article>
@@ -461,20 +461,20 @@ oaiq('init', {
                         <div class="q-svc-body">
                             <h3>Driveways and concrete</h3>
                             <ul>
-                                <li><strong>Driveways, sidewalks, patios</strong> and pool decks</li>
-                                <li>An <strong>even, streak-free</strong> finish</li>
-                                <li>Treated so algae <strong>doesn't come right back</strong></li>
+                                <li><strong>Surface cleaner</strong> for an even, <strong>streak-free</strong> finish</li>
+                                <li><strong>Post-treatment</strong> kills the algae left behind</li>
+                                <li>Brighter concrete that <strong>stays clean longer</strong></li>
                             </ul>
                         </div>
                     </article>
                     <article class="q-svc">
-                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-deck-v3.mp4"><img src="/images/landing/quote/ba/deck-steps-before.webp" width="450" height="600" loading="lazy" alt="Wood deck steps before cleaning, grey and stained"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-deck-v4.mp4"><img src="/images/landing/quote/ba/deck-steps-before.webp" width="450" height="600" loading="lazy" alt="Wood deck steps before cleaning, grey and stained"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Decks and wood</h3>
                             <ul>
-                                <li><strong>Decks, fences, railings</strong> and steps</li>
-                                <li>Lifts the <strong>green and black growth</strong> off the boards</li>
-                                <li>Looks <strong>like new wood</strong> again</li>
+                                <li><strong>Three treatment options</strong>, based on the look you want</li>
+                                <li>Can <strong>restore the wood&#39;s natural color</strong></li>
+                                <li>Decks, fences, railings and steps that <strong>look new again</strong></li>
                             </ul>
                         </div>
                     </article>
@@ -483,9 +483,9 @@ oaiq('init', {
                         <div class="q-svc-body">
                             <h3>Roof cleaning</h3>
                             <ul>
-                                <li><strong>Soft wash only</strong>, never high pressure</li>
-                                <li>Removes <strong>black streaks, algae and moss</strong></li>
-                                <li><strong>Safe for your shingles</strong></li>
+                                <li><strong>Zero pressure</strong> on your shingles</li>
+                                <li>A <strong>stronger soft wash mix</strong> kills black streaks, algae and moss</li>
+                                <li><strong>Plants protected:</strong> rinsed before and after, covered where needed</li>
                             </ul>
                         </div>
                     </article>
@@ -494,14 +494,14 @@ oaiq('init', {
                         <div class="q-svc-body">
                             <h3>Window cleaning</h3>
                             <ul>
-                                <li><strong>Water-fed pole</strong> on every outside window, <strong>sill and trim</strong></li>
-                                <li><strong>Mop and squeegee</strong> on the inside glass</li>
-                                <li><strong>Screens</strong> cleaned too, if you want them</li>
+                                <li><strong>Outside:</strong> water-fed pole and <strong>filtered water</strong> on glass, sills and trim</li>
+                                <li><strong>Streak-free, with no soap or chemicals</strong> outside</li>
+                                <li><strong>Inside:</strong> classic <strong>mop and squeegee</strong> that pulls every drop off neatly</li>
                             </ul>
                         </div>
                     </article>
                     <article class="q-svc">
-                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-gutter-v3.mp4"><img src="/images/landing/quote/ba/gutter-before.webp" width="450" height="600" loading="lazy" alt="Gutter before cleaning, packed with leaves and debris"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
+                        <div class="q-svc-media" data-svc-video="/images/landing/quote/svc-gutter-v4.mp4"><img src="/images/landing/quote/ba/gutter-before.webp" width="450" height="600" loading="lazy" alt="Gutter before cleaning, packed with leaves and debris"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="q-play">Watch</span></div>
                         <div class="q-svc-body">
                             <h3>Gutter cleaning</h3>
                             <ul>
@@ -688,8 +688,10 @@ function initAutocomplete() {
             var cards = [].slice.call(document.querySelectorAll('.q-svc-media[data-svc-video]'));
             if (!cards.length) return;
             var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            // ?ccbtouch=1 forces the phone behaviour, so it can be tested from a computer.
+            var hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !/[?&]ccbtouch=1/.test(location.search);
             function play(m) {
+                cards.forEach(function (o) { if (o !== m && o.classList.contains('is-playing')) { stop(o); } });
                 var v = m.querySelector('video');
                 if (!v.getAttribute('src')) { v.src = m.getAttribute('data-svc-video'); }
                 var p = v.play();
@@ -717,8 +719,13 @@ function initAutocomplete() {
             });
             if (!('IntersectionObserver' in window)) return;
             var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); } else { stop(e.target); } });
-            }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        cards.forEach(function (o) { if (o !== e.target) { stop(o); } });
+                        play(e.target);
+                    } else { stop(e.target); }
+                });
+            }, { rootMargin: '-46% 0px -46% 0px', threshold: 0 });
             cards.forEach(function (m) { io.observe(m); });
         } catch (e) { /* photos simply stay as photos */ }
     })();

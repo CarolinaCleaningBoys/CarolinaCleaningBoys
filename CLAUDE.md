@@ -101,6 +101,9 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             Before->After photo clips (real pairs); svc-window = outside pole + inside mop/squeegee, labelled.
 │                             Before/afters (images/landing/quote/ba/) = slider that loops forward forever (copy of slide 1 at the
 │                             end + scrollend jump), auto 5 s. No "How it works" section (Zach, 2026-11-28).
+│                             Phones: one card clip at a time (thin strip at screen centre) + tap to play. Test the phone path
+│                             from a computer with ?ccbtouch=1. Replaced media always gets a NEW filename (-v2, -v3...): phones and
+│                             Cloudflare keep serving the cached old file under the same name.
 ├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
 │                               contents: Claude Design ".dc.html" files, image-slot.js, support.js, uploads/, screenshots/) that the
 │                               lp/ pages were originally built from. It's an archive/source folder, not deployed anywhere. To change
