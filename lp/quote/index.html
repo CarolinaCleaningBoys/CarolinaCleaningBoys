@@ -50,6 +50,12 @@
         .q-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.85rem 1.75rem; border-radius: 50px; border: 2px solid #fff; background: linear-gradient(135deg, #FF6B35 0%, #F7C531 100%); color: #1a1a1a; font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 0 4px 18px rgba(255,107,53,0.45); }
         .q-btn:hover { background: linear-gradient(135deg, #FF8555 0%, #FFD54F 100%); color: #1a1a1a; }
 
+        /* SMS consent: smaller on this page only, but every word stays visible (carriers require it to be easy to see) */
+        #leadForm .sms-consent-label { padding: 0.6rem 0.75rem; gap: 0.5rem; }
+        #leadForm .sms-consent-checkbox { margin-top: 0.15rem; }
+        #leadForm .sms-consent-text { font-size: 0.75rem; line-height: 1.4; }
+        #leadForm .sms-consent-text strong { font-size: 0.9rem; }
+
         /* header: logo only */
         .q-header { background: #fff; border-bottom: 1px solid rgba(46,79,102,0.14); }
         .q-header .q-wrap { display: flex; justify-content: center; align-items: center; padding-top: 6px; padding-bottom: 6px; }
