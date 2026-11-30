@@ -294,14 +294,14 @@ function ccbShowSuccess(form, btn) {
     btn.disabled = true;
     var successMsg = document.createElement('p');
     successMsg.style.cssText = 'margin-top:16px;font-size:1.1rem;color:#22c55e;font-weight:600;text-align:center;';
-    successMsg.textContent = 'Thanks! We\u2019ll be in touch within 24 hours.';
+    successMsg.textContent = 'Thanks! We\u2019ll be in touch within 12 hours.';
     form.appendChild(successMsg);
 
     // 10-second fallback notice
     setTimeout(function() {
         var fallback = document.createElement('p');
         fallback.style.cssText = 'margin-top:8px;font-size:0.95rem;color:#555;text-align:center;';
-        fallback.innerHTML = 'If you don\u2019t hear from us within 24 hours, call <a href="tel:252-359-0002" style="color:#3F647F;font-weight:700;">252-359-0002</a>.';
+        fallback.innerHTML = 'If you don\u2019t hear from us within 12 hours, call <a href="tel:252-359-0002" style="color:#3F647F;font-weight:700;">252-359-0002</a>.';
         form.appendChild(fallback);
     }, 10000);
 }
