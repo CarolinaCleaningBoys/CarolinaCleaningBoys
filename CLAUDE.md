@@ -98,7 +98,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
 │                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards (Nick, 2026-11-29):
 │                             a Before photo that fades to the matching After photo on hover, or when centred on screen on phones; tap
-│                             toggles. NO card videos (too distracting); only the hero keeps a video. Roof pair is the weakest (needles).
+│                             toggles. NO card videos (too distracting); only the hero keeps a video. Roof card = one split photo (clean left, dirty right), no hover.
 │                             Before/afters (images/landing/quote/ba/) = slider that loops forward forever (copy of slide 1 at the
 │                             end + scrollend jump), auto 5 s. How-it-works = slim 3-step strip under the hero form (2026-11-29).
 │                             Copy says "within 12 hours" (never "usually"). One universal page for all Meta ads. No prices.

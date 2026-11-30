@@ -125,6 +125,10 @@
         .q-svc-tag.a { background: #c24a12; opacity: 0; }
         .q-svc-media.is-after .q-svc-tag.b { opacity: 0; }
         .q-svc-media.is-after .q-svc-tag.a { opacity: 1; }
+        .q-split { cursor: default; }
+        .q-split .q-svc-tag.a { opacity: 1; }
+        .q-split .q-svc-tag.b { left: auto; right: 6px; }
+        @media (max-width: 899px) { .q-split .q-svc-tag.b { top: auto; bottom: 6px; } }
         .q-svc-body { padding: 14px 14px 14px 0; }
         .q-svc h3 { font-family: 'Bevan', serif; font-weight: 400; font-size: 1.1rem; line-height: 1.2; color: #2E4F66; margin: 0 0 0.35rem; }
         .q-svc ul { list-style: none; margin: 0; padding: 0; }
@@ -542,7 +546,7 @@ oaiq('init', {
                         </div>
                     </article>
                     <article class="q-svc">
-                        <div class="q-svc-media" role="button" tabindex="0" aria-label="Show the after photo"><img src="/images/landing/quote/ba/roof-before.webp" width="450" height="600" loading="lazy" alt="Roof valley before cleaning, covered in pine needles and grime"><img class="q-after" src="/images/landing/quote/ba/roof-after.webp" width="450" height="600" loading="lazy" alt="Same roof valley after cleaning, clear shingles"><span class="q-svc-tag b">Before</span><span class="q-svc-tag a">After</span></div>
+                        <div class="q-svc-media q-split"><img src="/images/landing/roof-washing/roof-algae-streaks.webp" width="407" height="542" loading="lazy" alt="A shingle roof mid-clean: the left side washed clean, the right side still dark with algae streaks"><span class="q-svc-tag a">After</span><span class="q-svc-tag b">Before</span></div>
                         <div class="q-svc-body">
                             <h3>Roof cleaning</h3>
                             <ul>
@@ -780,7 +784,7 @@ function initAutocomplete() {
     // when the card crosses the middle of the screen (phones), or on tap/Enter.
     (function () {
         try {
-            var cards = [].slice.call(document.querySelectorAll('.q-svc-media'));
+            var cards = [].slice.call(document.querySelectorAll('.q-svc-media:not(.q-split)'));
             if (!cards.length) return;
             function on(m) { cards.forEach(function (o) { if (o !== m) { o.classList.remove('is-after'); } }); m.classList.add('is-after'); }
             function off(m) { m.classList.remove('is-after'); }
