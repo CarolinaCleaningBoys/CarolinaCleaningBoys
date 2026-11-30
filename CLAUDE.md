@@ -44,7 +44,8 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   │                         when opened. Loaded by quote-form.js (only on pages with #win_count) and directly by
 │   │                         lp/window-cleaning. The CRM also texts the same picture to every window lead (welcome text).
 │   ├── lazy-video.js      ← starts each <video data-src> only when it nears the screen (see Performance rules)
-│   └── analytics-config.js ← GA4, OFF until GA4_ID is set (placeholder G-XXXXXXXXXX). Fires form_step_view (1-3),
+│   └── analytics-config.js ← Microsoft Clarity (project zlifrawjen, since 2026-11-29; deferred, off on localhost; loaded by
+│                             every real page, so this is the one place to edit it) + GA4 events. Fires form_step_view (1-3),
 │                             form_submit_success, phone_click, email_click, quote_cta_click. Never touches Ads/Meta code.
 ├── style.css              ← shared stylesheet for all pages
 ├── DESIGN.md               ← design-system reference (colors, fonts, brand voice/tone) — written for AI design tooling context, not a site page
