@@ -399,3 +399,8 @@
 .nav-account { font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; color: var(--primary); text-decoration: none; padding: 0.5rem 0.25rem; white-space: nowrap; }
 .nav-account:hover, .nav-account:focus-visible { color: var(--primary-dark); text-decoration: underline; }
 @media (max-width: 860px) { .nav-account { display: none; } }
+
+
+/* Home hero (2026-11-30, Zach): brand heading + supporting text start at the top of the hero, level with the
+   quote form, so visitors see them without scrolling. Was align-items:center, which pushed them down beside the tall form. */
+.hero-split-layout { align-items: start; }
