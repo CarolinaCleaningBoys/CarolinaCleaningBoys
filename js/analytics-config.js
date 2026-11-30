@@ -16,6 +16,27 @@
  *   quote_cta_click      { page_type }                "Get a FREE Quote" style buttons
  * It never touches the Google Ads conversion or the Meta Pixel.
  */
+/*
+ * Microsoft Clarity (heatmaps + anonymous session replays), project "Carolina Cleaning Boys website".
+ * Added 2026-11-29. Masking = Balanced (form typing is hidden). Loads after the first scroll/tap/keypress
+ * or 3 s after page load, whichever comes first, so it never slows the first paint. Off on localhost.
+ */
+(function () {
+  try {
+    if (/^(localhost|127\.0\.0\.1|\[::1\])?$/.test(location.hostname)) return;
+    var CLARITY_ID = 'zlifrawjen';
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var done = false;
+    function go() {
+      if (done) return; done = true;
+      var t = document.createElement('script'); t.async = true; t.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+      var y = document.getElementsByTagName('script')[0]; y.parentNode.insertBefore(t, y);
+    }
+    ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (x) { window.addEventListener(x, go, { once: true, passive: true }); });
+    if (document.readyState === 'complete') { setTimeout(go, 3000); } else { window.addEventListener('load', function () { setTimeout(go, 3000); }); }
+  } catch (e) { /* analytics must never break the page */ }
+})();
+
 const GA4_ID = 'G-WTNJTD8VC9';
 
 (function () {
