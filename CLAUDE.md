@@ -95,14 +95,13 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
 │                             Hero = house wash time-lapse (images/landing/quote/hero-house-wash-timelapse.mp4, from Video Editing
 │                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
-│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards show a still and
-│                             play a short "working -> clean" clip (svc-*.mp4) on hover, or when centred on screen on phones. Every
-│                             clip must end on the clean result (Zach). No deck-finish or gutter footage exists, so svc-deck/svc-gutter are
-│                             Before->After photo clips (real pairs); svc-window = outside pole + inside mop/squeegee, labelled.
+│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards (Nick, 2026-11-29):
+│                             a Before photo that fades to the matching After photo on hover, or when centred on screen on phones; tap
+│                             toggles. NO card videos (too distracting); only the hero keeps a video. Roof pair is the weakest (needles).
 │                             Before/afters (images/landing/quote/ba/) = slider that loops forward forever (copy of slide 1 at the
 │                             end + scrollend jump), auto 5 s. How-it-works = slim 3-step strip under the hero form (2026-11-29).
 │                             Copy says "within 12 hours" (never "usually"). One universal page for all Meta ads. No prices.
-│                             Phones: one card clip at a time (thin strip at screen centre) + tap to play. Test the phone path
+│                             Phones: one card at a time shows After (thin strip at screen centre). Test the phone path
 │                             from a computer with ?ccbtouch=1. Replaced media always gets a NEW filename (-v2, -v3...): phones and
 │                             Cloudflare keep serving the cached old file under the same name.
 ├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
