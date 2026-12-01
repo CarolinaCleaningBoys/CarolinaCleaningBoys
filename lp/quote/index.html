@@ -44,7 +44,7 @@
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
         body { background: #F4EFE9; color: #22303a; line-height: 1.6; -webkit-font-smoothing: antialiased; }
         .q-wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-        .q-h2 { font-family: 'Bevan', serif; font-weight: 400; font-size: clamp(1.5rem, 5.5vw, 2.1rem); line-height: 1.15; color: #1c2a33; text-align: center; margin: 0 0 0.6rem; }
+        .q-h2 { font-family: 'Bevan', serif; font-weight: 400; font-size: clamp(1.5rem, 5.5vw, 2.1rem); line-height: 1.15; color: #2E4F66; text-align: center; margin: 0 0 0.6rem; }
         .q-lead { text-align: center; max-width: 52ch; margin: 0 auto 1.75rem; color: #42525c; font-size: 1rem; }
         .q-section { padding: 44px 0; }
         .q-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.85rem 1.75rem; border-radius: 50px; border: 2px solid #fff; background: linear-gradient(135deg, #FF6B35 0%, #F7C531 100%); color: #1a1a1a; font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 0 4px 18px rgba(255,107,53,0.45); }
@@ -98,16 +98,27 @@
         .q-brand-name { font-family: 'Bevan', serif; font-size: 1.15rem; line-height: 1.1; color: #2E4F66; letter-spacing: 0.3px; }
 
         /* hero */
-        .q-hero { padding: 18px 0 32px; }
+        /* Hero feel borrowed from the home page (Nick, 2026-11-30): see-through house photo, blue pills, two-tone brand.
+           Phones: heading + trust, then the form, then the video. Laptops: copy + video left, form right. */
+        .q-hero { position: relative; isolation: isolate; overflow: hidden; padding: 18px 0 32px; }
+        /* clip, not hidden: the quote form's sticky Next/Submit bar can't stick inside an overflow:hidden box */
+        @supports (overflow: clip) { .q-hero { overflow: clip; } }
+        .q-hero-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(244,239,233,0.88) 0%, rgba(244,239,233,0.8) 40%, rgba(111,175,216,0.25) 100%), url('/images/img_10000.webp') center / cover no-repeat; }
         .q-hero-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-        .q-hero h1 { font-family: 'Bevan', serif; font-weight: 400; font-size: clamp(1.65rem, 7.2vw, 2.9rem); line-height: 1.1; color: #1c2a33; margin: 0 0 0.6rem; }
+        .q-hero-copy { min-width: 0; }
+        .q-hero-badge { margin-bottom: 0.7rem; animation: none; font-size: 0.8rem; line-height: 1.35; }
+        .q-hero h1 { font-family: 'Bevan', serif; font-weight: 400; font-size: clamp(1.65rem, 7.2vw, 2.9rem); line-height: 1.1; color: #2E4F66; text-shadow: 2px 2px 4px rgba(255,255,255,0.5); margin: 0 0 0.6rem; }
+        .q-brand-accent { color: #6FAFD8; text-shadow: 1px 1px 0 #2E4F66; }
         .q-hero-sub { font-size: 1rem; line-height: 1.5; color: #33424c; margin: 0 0 0.6rem; }
         .q-hero-services { font-size: 0.95rem; font-weight: 700; color: #2E4F66; margin: 0 0 0.7rem; line-height: 1.4; }
-        .q-trust { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; font-weight: 700; color: #2E4F66; list-style: none; margin: 0; padding: 0; }
+        .q-trust { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; font-weight: 700; color: #2E4F66; list-style: none; margin: 0; padding: 0; }
         .q-trust li { display: flex; align-items: center; gap: 6px; }
+        .q-trust .trust-item { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+        .q-trust .trust-icon { width: 18px; height: 18px; flex: none; }
+        @media (max-width: 899px) { .q-hero-sub, .q-hero-services { display: none; } }
         .q-stars { color: #d79a00; letter-spacing: 1px; }
         #hero-quote-form { scroll-margin-top: 12px; }
-        .q-hero-media { position: relative; margin-top: 16px; border-radius: 14px; overflow: hidden; background: #1c2a33; box-shadow: 0 10px 30px -14px rgba(28,42,51,0.5); }
+        .q-hero-media { order: 3; position: relative; border-radius: 14px; overflow: hidden; background: #1c2a33; box-shadow: 0 10px 30px -14px rgba(28,42,51,0.5); }
         .q-hero-video { display: block; width: 100%; height: 210px; object-fit: cover; object-position: center 40%; }
         .q-media-cap { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 5px 10px; border-radius: 50px; background: rgba(28,42,51,0.78); color: #fff; font-size: 0.8rem; font-weight: 700; }
 
@@ -134,7 +145,7 @@
         .q-svc ul { list-style: none; margin: 0; padding: 0; }
         .q-svc li { position: relative; padding-left: 18px; font-size: 0.92rem; line-height: 1.45; color: #42525c; margin-bottom: 5px; }
         .q-svc li:last-child { margin-bottom: 0; }
-        .q-svc li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: #E85D04; }
+        .q-svc li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: #6FAFD8; }
         .q-svc li strong { color: #1c2a33; }
 
         /* before / after */
@@ -213,7 +224,10 @@
         }
         @media (min-width: 900px) {
             .q-hero { padding: 36px 0 48px; }
-            .q-hero-grid { grid-template-columns: 1fr 520px; gap: 48px; align-items: start; }
+            .q-hero-grid { grid-template-columns: 1fr 520px; grid-template-rows: auto 1fr; gap: 24px 48px; align-items: start; }
+            .q-hero-copy { grid-column: 1; grid-row: 1; }
+            .q-hero-media { grid-column: 1; grid-row: 2; }
+            .q-hero-grid > .hero-form-card { grid-column: 2; grid-row: 1 / span 2; }
             .q-hero h1 { font-size: 2.9rem; }
             .q-hero-sub { font-size: 1.15rem; }
             .q-hero-video { height: 520px; }
@@ -329,28 +343,29 @@ oaiq('init', {
 
     <header class="q-header">
         <div class="q-wrap">
-            <div class="q-brand"><img class="q-logo" src="/images/logo-guys.png" width="116" height="105" alt=""><span class="q-brand-name">Carolina Cleaning Boys</span></div>
+            <div class="q-brand"><img class="q-logo" src="/images/logo-guys.png" width="116" height="105" alt=""><span class="q-brand-name">Carolina <span class="q-brand-accent">Cleaning Boys</span></span></div>
             <a href="#hero-quote-form" class="q-hbtn">Get my free quote</a>
         </div>
     </header>
 
     <main id="main-content">
         <section class="q-hero" aria-labelledby="hero-heading">
+            <div class="q-hero-bg" aria-hidden="true"></div>
             <div class="q-wrap q-hero-grid">
                 <div class="q-hero-copy">
-                    <p class="q-eyebrow">For homeowners in Greenville, Winterville and Eastern NC</p>
+                    <div class="hero-badge q-hero-badge"><span class="badge-dot"></span>For homeowners in Greenville, Winterville and Eastern NC</div>
                     <h1 id="hero-heading">Get your free quote within 12 hours.</h1>
                     <p class="q-hero-sub">Fill out the short form and tell us what needs cleaning. We'll send your quote by text or email. No pressure, no obligation.</p>
                     <p class="q-hero-services">House washing, driveways and concrete, decks, roofs, windows and gutters.</p>
                     <ul class="q-trust">
-                        <li><span class="q-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><span data-review-count>258</span> five-star reviews</span></li>
-                        <li>Student-owned, Greenville NC</li>
-                        <li>Licensed &amp; insured</li>
+                        <li class="trust-item"><span class="q-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><span data-review-count>258</span> five-star reviews</span></li>
+                        <li class="trust-item"><span class="trust-icon" aria-hidden="true">&#10003;</span><span>Licensed &amp; insured</span></li>
+                        <li class="trust-item"><span class="trust-icon" aria-hidden="true">&#10003;</span><span>Student-owned, Greenville NC</span></li>
                     </ul>
-                    <div class="q-hero-media"><video class="q-hero-video" data-src="/images/landing/quote/hero-house-wash-timelapse.mp4" poster="/images/landing/quote/hero-house-wash-timelapse-start.webp" width="640" height="1136" autoplay loop muted playsinline preload="none" aria-label="Time-lapse of our crew soft washing a two-story house, green to clean"></video><p class="q-media-cap">One of our house washes, start to finish</p></div>
                 </div>
 
                 <div class="hero-form-card" id="hero-quote-form">
+                    <h2 class="hero-form-title">Get Your FREE Quote</h2>
                     <p class="hero-form-subtitle">Takes about a minute.</p>
                         <div class="form-progress">
                             <div class="form-progress-step active" id="progressStep1">
@@ -486,6 +501,7 @@ oaiq('init', {
                         </form>
                         <p class="q-risk">Free quote. No obligation. You pay after the job is done.</p>
                 </div>
+                <div class="q-hero-media"><video class="q-hero-video" data-src="/images/landing/quote/hero-house-wash-timelapse.mp4" poster="/images/landing/quote/hero-house-wash-timelapse-start.webp" width="640" height="1136" autoplay loop muted playsinline preload="none" aria-label="Time-lapse of our crew soft washing a two-story house, green to clean"></video><p class="q-media-cap">One of our house washes, start to finish</p></div>
             </div>
         </section>
 
