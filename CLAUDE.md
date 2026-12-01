@@ -13,6 +13,8 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             in the hamburger sidebar on every page. (The old note here said it was an unpublished
 │                             local-only draft; that has been untrue since 2026-09-24.) Contains DATED COPY: the founder
 │                             bios say "master's expected spring 2027" — needs refreshing after they graduate.
+│                             Team section (2026-11-30): groups Sales / Pressure Washing / Window Cleaning, plain HTML cards
+│                             (600x600 WebP in images/, initials circle when no photo, no bio = no paragraph). How-to comment above the groups.
 ├── what-to-expect.html    ← post-booking page texted to customers after they book ("What to Expect Before We Arrive").
 │                             Prep checklist, how each surface is cleaned, timing, weather, fees, payment + guarantee, FAQ.
 │                             Also publicly indexed so it doubles as a trust page for prospects. The CRM stores this exact
@@ -96,6 +98,9 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             same head tracking/pixels as index.html. Logo-only header, no nav, no internal links, footer =
 │                             phone + Privacy/Terms only (no "My account", Zach's call). No prices. noindex, not in sitemap.
 │                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
+│                             Hero (Nick, 2026-11-30): home page look (see-through house photo img_10000.webp, two-tone brand in header,
+│                             blue pills); phones = heading + trust pills, THEN form, THEN video (video has order:3 because style.css
+│                             gives .hero-form-card order:2). .q-hero uses overflow:clip so the form's sticky Next bar works.
 │                             Hero = house wash time-lapse (images/landing/quote/hero-house-wash-timelapse.mp4, from Video Editing
 │                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
 │                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards (Nick, 2026-11-29):
