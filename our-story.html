@@ -157,7 +157,16 @@
            left-align the longer bio text while the name and role stay centred. */
         #team-heading { margin-bottom: 0.5rem; }
         .team-member-section.alt-bg { background: rgba(255, 255, 255, 0.92); }
-        .team-member-section.alt-bg .team-grid { max-width: 560px; }
+        .team-member-section.alt-bg .team-grid { max-width: 1000px; grid-template-columns: 1fr; }
+        @media (min-width: 860px) { .team-member-section.alt-bg .team-grid { grid-template-columns: repeat(3, 1fr); } }
+        /* A group with only one or two people stays centred instead of stretching. */
+        @media (min-width: 860px) {
+            .team-member-section.alt-bg .team-grid.team-grid-solo { grid-template-columns: minmax(0, 360px); justify-content: center; }
+        }
+        /* Quiet label above each team group (Sales, Pressure Washing, Window Cleaning). */
+        .team-group-label { text-align: center; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary-light); margin: var(--space-lg) 0 var(--space-sm); }
+        /* Initials avatar for people without a photo yet: same circle and border as .team-photo. */
+        .team-initials { width: 200px; height: 200px; margin: 0 auto var(--space-sm); border-radius: 50%; border: 5px solid var(--primary-light); box-shadow: var(--shadow-lg); background: var(--off-white); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 3.2rem; color: var(--primary); box-sizing: border-box; }
         /* Bios read left-aligned across every profile, founders and team alike.
            The shared .team-member centres everything, which is fine for a name
            or a role but hard to read across a full paragraph. Photo, name and
@@ -423,6 +432,28 @@ src="https://www.facebook.com/tr?id=1251424400160038&ev=PageView&noscript=1"
                 <h2 id="team-heading" class="section-title animate-on-scroll">Meet the Team</h2>
                 <p class="story-intro-line animate-on-scroll">The students who make it happen, working their way through school the same way we did.</p>
 
+                <!--
+                    HOW TO ADD A PHOTO OR BIO LATER
+                    Copy the Garrett card below as the pattern. Photos go in images/ as 600x600 WebP
+                    (square, face centred, under 200 KB), e.g. images/first-last.webp.
+                    To add a photo: replace the <div class="team-initials"> block with a <div class="team-photo"><img ...></div> block.
+                    To add a bio: add a <p class="team-bio"> after the role line (credential spans first, then prose).
+                    Cards are plain HTML on purpose so the page works without JavaScript and search engines can read it.
+                -->
+
+                <p class="team-group-label animate-on-scroll">Sales</p>
+                <div class="team-grid team-grid-solo animate-on-scroll">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="images/christian-henry.webp" alt="Christian Henry of Carolina Cleaning Boys" loading="lazy" width="600" height="600">
+                        </div>
+                        <h3>Christian</h3>
+                        <p class="team-role">Sales Manager</p>
+                        <p class="team-bio"><span class="team-credential">B.S. Business Management, minor in Communications &middot; expected Spring 2027</span><span class="team-credential">Vice President of Logistics, ECU DECA &middot; ECU Men&#8217;s Club Volleyball</span>Leads our sales team and works on sales, team development and the customer experience as Carolina Cleaning Boys grows. Brings experience in event planning, promotions and customer relations.</p>
+                    </div>
+                </div>
+
+                <p class="team-group-label animate-on-scroll">Pressure Washing</p>
                 <div class="team-grid animate-on-scroll">
                     <div class="team-member">
                         <div class="team-photo">
@@ -435,6 +466,23 @@ src="https://www.facebook.com/tr?id=1251424400160038&ev=PageView&noscript=1"
 
                     <div class="team-member">
                         <div class="team-photo">
+                            <img src="images/greyson-ragan.webp" alt="Greyson Ragan of Carolina Cleaning Boys" loading="lazy" width="600" height="600">
+                        </div>
+                        <h3>Greyson</h3>
+                        <p class="team-role">Pressure Washing Technician</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-initials" aria-hidden="true">CR</div>
+                        <h3>Cole</h3>
+                        <p class="team-role">Pressure Washing Technician</p>
+                    </div>
+                </div>
+
+                <p class="team-group-label animate-on-scroll">Window Cleaning</p>
+                <div class="team-grid animate-on-scroll">
+                    <div class="team-member">
+                        <div class="team-photo">
                             <img src="images/eithen.webp" alt="Eithen McGuire of Carolina Cleaning Boys" loading="lazy" width="600" height="600">
                         </div>
                         <h3>Eithen</h3>
@@ -442,6 +490,20 @@ src="https://www.facebook.com/tr?id=1251424400160038&ev=PageView&noscript=1"
                         <p class="team-bio"><span class="team-credential">Learning about health and wealth so he can teach others</span><span class="team-credential">Fishing &middot; guitar &middot; baking, and the occasional bake sale for his community</span>Works jobs and talks with clients, and he&#8217;s one of the most polite, accommodating people on our crew. Customers notice.</p>
                     </div>
 
+                    <div class="team-member">
+                        <div class="team-initials" aria-hidden="true">BB</div>
+                        <h3>Brooks</h3>
+                        <p class="team-role">Window Cleaning Technician</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="images/brandt-sumner.webp" alt="Brandt Sumner of Carolina Cleaning Boys" loading="lazy" width="600" height="600">
+                        </div>
+                        <h3>Brandt</h3>
+                        <p class="team-role">Window Cleaning Technician</p>
+                        <p class="team-bio"><span class="team-credential">Freshman at East Carolina University, studying Nursing</span><span class="team-credential">Sports &middot; fishing &middot; health and wellness</span>Working toward becoming a Certified Registered Nurse Anesthetist. Interested in healthcare, medicine and finding ways to help others.</p>
+                    </div>
                 </div>
 
                 <div class="team-feature-photo animate-on-scroll">
