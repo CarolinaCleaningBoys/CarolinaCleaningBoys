@@ -34,7 +34,13 @@ function ccbPhoneOk(raw) {
 function ccbStepError(section, msg, focusEl) {
     var el = section.querySelector('.hero-form-error');
     if (el) { el.textContent = msg; } else { alert(msg); }
-    if (focusEl && focusEl.focus) focusEl.focus();
+    if (focusEl && focusEl.focus) {
+        focusEl.focus();
+    } else if (el && el.scrollIntoView) {
+        // No field to focus (property type / services). With the sticky Next bar the message can sit
+        // below the visible area, so bring it into view (style.css keeps it clear of the bar).
+        try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* never block the form */ }
+    }
 }
 function ccbValidateSection(section) {
     var err = section.querySelector('.hero-form-error');
@@ -51,13 +57,15 @@ function ccbValidateSection(section) {
     if (has('input[name="services"]') && !document.querySelectorAll('input[name="services"]:checked').length) { ccbStepError(section, 'Please select at least one service.'); return false; }
     return true;
 }
-// After Next/Back, bring the top of the form (progress bar included) back on
-// screen just under the sticky header. Without this, on a phone the new step
-// opened below the visitor and they had to scroll up (ticket 1edc2058,
-// 2026-11-22). Only called from Next/Back, never on page load. Never blocks.
+// After Next/Back, bring the top of the form card back on screen (just under the sticky header,
+// if the page has one). Without this, on a phone the new step opened below the visitor and they had
+// to scroll up (ticket 1edc2058, 2026-11-22). 2026-11-30 (Clarity): targets the whole card (not just
+// the progress bar) and scrolls whenever its top is above the header or in the lower part of the
+// screen. Only called from Next/Back, never on page load. Never blocks.
 function ccbScrollFormIntoView() {
     try {
-        var top = document.querySelector('#leadForm .form-progress') ||
+        var top = document.getElementById('hero-quote-form') ||
+            document.querySelector('#leadForm .form-progress') ||
             document.querySelector('.form-progress') ||
             document.getElementById('leadForm');
         if (!top || !top.getBoundingClientRect) return;
@@ -65,8 +73,8 @@ function ccbScrollFormIntoView() {
         var headerH = header ? header.getBoundingClientRect().height : 0;
         var gap = 12;
         var rectTop = top.getBoundingClientRect().top;
-        // Already fully visible below the header: leave the page where it is.
-        if (rectTop >= headerH && rectTop <= window.innerHeight - 40) return;
+        // Top already sitting near the top of the screen, under the header: leave the page where it is.
+        if (rectTop >= headerH && rectTop <= window.innerHeight * 0.35) return;
         var y = window.pageYOffset + rectTop - headerH - gap;
         if (y < 0) y = 0;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,6 +82,31 @@ function ccbScrollFormIntoView() {
             window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
         } catch (e2) {
             window.scrollTo(0, y);
+        }
+    } catch (e) { /* never block the form */ }
+}
+// Move keyboard/screen-reader focus into the new step without opening the phone keyboard.
+// Radios, checkboxes and dropdowns get focus on any device. A text box gets focus only with a
+// mouse/trackpad; on a touch screen focusing it would pop the keyboard up over the step, so the
+// step container is focused instead (no keyboard, and screen readers still announce the change).
+function ccbFocusStep(section) {
+    try {
+        if (!section) return;
+        // First control that is actually on screen (the radio/checkbox inputs themselves are display:none
+        // behind their styled labels and cannot take focus).
+        var first = null;
+        var all = section.querySelectorAll('input:not([type="hidden"]), select, textarea');
+        for (var k = 0; k < all.length; k++) {
+            if (all[k].getClientRects().length) { first = all[k]; break; }
+        }
+        var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        var type = first ? (first.type || '') : '';
+        var textLike = first && !(type === 'radio' || type === 'checkbox' || first.tagName === 'SELECT');
+        if (first && !(textLike && touch)) {
+            first.focus({ preventScroll: true });
+        } else {
+            if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+            section.focus({ preventScroll: true });
         }
     } catch (e) { /* never block the form */ }
 }
@@ -92,9 +125,23 @@ function ccbShowStep(target) {
     }
     var card = document.getElementById('hero-quote-form');
     if (card) card.scrollTop = 0;
-    ccbScrollFormIntoView();
     // Tell analytics (js/analytics-config.js) which step is showing.
     try { document.dispatchEvent(new CustomEvent('ccb:form-step', { detail: { step: target } })); } catch (e) { /* never block the form */ }
+    // The scroll + focus (and the map script, see nextFormStep) run just AFTER the browser has painted
+    // the new step, so the tap feels instant (INP). A later Next/Back cancels an earlier pending one.
+    window.ccbStepToken = (window.ccbStepToken || 0) + 1;
+    var token = window.ccbStepToken;
+    var after = function () {
+        if (token !== window.ccbStepToken) return;
+        ccbScrollFormIntoView();
+        ccbFocusStep(sections[target - 1]);
+        if (target === 2) ccbLoadMaps();
+    };
+    if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () { setTimeout(after, 0); });
+    } else {
+        setTimeout(after, 0);
+    }
 }
 function ccbLoadMaps() {
     if (window._mapsLoaded || typeof window.initAutocomplete !== 'function') return;
@@ -110,12 +157,25 @@ function nextFormStep(target) {
     var current = sections[target - 2];
     if (current && !ccbValidateSection(current)) return;
     ccbShowStep(target);
-    if (target === 2) ccbLoadMaps();
+    // (the Google Maps address script is loaded by ccbShowStep, right after the step is painted)
 }
 function prevFormStep(target) { ccbShowStep(target); }
 // Old names, in case any page still calls them.
 var nextStep = nextFormStep;
 var prevStep = prevFormStep;
+
+// While the form is on screen, phones/short windows show a sticky Back/Next/Submit bar at the bottom
+// edge. This flags <body class="ccb-form-in-view"> so style.css can tuck the floating quote button and
+// the back-to-top button out of its way. Purely cosmetic; if it fails nothing else changes.
+(function () {
+    try {
+        var f = document.getElementById('leadForm');
+        if (!f || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (en) {
+            document.body.classList.toggle('ccb-form-in-view', en[0].isIntersecting);
+        }).observe(f);
+    } catch (e) { /* cosmetic only */ }
+})();
 
 // ---- window questions, sending, tracking, submit ----
 function ccbRadioVal(name) {

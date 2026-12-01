@@ -404,3 +404,72 @@
 /* Home hero (2026-11-30, Zach): brand heading + supporting text start at the top of the hero, level with the
    quote form, so visitors see them without scrolling. Was align-items:center, which pushed them down beside the tall form. */
 .hero-split-layout { align-items: start; }
+
+/* ===== Quote form friction fix (2026-11-30, from Microsoft Clarity: rage clicks, scrolling friction, CLS) =====
+   Applies to every #leadForm (homepage, 6 services, 22 towns, lp/quote). Logic is in js/quote-form.js. */
+
+/* Stable height: the 3 steps share ONE grid cell, so the form is always as tall as its tallest step and
+   nothing below it jumps when Next/Back is tapped (layout shift). Inactive steps are visibility:hidden:
+   no clicks, no tabbing, not read out by screen readers. Back/Next/Submit sit at the bottom of the cell. */
+#leadForm { display: grid; }
+#leadForm .form-section { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; visibility: hidden; pointer-events: none; }
+#leadForm .form-section.active { visibility: visible; pointer-events: auto; }
+#leadForm .form-section:focus { outline: none; }
+#leadForm .form-nav-buttons { margin-top: auto; padding-top: 0.5rem; }
+#leadForm .form-nav-buttons .btn { min-height: 48px; margin-top: 0; }
+#leadForm .form-nav-buttons .btn-secondary { flex: 0 0 32%; padding-left: 0.5rem; padding-right: 0.5rem; }
+#leadForm .form-nav-buttons .btn-hero-submit { padding-left: 0.75rem; padding-right: 0.75rem; }
+#leadForm .hero-form-error { scroll-margin-bottom: 7rem; }
+
+/* Tighter vertical spacing so a step fits in about 650px on a laptop screen. */
+#leadForm .form-group { margin-bottom: 0.8rem; }
+#leadForm .form-row { gap: 0 0.75rem; }  /* the fields' own bottom margin already spaces the rows */
+#leadForm .form-label { margin-bottom: 0.3rem; }
+#leadForm .form-input, #leadForm .form-select { padding: 0.65rem 0.8rem; }
+#leadForm .form-textarea { padding: 0.65rem 0.8rem; min-height: 84px; }
+#leadForm .form-help { margin-bottom: 0.35rem; }
+#leadForm .sms-consent-label { padding: 0.65rem 0.8rem; }
+#leadForm .ccb-win-details summary { min-height: 44px; display: flex; align-items: center; }
+#leadForm .ccb-win-details summary::before { margin-right: 0.35em; }
+/* "Select all that apply" shares the line with "Type of Service" instead of taking its own row. */
+#leadForm .form-label + .form-help { margin: -1.55rem 0 0.4rem; text-align: right; line-height: 1.2; }
+#leadForm .checkbox-grid { gap: 0.4rem; }
+@media (pointer: fine) {
+    #leadForm .radio-label, #leadForm .checkbox-label { min-height: 36px; }
+}
+/* On the hero card the form used to be a second card inside the card (double padding + shadow). */
+.hero-form-card #leadForm.estimate-form { padding: 0; box-shadow: none; background: transparent; border-radius: 0; max-width: none; }
+.hero-form-card { padding: 1rem 1.5rem; }
+.hero-form-card .hero-form-subtitle { margin-bottom: 0.5rem; }
+.hero-form-card .form-progress { margin-bottom: 0.75rem; padding: 0.25rem; background: none; }
+.hero-form-card .form-progress-number { width: 28px; height: 28px; }
+
+/* Phones: keep paired fields side by side so each step is shorter. */
+@media (max-width: 499px) {
+    #leadForm .form-row:has(#first_name) { grid-template-columns: 1fr 1fr; }
+    #leadForm .form-row:has(#city) { grid-template-columns: 1fr 6.5rem; }
+    #leadForm .form-row:has(#city) .form-group-small { max-width: none; }
+    #formStep1 .radio-group { flex-wrap: nowrap; gap: 0.5rem; }
+    #formStep1 .radio-label { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.5rem; font-size: 0.85rem; gap: 0.4rem; }
+}
+@media (max-width: 399px) {
+    #formStep1 .radio-label { padding: 0.6rem 0.35rem; font-size: 0.78rem; gap: 0.3rem; }
+}
+
+/* Phones and short windows: Back/Next/Submit stay pinned to the bottom edge while the form is on screen
+   (inside the form's own box, so they never leave the card). On lp/quote the fixed phone bar (.q-sticky)
+   hides whenever any part of the form is on screen, so the two are never showing together. */
+@media (max-width: 768px), (max-height: 760px) {
+    #leadForm .form-nav-buttons { position: sticky; bottom: 0; z-index: 20; padding: 0.9rem 0 calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 0.8rem); }
+    body.ccb-form-in-view #ccb-back-to-top, body.ccb-form-in-view .floating-cta { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}
+/* The pulsing glow on the form buttons repaints every frame; on phones that costs responsiveness. */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    #leadForm .btn-hero-submit { animation: none; }
+}
+
+/* position:sticky does not work inside an overflow:hidden box. The homepage hero holds the quote form, so it
+   uses overflow:clip instead (same clipping, but not a scroll container). Older browsers keep overflow:hidden. */
+@supports (overflow: clip) {
+    .hero { overflow: clip; }
+}

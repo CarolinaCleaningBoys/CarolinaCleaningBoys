@@ -39,7 +39,9 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   │                         step navigation, window questions, CRM POST, Meta Lead + Ads conversion, success/error. The
 │   │                         page's <form data-form-source="full_form|service_page|location_hub"> sets form_source. One file =
 │   │                         one point of failure: run node scripts/check-form-scripts.js after ANY edit (it now parses js/*.js).
-│   ├── window-guide.js    ← "How do we count windows?" tap-to-open link under the #win_count box (Zach 2026-11-03). Shows
+│   ├── window-guide.js    ← under the #win_count box: an always-visible one-line hint + a 44px "How do we count windows?" button that
+│   │                         opens a panel (tap ANYWHERE on it, or "Got it"/Escape, closes it; was a nested <details> that rage-clicked
+│   │                         in Clarity, 2026-11-30) (Zach 2026-11-03). Shows
 │   │                         images/how-to-count-windows.webp (34 KB copy of the CRM's texted guide picture), downloaded only
 │   │                         when opened. Loaded by quote-form.js (only on pages with #win_count) and directly by
 │   │                         lp/window-cleaning. The CRM also texts the same picture to every window lead (welcome text).
@@ -344,6 +346,8 @@ All **22 towns** use ONE template, `locations/{town}/index.html` (clean URL `/lo
 - Redirect stubs: `<meta name="robots" content="noindex, follow">`, canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
 
 Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebulon do **not** have pages, despite hero photos staged in `images/locations/`. Treat them as planned, not built.
+
+**Quote form layout (2026-11-30, Clarity fixes; CSS at the end of style.css, logic in js/quote-form.js):** the 3 steps share ONE grid cell (`#leadForm{display:grid}`, inactive steps `visibility:hidden`) so the form is always as tall as its tallest step (no layout shift when Next/Back is tapped). Back/Next/Submit are `position:sticky` at the bottom on phones and short windows (<=768px wide or <=760px tall); `.hero{overflow:clip}` is needed so that works on the homepage (sticky breaks inside `overflow:hidden`). On lp/quote the fixed phone bar `.q-sticky` hides whenever any part of the form is on screen, so the two never show together; `body.ccb-form-in-view` hides the floating quote and back-to-top buttons for the same reason. After Next/Back the card scrolls to its top and focus moves into the step (text boxes only get focus with a mouse; touch screens focus the step container so no keyboard pops up).
 
 **Quote form (standardized 2026-10-14):** every #leadForm page has the same steps: 1 contact (property type, name, email, phone, SMS consent directly under phone - unchecked, optional; wording shortened 2026-11-28 (no-sharing sentence kept in full: Telnyx checker needs it) and identical on all 37 forms. It must match CRM `src/lib/consent/website-consent-text.ts` (stored as evidence on every opt-in) and the 10DLC campaign C6IM5XD: change all three together, CRM first), 2 property + service (street, city, state, services, optional window questions), 3 details (how did you hear, notes, submit). Page-specific bits stay in the HTML: hidden `_subject`, city default on town pages, the service pre-ticked on service pages. The logic is in `js/quote-form.js`. The 7 `lp/` pages keep their own single-step form and flat payload (different design on purpose).
 
