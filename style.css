@@ -560,3 +560,10 @@ section[id].win-reviews { scroll-margin-top: 90px; }
 
 /* Small phones (iPhone SE, 12/13 mini): the header quote pill hid its own words and showed as a blank orange blob */
 @media (max-width:380px){.nav-cta-upgraded{border-radius:50px;padding:0.55rem 0.8rem !important}.nav-cta-upgraded::after{content:'Quote';position:relative}}
+
+/* One-line link to the window page under each service FAQ */
+.svc-window-link{max-width:800px;margin:1.75rem auto 0;text-align:center;color:#444;line-height:1.7}
+.svc-window-link a{color:#2E4F66;font-weight:700;text-decoration:underline}
+
+/* Keep the decorative bubbles behind the FAQ text (they covered it on phones) */
+.faq-section > .container{position:relative;z-index:1}
