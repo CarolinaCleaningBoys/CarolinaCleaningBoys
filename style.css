@@ -540,3 +540,20 @@
     body.ccb-form-in-view .ccb-mobile-bar { transform: translateY(110%); visibility: hidden; }
 }
 @media print { .ccb-mobile-bar { display: none !important; } }
+
+/* Quote form errors: every problem shown at once, under its own box (2026-12-15) */
+.ccb-field-error { margin: 0.25rem 0 0; font-size: 0.82rem; line-height: 1.35; font-weight: 700; color: #b91c1c; }
+.form-input.ccb-bad, .form-select.ccb-bad { border-color: #dc2626; background: #fff5f5; }
+.ccb-bad-group { outline: 2px solid #dc2626; outline-offset: 5px; border-radius: 8px; }
+
+/* Reviews page: jump links by service */
+.rv-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 900px; margin: 1.6rem auto 0; padding: 0 1rem; }
+.rv-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1rem; border-radius: 50px; border: 2px solid #2E4F66; color: #2E4F66; font-weight: 700; font-size: 0.92rem; background: #fff; }
+.rv-jump a:hover { background: #2E4F66; color: #fff; }
+.rv-grid + .win-more { margin-top: 1rem; }
+section[id].win-reviews { scroll-margin-top: 90px; }
+
+/* Commercial pages */
+.comm-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.comm-list li { position: relative; padding: 0 0 0 1.5rem; margin-bottom: 0.7rem; line-height: 1.7; color: #444; }
+.comm-list li::before { content: ''; position: absolute; left: 0.2rem; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: #6FAFD8; }

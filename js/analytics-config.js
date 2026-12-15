@@ -18,7 +18,7 @@
  */
 /*
  * Microsoft Clarity (heatmaps + anonymous session replays), project "Carolina Cleaning Boys website".
- * Added 2026-11-29. Masking = Balanced (form typing is hidden). Loads after the first scroll/tap/keypress
+ * Added 2026-11-29. Masking = Balanced (form typing is hidden). Loads 1.5 s after the first scroll/tap/keypress
  * or 3 s after page load, whichever comes first, so it never slows the first paint. Off on localhost.
  */
 (function () {
@@ -32,7 +32,8 @@
       var t = document.createElement('script'); t.async = true; t.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
       var y = document.getElementsByTagName('script')[0]; y.parentNode.insertBefore(t, y);
     }
-    ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (x) { window.addEventListener(x, go, { once: true, passive: true }); });
+    // 1.5 s after the first tap/scroll, not on it: loading during the tap made the form feel slow (INP, 2026-12-15).
+    ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (x) { window.addEventListener(x, function () { setTimeout(go, 1500); }, { once: true, passive: true }); });
     if (document.readyState === 'complete') { setTimeout(go, 3000); } else { window.addEventListener('load', function () { setTimeout(go, 3000); }); }
   } catch (e) { /* analytics must never break the page */ }
 })();
@@ -55,6 +56,7 @@ const GA4_ID = 'G-WTNJTD8VC9';
   var pageType = (path === '/' || path === '/index.html') ? 'home'
     : path.indexOf('/services/') === 0 ? 'service'
     : path.indexOf('/locations/') === 0 ? 'city'
+    : path.indexOf('/commercial/') === 0 ? 'commercial'
     : path.indexOf('/lp/') === 0 ? 'landing'
     : 'other';
 

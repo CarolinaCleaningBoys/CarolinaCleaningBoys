@@ -15,7 +15,9 @@
   function load(v) {
     if (v.getAttribute('data-loaded')) return;
     v.setAttribute('data-loaded', '1');
-    v.src = v.getAttribute('data-src');
+    // data-src-phone (optional) = a much smaller file for narrow screens
+    var phone = v.getAttribute('data-src-phone');
+    v.src = (phone && window.matchMedia && window.matchMedia('(max-width: 899px)').matches) ? phone : v.getAttribute('data-src');
     v.load();
     if (v.hasAttribute('autoplay')) {
       var p = v.play();

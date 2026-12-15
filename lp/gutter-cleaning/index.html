@@ -16,7 +16,17 @@
 <meta property="og:url" content="https://carolinacleaningboys.com/lp/gutter-cleaning/">
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17822819353"></script>
+<script>
+/* CCB 2026-12-15: one loader for the ad/analytics files (Google, Meta, OpenAI). It waits until 3 s after the page
+   has loaded, or 1.5 s after the first tap/scroll, so they never fight with someone filling in the form.
+   Events queue until each file arrives, so nothing is lost. */
+window.ccbLater = function (go) {
+  var d = 0, run = function () { if (d) return; d = 1; go(); };
+  ['scroll','touchstart','pointerdown','keydown'].forEach(function (x) { addEventListener(x, function () { setTimeout(run, 1500); }, { once: true, passive: true }); });
+  if (document.readyState === 'complete') { setTimeout(run, 3000); } else { addEventListener('load', function () { setTimeout(run, 3000); }); }
+};
+ccbLater(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17822819353'; document.head.appendChild(s); });
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -32,7 +42,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-var go=function(){if(go.d)return;go.d=1;s.parentNode.insertBefore(t,s)};/* CCB 2026-10-16: load Meta's file on first interaction or 3s after page load (whichever first). Events (init, PageView, Lead) queue in fbq until it loads, so none are dropped. */['scroll','touchstart','pointerdown','keydown'].forEach(function(x){f.addEventListener(x,go,{once:true,passive:true})});if(b.readyState==='complete'){setTimeout(go,3000)}else{f.addEventListener('load',function(){setTimeout(go,3000)})}}(window, document,'script',
+var go=function(){if(go.d)return;go.d=1;s.parentNode.insertBefore(t,s)};/* CCB 2026-10-16: load Meta's file late, through window.ccbLater at the top of the page. Events (init, PageView, Lead) queue in fbq until it loads, so none are dropped. */f.ccbLater(go)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1251424400160038');
 fbq('track', 'PageView');
@@ -49,7 +59,7 @@ try {
   var q = function () { q.q.push(arguments); };
   q.q = []; w.oaiq = q;
   var js = d.createElement(s); js.async = true; js.src = u;
-  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+  w.ccbLater(function () { var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f); });
 })(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
 // Pixel ID is public by design - it ships in the browser on every pageview.
 // debug stays off in production so visitors never see our pixel activity.
@@ -248,38 +258,38 @@ textarea.lp-field{resize:vertical}
           <div class="lp-row2">
             <div>
               <label class="sr-only" for="first_name">First name</label>
-              <input class="lp-field" id="first_name" name="first_name" required placeholder="First name">
+              <input class="lp-field" id="first_name" name="first_name" required placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
             </div>
             <div>
               <label class="sr-only" for="last_name">Last name</label>
-              <input class="lp-field" id="last_name" name="last_name" required placeholder="Last name">
+              <input class="lp-field" id="last_name" name="last_name" required placeholder="Last name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next">
             </div>
           </div>
 
           <div>
             <label class="sr-only" for="phone">Phone</label>
-            <input class="lp-field" id="phone" name="phone" type="tel" required placeholder="Phone">
+            <input class="lp-field" id="phone" name="phone" type="tel" required placeholder="Phone" autocomplete="tel" inputmode="tel">
           </div>
           <div>
             <label class="sr-only" for="email">Email</label>
-            <input class="lp-field" id="email" name="email" type="email" required placeholder="Email">
+            <input class="lp-field" id="email" name="email" type="email" required placeholder="Email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
           </div>
           <div>
             <label class="sr-only" for="address">Street address</label>
-            <input class="lp-field" id="address" name="address" placeholder="Street address">
+            <input class="lp-field" id="address" name="address" placeholder="Street address" autocomplete="address-line1" autocapitalize="words">
           </div>
           <div class="lp-row3">
             <div>
               <label class="sr-only" for="city">City</label>
-              <input class="lp-field" id="city" name="city" placeholder="City">
+              <input class="lp-field" id="city" name="city" placeholder="City" autocomplete="address-level2" autocapitalize="words">
             </div>
             <div>
               <label class="sr-only" for="state">State</label>
-              <input class="lp-field" id="state" name="state" value="NC" placeholder="State">
+              <select class="lp-field" id="state" name="state" autocomplete="address-level1"><option value="NC" selected>NC</option><option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option><option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="DC">DC</option><option value="FL">FL</option><option value="GA">GA</option><option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option><option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option><option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option></select>
             </div>
             <div>
               <label class="sr-only" for="zip">ZIP</label>
-              <input class="lp-field" id="zip" name="zip" placeholder="ZIP">
+              <input class="lp-field" id="zip" name="zip" placeholder="ZIP" autocomplete="postal-code" inputmode="numeric">
             </div>
           </div>
           <div>
@@ -403,13 +413,13 @@ textarea.lp-field{resize:vertical}
       </div>
       <div class="lp-review-card">
         <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="lp-review-text">"They did an amazing job cleaning the house. They reached out to my neighbor and I saw how well they did and had them come do mine after. My house is sparkling!"</p>
-        <div class="lp-review-author">Noah P. <span class="lp-review-source">&middot; Google</span></div>
+        <p class="lp-review-text">"Garrett came out and cleaned our gutters. He was an impressive young man and did an outstanding job. Definitely would use them again. Carolina Cleaning Boys was very reasonable and professional."</p>
+        <div class="lp-review-author">Kaye <span class="lp-review-source">&middot; Google</span></div>
       </div>
       <div class="lp-review-card">
         <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="lp-review-text">"Garrett came out and cleaned our gutters. He was an impressive young man and did an outstanding job. Definitely would use them again. Carolina Cleaning Boys was very reasonable and professional."</p>
-        <div class="lp-review-author">Kaye <span class="lp-review-source">&middot; Google</span></div>
+        <p class="lp-review-text">"Sam and his team did an outstanding job on my house. They pressure washed everything beautifully, cleared the gutters, and cleaned all the leaves from the backyard. They were very communicative, friendly, and easy to work with. I will definitely be reaching out again for other projects in the future."</p>
+        <div class="lp-review-author">Justin A. <span class="lp-review-source">&middot; Google</span></div>
       </div>
     </div>
   </section>

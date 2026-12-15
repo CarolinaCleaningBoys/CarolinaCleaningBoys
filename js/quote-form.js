@@ -31,32 +31,93 @@ function ccbPhoneOk(raw) {
     if (d.charAt(0) === '0' || d.charAt(0) === '1') return false;
     return true;
 }
-function ccbStepError(section, msg, focusEl) {
+// ---- step errors: ALL of them at once, each one under its own box (2026-12-15, Clarity: people tapped Next
+// several times because the form only ever named one problem at a time, and most pages used a pop-up alert) ----
+function ccbClearFieldError(el) {
+    if (!el) return;
+    el.classList.remove('ccb-bad');
+    el.removeAttribute('aria-invalid');
+    var msg = document.getElementById('ccbErr_' + (el.id || 'x'));
+    if (msg) { msg.parentNode.removeChild(msg); el.removeAttribute('aria-describedby'); }
+}
+function ccbFieldError(el, text) {
+    ccbClearFieldError(el);
+    var p = document.createElement('p');
+    p.className = 'ccb-field-error';
+    p.id = 'ccbErr_' + el.id;
+    p.textContent = text;
+    el.classList.add('ccb-bad');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+    el.insertAdjacentElement('afterend', p);
+    var clear = function () { ccbClearFieldError(el); el.removeEventListener('input', clear); el.removeEventListener('change', clear); };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+}
+// The one-line summary just above the Next button (made here on pages whose HTML doesn't have it).
+function ccbErrorLine(section) {
     var el = section.querySelector('.hero-form-error');
-    if (el) { el.textContent = msg; } else { alert(msg); }
-    if (focusEl && focusEl.focus) {
-        focusEl.focus();
-    } else if (el && el.scrollIntoView) {
-        // No field to focus (property type / services). With the sticky Next bar the message can sit
-        // below the visible area, so bring it into view (style.css keeps it clear of the bar).
-        try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* never block the form */ }
+    if (!el) {
+        el = document.createElement('div');
+        el.className = 'hero-form-error';
+        el.setAttribute('aria-live', 'polite');
+        var nav = section.querySelector('.form-nav-buttons');
+        if (nav) { nav.parentNode.insertBefore(el, nav); } else { section.appendChild(el); }
     }
+    return el;
 }
 function ccbValidateSection(section) {
-    var err = section.querySelector('.hero-form-error');
-    if (err) err.textContent = '';
-    var has = function (sel) { return section.querySelector(sel); };
-    var val = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
-    if (has('input[name="property_type"]') && !document.querySelector('input[name="property_type"]:checked')) { ccbStepError(section, 'Please select a property type.'); return false; }
-    if (has('#first_name') && !val('first_name')) { ccbStepError(section, 'Please enter your first name.', document.getElementById('first_name')); return false; }
-    if (has('#last_name') && !val('last_name')) { ccbStepError(section, 'Please enter your last name.', document.getElementById('last_name')); return false; }
-    if (has('#email') && !val('email')) { ccbStepError(section, 'Please enter your email address.', document.getElementById('email')); return false; }
-    if (has('#phone') && !ccbPhoneOk(val('phone'))) { ccbStepError(section, "Please double-check your phone number. We'll text your quote to it.", document.getElementById('phone')); return false; }
-    if (has('#street_address') && !val('street_address')) { ccbStepError(section, 'Please enter your street address.', document.getElementById('street_address')); return false; }
-    if (has('#city') && !val('city')) { ccbStepError(section, 'Please enter your city.', document.getElementById('city')); return false; }
-    if (has('input[name="services"]') && !document.querySelectorAll('input[name="services"]:checked').length) { ccbStepError(section, 'Please select at least one service.'); return false; }
-    return true;
+    var line = ccbErrorLine(section);
+    line.textContent = '';
+    var bad = [];
+    var need = function (id, text, ok) {
+        var el = section.querySelector('#' + id);
+        if (!el) return;
+        ccbClearFieldError(el);
+        var v = String(el.value || '').trim();
+        if (ok ? ok(v) : v) return;
+        ccbFieldError(el, typeof text === 'function' ? text(v) : text);
+        bad.push(el);
+    };
+    var pt = section.querySelector('input[name="property_type"]');
+    var noType = pt && !document.querySelector('input[name="property_type"]:checked');
+    need('first_name', 'Please add your first name.');
+    need('last_name', 'Please add your last name.');
+    need('email', 'Please add your email.');
+    need('phone', function (v) {
+        return v ? "Please double-check this number. We'll text your quote to it." : 'Please add your phone number.';
+    }, ccbPhoneOk);
+    need('street_address', 'Please add your street address.');
+    need('city', 'Please add your city.');
+    var group = section.querySelector('#ccbServices') || section.querySelector('.checkbox-grid');
+    var noSvc = section.querySelector('input[name="services"]') && !document.querySelectorAll('input[name="services"]:checked').length;
+    if (group) group.classList.toggle('ccb-bad-group', !!noSvc);
+    if (!bad.length && !noType && !noSvc) return true;
+
+    var parts = [];
+    if (noType) parts.push('Pick Residential or Commercial.');
+    if (bad.length === 1) parts.push('One box above still needs a look.');
+    if (bad.length > 1) parts.push(bad.length + ' boxes above still need a look.');
+    if (noSvc) parts.push('Pick at least one service.');
+    line.textContent = parts.join(' ');
+
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var first = bad[0] || (noSvc ? group : line);
+    // One problem (or a mouse): put the cursor there. Several on a phone: just show them, because opening the
+    // keyboard would cover the other red boxes.
+    if (bad.length && (bad.length === 1 || !touch)) {
+        bad[0].focus();
+    } else if (first && first.scrollIntoView) {
+        try { first.scrollIntoView({ block: 'center' }); } catch (e) { /* never block the form */ }
+    }
+    return false;
 }
+// Picking a service clears the red outline around the service list.
+document.addEventListener('change', function (e) {
+    if (!e.target || e.target.name !== 'services') return;
+    var g = e.target.closest ? e.target.closest('.ccb-bad-group') : null;
+    if (g) { g.classList.remove('ccb-bad-group'); }
+});
 // After Next/Back, bring the top of the form card back on screen (just under the sticky header,
 // if the page has one). Without this, on a phone the new step opened below the visitor and they had
 // to scroll up (ticket 1edc2058, 2026-11-22). 2026-11-30 (Clarity): targets the whole card (not just
@@ -151,6 +212,19 @@ function ccbLoadMaps() {
     s.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBMgQPLJlz8BrHJ7T6WJuJf54KU2JcwqN8&libraries=places&callback=initAutocomplete&loading=async';
     s.async = true;
     document.head.appendChild(s);
+    ccbKeepAddressAutofill();
+}
+// Google's address box switches the browser's own autofill OFF on the street field. On phones the two don't
+// clash (autofill sits on the keyboard), so switch it back on there. Computers keep only Google's list.
+function ccbKeepAddressAutofill() {
+    try {
+        var el = document.getElementById('street_address');
+        if (!el || !('MutationObserver' in window)) return;
+        if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
+        new MutationObserver(function () {
+            if (el.getAttribute('autocomplete') !== 'address-line1') el.setAttribute('autocomplete', 'address-line1');
+        }).observe(el, { attributes: true, attributeFilter: ['autocomplete'] });
+    } catch (e) { /* never block the form */ }
 }
 function nextFormStep(target) {
     var sections = ccbFormSections();
@@ -387,6 +461,12 @@ function ccbGetAttribution() {
 function submitForm(e) {
     e.preventDefault();
     var form = document.getElementById('leadForm');
+
+    // Enter / Go on the keyboard in step 1 or 2 submits the whole form. Treat it as a tap on Next.
+    var steps = ccbFormSections();
+    for (var i = 0; i < steps.length - 1; i++) {
+        if (steps[i].classList.contains('active')) { nextFormStep(i + 2); return; }
+    }
 
     // Honeypot: a real visitor never fills this in. Silently drop bot submissions.
     var hp = form.querySelector('#company_website');
