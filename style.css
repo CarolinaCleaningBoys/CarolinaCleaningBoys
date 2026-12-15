@@ -557,3 +557,6 @@ section[id].win-reviews { scroll-margin-top: 90px; }
 .comm-list { list-style: none; margin: 0 0 1rem; padding: 0; }
 .comm-list li { position: relative; padding: 0 0 0 1.5rem; margin-bottom: 0.7rem; line-height: 1.7; color: #444; }
 .comm-list li::before { content: ''; position: absolute; left: 0.2rem; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: #6FAFD8; }
+
+/* Small phones (iPhone SE, 12/13 mini): the header quote pill hid its own words and showed as a blank orange blob */
+@media (max-width:380px){.nav-cta-upgraded{border-radius:50px;padding:0.55rem 0.8rem !important}.nav-cta-upgraded::after{content:'Quote';position:relative}}

@@ -62,7 +62,6 @@ ccbLater(function () { var s = document.createElement('script'); s.async = true;
     <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
     <link rel="manifest" href="site.webmanifest">
 
-    <link rel="preload" as="image" href="images/work/driveway-concrete/driveway-concrete-07.webp" fetchpriority="high">
     <!-- Map library: Leaflet 1.9.4 + markercluster 1.5.3, self-hosted (pinned, see vendor/*/LICENSE) -->
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +72,8 @@ ccbLater(function () { var s = document.createElement('script'); s.async = true;
         /* SEO Fixes - Contrast improvement for accessibility */
         .section-subtitle { color: #555 !important; }
         @media (max-width: 768px) { .logo-img { max-height: 60px !important; width: auto !important; } }
+        /* keep the decorative bubbles behind the words and buttons */
+        main { position: relative; z-index: 1; }
     </style>
 
     <!-- Meta Pixel Code -->

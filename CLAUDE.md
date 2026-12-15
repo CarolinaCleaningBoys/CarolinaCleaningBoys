@@ -349,7 +349,7 @@ All **22 original towns** use ONE template, `locations/{town}/index.html` (clean
 - The 8 towns that used to live at `locations/{town}/pressure-washing.html` (Ayden, Bethel, Farmville, Fountain, Greenville, Grimesland, Simpson, Winterville) were moved to `index.html` on 2026-10-14. Their old `pressure-washing.html`, `gutter-cleaning.html`, `roof-cleaning.html`, `soft-washing.html` and `surface-cleaning.html` are now **noindex redirect stubs** to `/locations/{town}/`. Don't edit the stubs; edit `index.html`.
 - **The town is spelled Kenly.** `locations/kenly/index.html` is the page; `locations/kenley/` and `locations/kenly/pressure-washing.html` are stubs. `knightdale/` is a stub to the hub.
 - Local details on town pages came from the old pages only (no invented landmarks). Keep it that way.
-- Redirect stubs: `<meta name="robots" content="noindex, follow">`, canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
+- Redirect stubs: NO noindex tag (removed 2026-12-15: it can stop Google passing the old page's ranking to the new one), canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
 
 Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebulon do **not** have pages, despite hero photos staged in `images/locations/`. Treat them as planned, not built.
 
@@ -370,6 +370,7 @@ Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebul
 - **Ad/analytics scripts** (Google tag, Meta, OpenAI) load through `window.ccbLater` at the top of every page: 3 s after load, or 1.5 s after the first tap/scroll. Clarity does the same in analytics-config.js. Google Maps loads on form step 2 only (the eager tag on 5 service pages was removed).
 - **lp/quote:** phones show only headline + review count above the form; `data-src-phone` on a `<video>` = smaller file under 900px wide (lazy-video.js); reviews are a swipe row with arrows, each review once.
 - **Commercial:** `/commercial/`, `/commercial/property-managers/`, `/commercial/hoas/`, `/commercial/restaurants-retail/` (`data-form-source="commercial_page"`). Zach confirmed 2026-12-15: recurring plans, multi-property quotes, before/after photos after every job, after-hours work, proof of insurance on request. No HOA jobs in the CRM yet: don't claim any. Only businesses already on our-work.html are named.
+- **All lp/ pages are noindex, follow** (Zach 2026-12-15). New town pages: `/locations/washington/` and `/locations/chocowinity/` (35 and 20 completed jobs).
 - **Window price range = $150 to $750** (Zach 2026-12-15; was $100 to $500).
 - **Clarity baseline for lp/quote (before this change):** 480 mobile views, ~6% start the form, 18 submits, 47 Next taps for ~28 starters. Compare 2 weeks after it goes live.
 
@@ -412,3 +413,5 @@ Each page:
 - Attribution capture IIFE fills hidden UTM/click-ID inputs directly from the URL query string (falls back to the `_gcl_aw` cookie for `gclid`, then to the `ccb_attribution` localStorage bundle other pages already write) — a different, simpler contract than `index.html`'s `ccbGetAttribution()` object, chosen because the CRM endpoint expects flat top-level fields, not a nested `attribution` object.
 - **Attribution lifetime + Meta cookies (2026-11-02):** `ccb_attribution` now expires after **90 days** (`7776000000` ms; was 30 days) in every writer/reader (36 HTML pages + `js/quote-form.js`). Every lead POST to `/api/leads/web` (`js/quote-form.js` and all 7 `lp/*/index.html`) also sends flat `fbc` and `fbp` fields, read from the `_fbc`/`_fbp` cookies at submit time; if `_fbc` is missing but an `fbclid` is known (URL, hidden input, or saved attribution) `fbc` is built as `fb.1.<captured_at or now>.<fbclid>`. Missing values are omitted; wrapped in try/catch so a submit is never blocked.
 - Always run `node scripts/check-form-scripts.js` after editing — same silent-form-death risk as every other page (see above).
+
+- **`scripts/check-form-scripts.js` also fails on a page that lost its stylesheet (2026-12-15).** A generated edit cut the whole `<link>`/`<style>` block out of `services/window-cleaning.html` and every script check still passed; only opening the page showed it. After any scripted edit to many pages, open a few in a browser.

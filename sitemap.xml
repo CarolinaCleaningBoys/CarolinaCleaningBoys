@@ -6,8 +6,28 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://carolinacleaningboys.com/commercial/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://carolinacleaningboys.com/commercial/hoas/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://carolinacleaningboys.com/commercial/property-managers/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://carolinacleaningboys.com/commercial/restaurants-retail/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://carolinacleaningboys.com/locations/</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-15</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -27,6 +47,11 @@
     </url>
     <url>
         <loc>https://carolinacleaningboys.com/locations/black-creek/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://carolinacleaningboys.com/locations/chocowinity/</loc>
         <lastmod>2026-12-15</lastmod>
         <priority>0.8</priority>
     </url>
@@ -126,6 +151,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://carolinacleaningboys.com/locations/washington/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://carolinacleaningboys.com/locations/wilson/</loc>
         <lastmod>2026-12-15</lastmod>
         <priority>0.8</priority>
@@ -147,12 +177,12 @@
     </url>
     <url>
         <loc>https://carolinacleaningboys.com/our-story.html</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-15</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://carolinacleaningboys.com/our-work.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-15</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -192,26 +222,6 @@
     </url>
     <url>
         <loc>https://carolinacleaningboys.com/what-to-expect.html</loc>
-        <lastmod>2026-12-15</lastmod>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://carolinacleaningboys.com/commercial/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://carolinacleaningboys.com/commercial/property-managers/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://carolinacleaningboys.com/commercial/hoas/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://carolinacleaningboys.com/commercial/restaurants-retail/</loc>
         <lastmod>2026-12-15</lastmod>
         <priority>0.7</priority>
     </url>

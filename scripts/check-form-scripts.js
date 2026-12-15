@@ -92,6 +92,20 @@ for (const file of files) {
     continue; // don't try to parse a corrupted file
   }
 
+  // (3) Lost-stylesheet check (2026-12-15: services/window-cleaning.html lost its whole <link>/<style>
+  // block and every other check still passed). Any page with a <body> needs style.css or its own <style>,
+  // and a page using the shared site header must load style.css.
+  const page = buf.toString('utf8');
+  if (file.endsWith('.html') && /<body/i.test(page) && !/http-equiv=["']refresh/i.test(page)) {
+    const linked = /<link[^>]+href=["'][^"']*style\.css/i.test(page);
+    const needsShared = /class=["'][^"']*nav-cta/.test(page);
+    if (!linked && (needsShared || !/<style/i.test(page))) {
+      if (problems === 0) console.error('ERROR: lead-form / HTML integrity check failed.\n');
+      console.error(`  ${file}: does not load style.css, so it would show up unstyled.\n`);
+      problems++;
+    }
+  }
+
   // (1) Inline-script parse check. Shared JS files (js/*.js, e.g. js/quote-form.js,
   // which every lead form loads) are parsed whole.
   const html = buf.toString('utf8');

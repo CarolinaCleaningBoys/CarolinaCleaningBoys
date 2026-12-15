@@ -128,7 +128,7 @@ ccbLater(function () { var s = document.createElement('script'); s.async = true;
         .q-trust .trust-item { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
         .q-trust .trust-icon { width: 18px; height: 18px; flex: none; }
         /* Phones: only the headline + review count sit above the form (Clarity 2026-12-15: most people never reached it) */
-        @media (max-width: 899px) { .q-hero { padding-top: 10px; } .q-hero-grid { gap: 10px; } .q-hero-sub, .q-hero-services, .q-hero-badge, .q-trust li:not(.q-trust-rev) { display: none; } .q-hero h1 { margin-bottom: 0.45rem; } .q-trust .trust-item { padding: 0.15rem 0.6rem; } }
+        @media (max-width: 899px) { .q-hero { padding-top: 10px; } .q-hero-grid { gap: 10px; } .q-hero .hero-form-subtitle { font-size: 0.82rem; } .q-hero-sub, .q-hero-services, .q-hero-badge, .q-trust li:not(.q-trust-rev) { display: none; } .q-hero h1 { margin-bottom: 0.45rem; } .q-trust .trust-item { padding: 0.15rem 0.6rem; } }
         .q-stars { color: #d79a00; letter-spacing: 1px; }
         #hero-quote-form { scroll-margin-top: 12px; }
         .q-hero-media { order: 3; position: relative; border-radius: 14px; overflow: hidden; background: #1c2a33; box-shadow: 0 10px 30px -14px rgba(28,42,51,0.5); }
@@ -196,6 +196,10 @@ ccbLater(function () { var s = document.createElement('script'); s.async = true;
         .q-rev-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0 8px; align-items: flex-start; }
         .q-rev-track::-webkit-scrollbar { display: none; }
         .q-rev-track .q-rev { flex: 0 0 min(300px, 84%); scroll-snap-align: start; }
+        .q-rev-wrap { padding-bottom: 60px; }
+        .q-rev-wrap .q-ba-arrow { top: auto; bottom: 4px; }
+        .q-rev-wrap .q-ba-prev { left: calc(50% - 54px); }
+        .q-rev-wrap .q-ba-next { right: calc(50% - 54px); }
         .q-rev-svc { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 50px; background: #e3eff7; color: #2E4F66; font-size: 0.78rem; font-weight: 700; }
         .q-rev-link { text-align: center; margin: 14px 0 0; }
         .q-rev-link a { color: #2E4F66; font-weight: 700; text-decoration: underline; display: inline-block; padding: 10px; }
@@ -381,7 +385,7 @@ oaiq('init', {
 
                 <div class="hero-form-card" id="hero-quote-form">
                     <h2 class="hero-form-title">Get Your FREE Quote</h2>
-                    <p class="hero-form-subtitle">Takes about a minute. Licensed and insured.</p>
+                    <p class="hero-form-subtitle">About a minute. Licensed &amp; insured.</p>
                         <div class="form-progress">
                             <div class="form-progress-step active" id="progressStep1">
                                 <div class="form-progress-number">1</div>

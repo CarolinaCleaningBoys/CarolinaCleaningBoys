@@ -5,7 +5,8 @@
  *   node scripts/build-sitemap.js
  *
  * - Includes every .html page that is a real page (has <html>) and is not
- *   marked noindex. Redirect stubs are noindex, so they drop out on their own.
+ *   marked noindex. Redirect stubs (meta refresh) are skipped too: since
+ *   2026-12-15 they carry no noindex, so Google follows the forward.
  * - Clean URLs: /index.html -> /, folder/index.html -> /folder/.
  * - lastmod = the date of the file's last git commit (today if uncommitted).
  * No dependencies.
