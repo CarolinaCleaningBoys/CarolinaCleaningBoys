@@ -21,7 +21,7 @@
     var SHOW_AFTER = 600;   // px scrolled before it appears
     var BASE_GAP = 20;      // px from the bottom edge when the corner is free
     var CLEARANCE = 12;     // px kept between it and anything it stacks above
-    var CORNER_OWNERS = '.floating-cta, .wte-textus-fab, .lp-sticky';
+    var CORNER_OWNERS = '.floating-cta, .wte-textus-fab, .lp-sticky, .ccb-mobile-bar';
 
     var style = document.createElement('style');
     style.textContent =

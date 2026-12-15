@@ -21,6 +21,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │                             URL as a setting and texts it — don't rename or move the file without updating that setting.
 │                             Standing fees (moving, cancellation) and the payment-method wording (no percentages since 2026-10-27: cash, check, Zelle = lowest price; card, bank transfer, Venmo include processing) live here; they must stay in sync with
 │                             the AI agent's knowledge base or a customer gets two different answers.
+├── reviews.html           ← all written Google reviews (2026-12-15), window ones first. See "Window SEO build".
 ├── our-work.html          ← "Our Work" client map. Built 2026-10-13, LAUNCHED 2026-10-14 (indexed, in sitemap.xml, in the
 │                             hamburger menu on every page, between Our Story and What to Expect). Map = self-hosted Leaflet
 │                             (vendor/) + free OpenStreetMap tiles, data from data/our-work-map.json. Businesses show as
@@ -343,7 +344,7 @@ Email addresses in deployed HTML are replaced with Cloudflare-obfuscated spans. 
 
 **Location pages (rebuilt 2026-10-14):**
 
-All **22 towns** use ONE template, `locations/{town}/index.html` (clean URL `/locations/{town}/`), modeled on `locations/wilson/`: hero, quote form, intro, five services, before/after, area, FAQ (+ matching FAQPage JSON-LD), reviews, nearby areas, CTA. Towns: Ayden, Bailey, Bethel, Black Creek, Farmville, Fountain, Greenville, Grimesland, Hookerton, Kenly, Kinston, Lucama, Middlesex, Saratoga, Selma, Simpson, Sims, Snow Hill, Stantonsburg, Walstonburg, Wilson, Winterville.
+All **22 original towns** use ONE template, `locations/{town}/index.html` (clean URL `/locations/{town}/`), modeled on `locations/wilson/`: hero, quote form, intro, five services, before/after, area, FAQ (+ matching FAQPage JSON-LD), reviews, nearby areas, CTA. Towns: Ayden, Bailey, Bethel, Black Creek, Farmville, Fountain, Greenville, Grimesland, Hookerton, Kenly, Kinston, Lucama, Middlesex, Saratoga, Selma, Simpson, Sims, Snow Hill, Stantonsburg, Walstonburg, Wilson, Winterville.
 
 - The 8 towns that used to live at `locations/{town}/pressure-washing.html` (Ayden, Bethel, Farmville, Fountain, Greenville, Grimesland, Simpson, Winterville) were moved to `index.html` on 2026-10-14. Their old `pressure-washing.html`, `gutter-cleaning.html`, `roof-cleaning.html`, `soft-washing.html` and `surface-cleaning.html` are now **noindex redirect stubs** to `/locations/{town}/`. Don't edit the stubs; edit `index.html`.
 - **The town is spelled Kenly.** `locations/kenly/index.html` is the page; `locations/kenley/` and `locations/kenly/pressure-washing.html` are stubs. `knightdale/` is a stub to the hub.
@@ -351,6 +352,16 @@ All **22 towns** use ONE template, `locations/{town}/index.html` (clean URL `/lo
 - Redirect stubs: `<meta name="robots" content="noindex, follow">`, canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
 
 Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebulon do **not** have pages, despite hero photos staged in `images/locations/`. Treat them as planned, not built.
+
+**Window SEO build (2026-12-15):**
+- `services/window-cleaning.html` is THE Greenville window page. Don't make a separate Greenville window town page: the two would compete.
+- Window town pages live at `locations/{town}/window-cleaning/index.html`: New Bern (covers Trent Woods), Winterville, Wilson, Grimesland. Only towns with finished window jobs in the CRM get one. `locations/new-bern/` is the 23rd town page. These five use root-absolute paths (`/style.css`).
+- Every job count, neighborhood and job example on them came from completed CRM jobs on 2026-12-15. Never add a neighborhood we haven't worked in. Copy must stay unique per page, not templated.
+- `reviews.html` is hand-built from the Google Takeout export (2026-12-15): word for word, first name + last initial, no family or team. Review counts: 264 was GOOGLE ALONE on that date; "143" is an old number, never use it.
+- Breadcrumbs (`.ccb-crumbs`, right after `<main>`) must match the page's BreadcrumbList JSON-LD. FAQ JSON-LD must match the visible FAQ text.
+- Business JSON-LD: the full LocalBusiness lives on the homepage with `@id` `https://carolinacleaningboys.com/#business`; other pages point at that id.
+- `js/mobile-bar.js` = phone bar (Call / Text / Free Quote) on every normal page except What to Expect; not on lp/. Hides while the form is on screen (`body.ccb-form-in-view`).
+- Footer `.footer-areas` town list is the same block on every page: change it everywhere together.
 
 **Quote form layout (2026-11-30, Clarity fixes; CSS at the end of style.css, logic in js/quote-form.js):** the 3 steps share ONE grid cell (`#leadForm{display:grid}`, inactive steps `visibility:hidden`) so the form is always as tall as its tallest step (no layout shift when Next/Back is tapped). Back/Next/Submit are `position:sticky` at the bottom on phones and short windows (<=768px wide or <=760px tall); `.hero{overflow:clip}` is needed so that works on the homepage (sticky breaks inside `overflow:hidden`). On lp/quote the fixed phone bar `.q-sticky` hides whenever any part of the form is on screen, so the two never show together; `body.ccb-form-in-view` hides the floating quote and back-to-top buttons for the same reason. After Next/Back the card scrolls to its top and focus moves into the step (text boxes only get focus with a mouse; touch screens focus the step container so no keyboard pops up).
 

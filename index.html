@@ -50,134 +50,420 @@
     
     <!-- Schema.org LocalBusiness Structured Data - Highly Valuable for Google -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Carolina Cleaning Boys",
-        "description": "Professional pressure washing, house washing, driveway cleaning, soft washing, roof cleaning, and gutter cleaning services in Greenville NC and Eastern North Carolina.",
-        "url": "https://carolinacleaningboys.com",
-        "telephone": "252-359-0002",
-        "email": "carolinacleaningboys@gmail.com",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Greenville",
-            "addressRegion": "NC",
-            "addressCountry": "US"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "35.6127",
-            "longitude": "-77.3664"
-        },
-        "areaServed": [
-            {
-                "@type": "City",
-                "name": "Greenville",
-                "addressRegion": "NC"
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Pitt County"
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Eastern North Carolina"
-            }
-        ],
-        "serviceType": [
-            "Pressure Washing",
-            "Power Washing", 
-            "House Washing",
-            "Soft Washing",
-            "Driveway Cleaning",
-            "Surface Cleaning",
-            "Sidewalk Cleaning",
-            "Concrete Cleaning",
-            "Roof Cleaning",
-            "Gutter Cleaning",
-            "Exterior House Cleaning",
-            "Residential Pressure Washing",
-            "Commercial Pressure Washing",
-            "Mold Removal",
-            "Mildew Cleaning",
-            "Vinyl Siding Cleaning"
-        ],
-        "priceRange": "$$",
-        "paymentAccepted": ["Cash", "Check", "Credit Card", "Debit Card", "Bank Transfer", "Venmo", "Zelle"],
-        "openingHours": "Mo-Su 00:00-23:59",
-        "image": "https://carolinacleaningboys.com/images/logo-256.png",
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "reviewCount": "264"
-        },
-        "review": [{"@type":"Review","author":{"@type":"Person","name":"Matt M."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Carolina Cleaning Boys did a REMARKABLE job pressure washing our house, driveway, and patio!! Great work and will absolutely go with them again in the future!"},{"@type":"Review","author":{"@type":"Person","name":"Kieran B."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"They did such a great job cleaning my house and porch. It\u0027s the cleanest it\u0027s ever been! Absolutely love them"},{"@type":"Review","author":{"@type":"Person","name":"Noah P."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"They did an amazing job cleaning the house. They reached out to my neighbor and I saw how well they did and had them come do mine after. My house is sparkling!"},{"@type":"Review","author":{"@type":"Person","name":"Randy C."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Contacted CCB based on a friend\u0027s mention. Great decision. They were very professional and easy to work with. Did a great job, going above and beyond what I expected. Communicated well and showed up on time. Money well spent."},{"@type":"Review","author":{"@type":"Person","name":"Cooper K."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Professional and proficient, had my house done in a timely manner. Very easy to work with, they are a neighborhood favorite!"},{"@type":"Review","author":{"@type":"Person","name":"Sara B."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Such a nice and hardworking group of guys. They offered a cheap price, but did professional level work. Couldn\u0027t say enough nice things about them."},{"@type":"Review","author":{"@type":"Person","name":"Matthew J."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"They are a super respectable and hard working group. I was so impressed by how well they cleaned my house. Will definitely be having them back!"},{"@type":"Review","author":{"@type":"Person","name":"Gary M."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Garrett came out and pressure washed a house here in Kinston and did an awesome job. I really like this company\u0027s formula which utilizes ECU students as employees to help fund their education. Keep up the great work !!!!"},{"@type":"Review","author":{"@type":"Person","name":"Dele T."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"They did a great job cleaning our home, building \u0026 cement! Cement looks brand new! Very courteous, respectful group of young college students working their way through school."},{"@type":"Review","author":{"@type":"Person","name":"Andrew T."},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"They did an amazing job cleaning my property. Super clean after they did it. Well worth the money spent. Will be recommending them to the neighbors!!!"}],
-        "sameAs": ["https://www.facebook.com/profile.php?id=61558735994193", "https://share.google/ZoyM0YL4S3j2lV89Z", "https://www.yelp.com/biz/carolina-cleaning-boys-greenville"]
-    }
-    </script>
-    
-    <!-- Service Schema for Better Search Visibility -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "serviceType": "Pressure Washing Service",
-        "provider": {
-            "@type": "LocalBusiness",
-            "name": "Carolina Cleaning Boys"
-        },
-        "areaServed": {
+{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://carolinacleaningboys.com/#business",
+    "name": "Carolina Cleaning Boys",
+    "description": "Student-owned exterior cleaning company in Greenville, NC. Pressure washing, house washing, driveway cleaning, roof cleaning, gutter cleaning and window cleaning across Eastern North Carolina.",
+    "url": "https://carolinacleaningboys.com/",
+    "telephone": "252-359-0002",
+    "email": "carolinacleaningboys@gmail.com",
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Greenville",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "35.6127",
+        "longitude": "-77.3664"
+    },
+    "areaServed": [
+        {
             "@type": "City",
             "name": "Greenville",
             "addressRegion": "NC"
         },
-        "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Pressure Washing Services",
-            "itemListElement": [
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "House Washing",
-                        "description": "Professional house washing and soft washing services for residential exteriors"
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Driveway Cleaning",
-                        "description": "Driveway pressure washing and concrete cleaning services"
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Surface Cleaning",
-                        "description": "Sidewalk, patio, and concrete surface cleaning"
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Roof Cleaning",
-                        "description": "Safe roof cleaning and algae removal services"
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Gutter Cleaning",
-                        "description": "Complete gutter and downspout cleaning services"
-                    }
-                }
-            ]
+        {
+            "@type": "City",
+            "name": "Winterville",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "New Bern",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Ayden",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Grimesland",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Farmville",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Wilson",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Bethel",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Kinston",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Bailey",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Black Creek",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Fountain",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Hookerton",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Kenly",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Lucama",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Middlesex",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Saratoga",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Selma",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Simpson",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Sims",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Snow Hill",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Stantonsburg",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Walstonburg",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Trent Woods",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Washington",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "City",
+            "name": "Chocowinity",
+            "addressRegion": "NC"
+        },
+        {
+            "@type": "AdministrativeArea",
+            "name": "Pitt County, NC"
         }
+    ],
+    "serviceType": [
+        "Pressure Washing",
+        "Power Washing",
+        "House Washing",
+        "Soft Washing",
+        "Driveway Cleaning",
+        "Surface Cleaning",
+        "Sidewalk Cleaning",
+        "Concrete Cleaning",
+        "Roof Cleaning",
+        "Gutter Cleaning",
+        "Exterior House Cleaning",
+        "Residential Pressure Washing",
+        "Commercial Pressure Washing",
+        "Mold Removal",
+        "Mildew Cleaning",
+        "Vinyl Siding Cleaning",
+        "Window Cleaning"
+    ],
+    "priceRange": "$$",
+    "paymentAccepted": [
+        "Cash",
+        "Check",
+        "Credit Card",
+        "Debit Card",
+        "Bank Transfer",
+        "Venmo",
+        "Zelle"
+    ],
+    "openingHours": "Mo-Su 00:00-23:59",
+    "image": "https://carolinacleaningboys.com/images/logo-256.png",
+    "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "264"
+    },
+    "review": [
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Matt M."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "Carolina Cleaning Boys did a REMARKABLE job pressure washing our house, driveway, and patio!! Great work and will absolutely go with them again in the future!"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Kieran B."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "They did such a great job cleaning my house and porch. It's the cleanest it's ever been! Absolutely love them"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Noah P."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "They did an amazing job cleaning the house. They reached out to my neighbor and I saw how well they did and had them come do mine after. My house is sparkling!"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Randy C."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "Contacted CCB based on a friend's mention. Great decision. They were very professional and easy to work with. Did a great job, going above and beyond what I expected. Communicated well and showed up on time. Money well spent."
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Cooper K."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "Professional and proficient, had my house done in a timely manner. Very easy to work with, they are a neighborhood favorite!"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Sara B."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "Such a nice and hardworking group of guys. They offered a cheap price, but did professional level work. Couldn't say enough nice things about them."
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Matthew J."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "They are a super respectable and hard working group. I was so impressed by how well they cleaned my house. Will definitely be having them back!"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Gary M."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "Garrett came out and pressure washed a house here in Kinston and did an awesome job. I really like this company's formula which utilizes ECU students as employees to help fund their education. Keep up the great work !!!!"
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Dele T."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "They did a great job cleaning our home, building & cement! Cement looks brand new! Very courteous, respectful group of young college students working their way through school."
+        },
+        {
+            "@type": "Review",
+            "author": {
+                "@type": "Person",
+                "name": "Andrew T."
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+            },
+            "reviewBody": "They did an amazing job cleaning my property. Super clean after they did it. Well worth the money spent. Will be recommending them to the neighbors!!!"
+        }
+    ],
+    "sameAs": [
+        "https://maps.google.com/?cid=2589948138201222786",
+        "https://www.facebook.com/profile.php?id=61558735994193",
+        "https://www.yelp.com/biz/carolina-cleaning-boys-greenville"
+    ],
+    "foundingDate": "2024",
+    "founder": [
+        {
+            "@type": "Person",
+            "name": "Zach Willer"
+        },
+        {
+            "@type": "Person",
+            "name": "Nick Willer"
+        },
+        {
+            "@type": "Person",
+            "name": "Sam Dewar"
+        }
+    ],
+    "hasMap": "https://maps.google.com/?cid=2589948138201222786",
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Exterior Cleaning Services",
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Pressure Washing",
+                    "url": "https://carolinacleaningboys.com/services/pressure-washing.html"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Soft Washing & House Washing",
+                    "url": "https://carolinacleaningboys.com/services/soft-washing.html"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Driveway & Surface Cleaning",
+                    "url": "https://carolinacleaningboys.com/services/surface-cleaning.html"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Roof Cleaning",
+                    "url": "https://carolinacleaningboys.com/services/roof-cleaning.html"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Gutter Cleaning",
+                    "url": "https://carolinacleaningboys.com/services/gutter-cleaning.html"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Window Cleaning",
+                    "url": "https://carolinacleaningboys.com/services/window-cleaning.html"
+                }
+            }
+        ]
     }
+}
+    </script>
+    
+    <!-- Service Schema for Better Search Visibility -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://carolinacleaningboys.com/#website",
+    "url": "https://carolinacleaningboys.com/",
+    "name": "Carolina Cleaning Boys",
+    "publisher": {
+        "@id": "https://carolinacleaningboys.com/#business"
+    }
+}
     </script>
 
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -237,20 +523,6 @@
         .ccb-win-count.show{display:flex}
         .ccb-win-count input{width:56px;flex:none;padding:0.4rem 0.5rem;text-align:center}
     </style>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://carolinacleaningboys.com/"
-            }
-        ]
-    }
-    </script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -362,7 +634,7 @@ oaiq('init', {
     <nav class="sidebar" id="sidebar">
         <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">&times;</button>
         <div class="sidebar-content">
-            <a href="/" class="sidebar-link active">Home</a><a href="our-story.html" class="sidebar-link">Our Story</a><a href="our-work.html" class="sidebar-link">Our Work</a><a href="what-to-expect.html" class="sidebar-link">What to Expect</a><a href="https://pressure-wash-crm.vercel.app/account" class="sidebar-link">My account</a>
+            <a href="/" class="sidebar-link active">Home</a><a href="our-story.html" class="sidebar-link">Our Story</a><a href="our-work.html" class="sidebar-link">Our Work</a><a href="/reviews.html" class="sidebar-link">Reviews</a><a href="what-to-expect.html" class="sidebar-link">What to Expect</a><a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="sidebar-link">My account</a>
             
             <div class="sidebar-divider"></div>
             <span class="sidebar-label">Our Services</span>
@@ -387,7 +659,7 @@ oaiq('init', {
             <a href="/" class="logo" aria-label="Carolina Cleaning Boys Home">
                 <img src="images/logo-guys.png" width="116" height="105" alt="Carolina Cleaning Boys Logo" class="logo-img">
             </a>
-            <div class="nav-contact"><a href="https://pressure-wash-crm.vercel.app/account" class="nav-account">My account</a>
+            <div class="nav-contact"><a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="nav-account">My account</a>
                 <a href="mailto:carolinacleaningboys@gmail.com" class="nav-email" aria-label="Send us an email">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -670,6 +942,19 @@ oaiq('init', {
             </div>
         </section>
 
+        <section class="home-windows" aria-labelledby="home-windows-heading">
+            <div class="container home-windows-inner">
+                <img src="images/work/window-cleaning/window-cleaning-half-cleaned.webp" width="1050" height="1400" alt="Window half cleaned by Carolina Cleaning Boys, showing the dirty and clean sides" loading="lazy">
+                <div>
+                    <h2 id="home-windows-heading" class="section-title">Window Cleaning in Greenville, NC</h2>
+                    <p>Pressure washing is what we're known for. But once the siding is clean, the windows are the next thing you notice. So we clean those too.</p>
+                    <p>Outside, we use water that's been filtered four times, so it dries without spots and there's no soap. Inside, we do it by hand with a mop and squeegee. The white trim around every window is part of the job, and we can add screens, tracks, skylights and hard water spots.</p>
+                    <p>We also clean windows in <a href="/locations/new-bern/window-cleaning/">New Bern and Trent Woods</a>, <a href="/locations/winterville/window-cleaning/">Winterville</a>, <a href="/locations/wilson/window-cleaning/">Wilson</a> and <a href="/locations/grimesland/window-cleaning/">Grimesland</a>.</p>
+                    <a href="services/window-cleaning.html" class="btn btn-primary">See Window Cleaning</a>
+                </div>
+            </div>
+        </section>
+
         <section class="team-member-section" aria-labelledby="team-heading">
             <div class="container">
                 <h2 id="team-heading" class="section-title animate-on-scroll">Meet Our Team</h2>
@@ -819,7 +1104,7 @@ oaiq('init', {
             <div class="footer-bottom">
                 <p>&copy; 2024-2026 Carolina Cleaning Boys. All rights reserved.</p>
                 <p>Proudly serving Eastern NC and surrounding areas.</p>
-                <p><a href="privacy-policy.html" class="footer-link">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="what-to-expect.html" class="footer-link">What to Expect</a> &nbsp;|&nbsp; <a href="data-deletion.html" class="footer-link">Data Deletion</a> &nbsp;|&nbsp; <a href="https://pressure-wash-crm.vercel.app/account" class="footer-link">My account</a></p>
+                <p><a href="privacy-policy.html" class="footer-link">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="what-to-expect.html" class="footer-link">What to Expect</a> &nbsp;|&nbsp; <a href="data-deletion.html" class="footer-link">Data Deletion</a> &nbsp;|&nbsp; <a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="footer-link">My account</a></p>
             </div>
         </div>
     </footer>
@@ -915,6 +1200,6 @@ function initAutocomplete() {
 
 }
 </script>
-<script src="js/back-to-top.js" defer></script><script src="/js/analytics-config.js" defer></script>
+<script src="js/back-to-top.js" defer></script><script src="/js/mobile-bar.js" defer></script><script src="/js/analytics-config.js" defer></script>
 </body>
 </html>

@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Areas in NC | Carolina Cleaning Boys</title>
-    <meta name="description" content="Carolina Cleaning Boys serves 30+ cities across Eastern NC & the Triangle. Pressure washing, soft washing, roof cleaning, gutter cleaning & surface cleaning near you.">
+    <meta name="description" content="Carolina Cleaning Boys serves 23 towns across Eastern North Carolina. Pressure washing, soft washing, roof cleaning, gutter cleaning &amp; window cleaning.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://carolinacleaningboys.com/locations/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://carolinacleaningboys.com/locations/">
     <meta property="og:title" content="Service Areas in NC | Carolina Cleaning Boys">
-    <meta property="og:description" content="Carolina Cleaning Boys serves 30+ cities across Eastern NC & the Triangle. Find pressure washing, soft washing, roof & gutter cleaning near you.">
+    <meta property="og:description" content="Carolina Cleaning Boys serves 23 towns across Eastern North Carolina. Pressure washing, house washing, roof, gutter &amp; window cleaning.">
     <meta property="og:image" content="https://carolinacleaningboys.com/images/pw1.webp">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Carolina Cleaning Boys">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Service Areas in NC | Carolina Cleaning Boys">
-    <meta name="twitter:description" content="Carolina Cleaning Boys serves 30+ cities across Eastern NC & the Triangle.">
+    <meta name="twitter:description" content="Carolina Cleaning Boys serves 23 towns across Eastern North Carolina.">
     <meta name="twitter:image" content="https://carolinacleaningboys.com/images/pw1.webp">
 
     <script type="application/ld+json">
@@ -35,7 +35,7 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Locations",
+                "name": "Service Areas",
                 "item": "https://carolinacleaningboys.com/locations/"
             }
         ]
@@ -102,7 +102,7 @@
         .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
         .location-card { border: 1px solid #e0e8f0; border-radius: 12px; padding: 24px; transition: box-shadow 0.2s, transform 0.2s; background: #fff; }
         .location-card:hover { box-shadow: 0 6px 20px rgba(63,100,127,0.15); transform: translateY(-3px); }
-        .location-card h2 { font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; font-family: 'Libre Baskerville', serif; }
+        .location-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; font-family: 'Libre Baskerville', serif; }
         .service-links { display: flex; flex-wrap: wrap; gap: 8px; }
         .service-link { background: var(--light-bg); color: var(--primary); font-size: 0.8rem; padding: 5px 12px; border-radius: 20px; font-weight: 600; border: 1px solid #d0dce8; transition: background 0.2s, color 0.2s; }
         .service-link:hover { background: var(--primary); color: #fff; }
@@ -131,6 +131,8 @@
         @media (max-width: 480px) {
             .locations-grid { grid-template-columns: 1fr; }
         }
+            .loc-blurb { font-size: 0.95rem; line-height: 1.6; color: #444; margin: 0 0 0.9rem; }
+        .loc-second { margin-top: 3rem; }
     </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17822819353"></script>
@@ -185,7 +187,7 @@ oaiq('init', {
     <nav class="sidebar" id="sidebar">
         <button class="sidebar-close" onclick="closeSidebar()">&times;</button>
         <div class="sidebar-content">
-            <a href="/" class="sidebar-link">Home</a><a href="../our-story.html" class="sidebar-link">Our Story</a><a href="../our-work.html" class="sidebar-link">Our Work</a><a href="../what-to-expect.html" class="sidebar-link">What to Expect</a><a href="https://pressure-wash-crm.vercel.app/account" class="sidebar-link">My account</a>
+            <a href="/" class="sidebar-link">Home</a><a href="../our-story.html" class="sidebar-link">Our Story</a><a href="../our-work.html" class="sidebar-link">Our Work</a><a href="/reviews.html" class="sidebar-link">Reviews</a><a href="../what-to-expect.html" class="sidebar-link">What to Expect</a><a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="sidebar-link">My account</a>
             <hr class="sidebar-divider">
             <span class="sidebar-label">Our Services</span>
             <a href="../services/pressure-washing.html" class="sidebar-link">Pressure Washing</a>
@@ -209,13 +211,14 @@ oaiq('init', {
             <a href="/" class="logo">
                 <img src="../images/logo-nav.png" alt="Carolina Cleaning Boys Logo" class="logo-img" width="440" height="231">
             </a>
-            <div class="nav-contact"><a href="https://pressure-wash-crm.vercel.app/account" class="nav-account">My account</a><a href="/#estimate-form" class="nav-cta">✨ FREE Quote</a></div>
+            <div class="nav-contact"><a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="nav-account">My account</a><a href="/#estimate-form" class="nav-cta">✨ FREE Quote</a></div>
         </nav>
     </header>
+    <nav class="ccb-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Service Areas</li></ol></nav>
 
     <section class="hero">
         <h1>Our Service Areas</h1>
-        <p>Professional pressure washing, soft washing, roof cleaning, gutter cleaning & surface cleaning across Eastern NC and the Triangle.</p>
+        <p>Pressure washing, house washing, roof cleaning, gutter cleaning and window cleaning in 23 towns across Eastern North Carolina.</p>
         <a href="/#estimate-form" class="hero-btn">Get a Free Quote Today</a>
     </section>
 
@@ -233,162 +236,204 @@ oaiq('init', {
 
     <section class="section">
         <div class="container">
-            <h2 class="section-title">Cities We Serve</h2>
-            <p class="section-subtitle">Click any city to see available services in your area.</p>
+            <h2 class="section-title">Where We Work Most</h2>
+            <p class="section-subtitle">Pick your town to see what we do there.</p>
 
             <div class="locations-grid">
 
                 <div class="location-card">
-                    <h2>Ayden, NC</h2>
+                    <h3>Greenville, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> Home base. We've done more than 275 jobs here in neighborhoods like Lynndale, Brook Valley and Bedford, plus rentals around ECU.</p>
                     <div class="service-links">
-                        <a href="ayden/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Ayden</a>
+                        <a href="greenville/" class="service-link">Exterior cleaning in Greenville</a>
+                        <a href="../services/window-cleaning.html" class="service-link">Window cleaning in Greenville</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Bailey, NC</h2>
+                    <h3>Winterville, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> Just down Highway 11. We've finished 100 jobs in town, from older homes near Main Street to Brookfield and Waterford.</p>
                     <div class="service-links">
-                        <a href="bailey/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Bailey</a>
+                        <a href="winterville/" class="service-link">Exterior cleaning in Winterville</a>
+                        <a href="winterville/window-cleaning/" class="service-link">Window cleaning in Winterville</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Bethel, NC</h2>
+                    <h3>New Bern, NC</h3>
+                    <p class="loc-blurb"><strong>Craven County.</strong> Where the Trent and Neuse rivers meet. House washes and a lot of window cleaning here and next door in Trent Woods.</p>
                     <div class="service-links">
-                        <a href="bethel/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Bethel</a>
+                        <a href="new-bern/" class="service-link">Exterior cleaning in New Bern</a>
+                        <a href="new-bern/window-cleaning/" class="service-link">Window cleaning in New Bern</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Black Creek, NC</h2>
+                    <h3>Ayden, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> South of Winterville, with an old downtown along 2nd Street. We've done 22 jobs here, mostly house washes.</p>
                     <div class="service-links">
-                        <a href="black-creek/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Black Creek</a>
+                        <a href="ayden/" class="service-link">Exterior cleaning in Ayden</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Farmville, NC</h2>
+                    <h3>Grimesland, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> Out NC-33 near the Tar River. Gravel roads, red mud and river air keep us busy out here.</p>
                     <div class="service-links">
-                        <a href="farmville/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Farmville</a>
+                        <a href="grimesland/" class="service-link">Exterior cleaning in Grimesland</a>
+                        <a href="grimesland/window-cleaning/" class="service-link">Window cleaning in Grimesland</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Fountain, NC</h2>
+                    <h3>Farmville, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> About 20 minutes west on US-264. Older brick homes, big shade trees and a historic downtown.</p>
                     <div class="service-links">
-                        <a href="fountain/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Fountain</a>
+                        <a href="farmville/" class="service-link">Exterior cleaning in Farmville</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Greenville, NC</h2>
+                    <h3>Wilson, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Home of the Whirligig Park. Classic brick, tobacco-era houses and mature oaks.</p>
                     <div class="service-links">
-                        <a href="greenville/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Greenville</a>
+                        <a href="wilson/" class="service-link">Exterior cleaning in Wilson</a>
+                        <a href="wilson/window-cleaning/" class="service-link">Window cleaning in Wilson</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Grimesland, NC</h2>
+                    <h3>Bethel, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> A farming town off US-64, north of Greenville. Field dust and red clay are the usual suspects.</p>
                     <div class="service-links">
-                        <a href="grimesland/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Grimesland</a>
+                        <a href="bethel/" class="service-link">Exterior cleaning in Bethel</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Hookerton, NC</h2>
+                    <h3>Kinston, NC</h3>
+                    <p class="loc-blurb"><strong>Lenoir County.</strong> On the Neuse River, with a busy food-and-arts downtown and blocks of older brick homes.</p>
                     <div class="service-links">
-                        <a href="hookerton/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Hookerton</a>
+                        <a href="kinston/" class="service-link">Exterior cleaning in Kinston</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2 class="section-title loc-second">More Towns We Serve</h2>
+            <p class="section-subtitle">Don't see yours? Call or text 252-359-0002 and ask. We also do jobs in Washington, Chocowinity and Vanceboro.</p>
+
+            <div class="locations-grid">
+
+                <div class="location-card">
+                    <h3>Bailey, NC</h3>
+                    <p class="loc-blurb"><strong>Nash County.</strong> Small town on US-264A, known for the Country Doctor Museum.</p>
+                    <div class="service-links">
+                        <a href="bailey/" class="service-link">Exterior cleaning in Bailey</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Kenly, NC</h2>
+                    <h3>Black Creek, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Farmland and older homes just south of Wilson.</p>
                     <div class="service-links">
-                        <a href="kenly/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Kenly</a>
+                        <a href="black-creek/" class="service-link">Exterior cleaning in Black Creek</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Kinston, NC</h2>
+                    <h3>Fountain, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> A farming village on the west side of Pitt County.</p>
                     <div class="service-links">
-                        <a href="kinston/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Kinston</a>
+                        <a href="fountain/" class="service-link">Exterior cleaning in Fountain</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Lucama, NC</h2>
+                    <h3>Hookerton, NC</h3>
+                    <p class="loc-blurb"><strong>Greene County.</strong> River-country town on Contentnea Creek.</p>
                     <div class="service-links">
-                        <a href="lucama/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Lucama</a>
+                        <a href="hookerton/" class="service-link">Exterior cleaning in Hookerton</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Middlesex, NC</h2>
+                    <h3>Kenly, NC</h3>
+                    <p class="loc-blurb"><strong>Johnston County.</strong> Right off I-95, home of the Tobacco Farm Life Museum.</p>
                     <div class="service-links">
-                        <a href="middlesex/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Middlesex</a>
+                        <a href="kenly/" class="service-link">Exterior cleaning in Kenly</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Saratoga, NC</h2>
+                    <h3>Lucama, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Quiet country roads where folk artist Vollis Simpson lived.</p>
                     <div class="service-links">
-                        <a href="saratoga/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Saratoga</a>
+                        <a href="lucama/" class="service-link">Exterior cleaning in Lucama</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Selma, NC</h2>
+                    <h3>Middlesex, NC</h3>
+                    <p class="loc-blurb"><strong>Nash County.</strong> At NC-231 and US-264A, with mature oaks and farm country all around.</p>
                     <div class="service-links">
-                        <a href="selma/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Selma</a>
+                        <a href="middlesex/" class="service-link">Exterior cleaning in Middlesex</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Simpson, NC</h2>
+                    <h3>Saratoga, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Small farming town on the east side of Wilson County.</p>
                     <div class="service-links">
-                        <a href="simpson/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Simpson</a>
+                        <a href="saratoga/" class="service-link">Exterior cleaning in Saratoga</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Sims, NC</h2>
+                    <h3>Selma, NC</h3>
+                    <p class="loc-blurb"><strong>Johnston County.</strong> Railroad town known for Uptown Selma's antique shops.</p>
                     <div class="service-links">
-                        <a href="sims/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Sims</a>
+                        <a href="selma/" class="service-link">Exterior cleaning in Selma</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Snow Hill, NC</h2>
+                    <h3>Simpson, NC</h3>
+                    <p class="loc-blurb"><strong>Pitt County.</strong> Between Greenville and Grimesland, so we pass through often.</p>
                     <div class="service-links">
-                        <a href="snow-hill/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Snow Hill</a>
+                        <a href="simpson/" class="service-link">Exterior cleaning in Simpson</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Stantonsburg, NC</h2>
+                    <h3>Sims, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Small town surrounded by farmland, west of Wilson.</p>
                     <div class="service-links">
-                        <a href="stantonsburg/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Stantonsburg</a>
+                        <a href="sims/" class="service-link">Exterior cleaning in Sims</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Walstonburg, NC</h2>
+                    <h3>Snow Hill, NC</h3>
+                    <p class="loc-blurb"><strong>Greene County.</strong> The county seat, with a courthouse square on Contentnea Creek.</p>
                     <div class="service-links">
-                        <a href="walstonburg/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Walstonburg</a>
+                        <a href="snow-hill/" class="service-link">Exterior cleaning in Snow Hill</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Wilson, NC</h2>
+                    <h3>Stantonsburg, NC</h3>
+                    <p class="loc-blurb"><strong>Wilson County.</strong> Tidy historic downtown with farmland around it.</p>
                     <div class="service-links">
-                        <a href="wilson/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Wilson</a>
+                        <a href="stantonsburg/" class="service-link">Exterior cleaning in Stantonsburg</a>
                     </div>
                 </div>
 
                 <div class="location-card">
-                    <h2>Winterville, NC</h2>
+                    <h3>Walstonburg, NC</h3>
+                    <p class="loc-blurb"><strong>Greene County.</strong> One of the smallest towns we serve. Quiet streets and open fields.</p>
                     <div class="service-links">
-                        <a href="winterville/" class="service-link">Pressure washing, soft washing, roof &amp; gutter cleaning in Winterville</a>
+                        <a href="walstonburg/" class="service-link">Exterior cleaning in Walstonburg</a>
                     </div>
                 </div>
 
@@ -429,11 +474,12 @@ oaiq('init', {
                     </ul>
                 </div>
             </div>
+            <div class="footer-areas"><h3>Areas We Serve</h3><p>Based in Greenville and working across Eastern North Carolina.</p><ul class="footer-areas-grid"><li><a href="/locations/greenville/">Greenville</a></li><li><a href="/locations/winterville/">Winterville</a></li><li><a href="/locations/new-bern/">New Bern</a></li><li><a href="/locations/ayden/">Ayden</a></li><li><a href="/locations/grimesland/">Grimesland</a></li><li><a href="/locations/farmville/">Farmville</a></li><li><a href="/locations/wilson/">Wilson</a></li><li><a href="/locations/bethel/">Bethel</a></li><li><a href="/locations/kinston/">Kinston</a></li></ul><p class="footer-areas-label">Window cleaning</p><ul class="footer-areas-grid"><li><a href="/services/window-cleaning.html">Greenville</a></li><li><a href="/locations/new-bern/window-cleaning/">New Bern &amp; Trent Woods</a></li><li><a href="/locations/winterville/window-cleaning/">Winterville</a></li><li><a href="/locations/wilson/window-cleaning/">Wilson</a></li><li><a href="/locations/grimesland/window-cleaning/">Grimesland</a></li></ul><a href="/locations/" class="footer-areas-btn">View All Locations &rarr;</a></div>
             <div class="footer-partners"><span class="footer-partners-label">Partners</span><a href="https://campuscribsrentals.com" target="_blank" rel="noopener noreferrer" class="footer-partner-badge"><img src="../images/campus-cribs-logo.png" alt="Campus Cribs Rentals" class="footer-partner-logo" loading="lazy" style="height:34px;width:auto;max-height:34px;object-fit:contain;display:block;background:#fff;padding:4px 8px;border-radius:6px;"><span class="footer-partner-name">Campus Cribs Rentals</span></a><a href="https://www.justiceleadership.com/" target="_blank" rel="noopener noreferrer" class="footer-partner-badge"><img src="../images/justice-leadership-logo.png" alt="Justice Leadership" class="footer-partner-logo" loading="lazy" style="height:34px;width:auto;max-height:34px;object-fit:contain;display:block;"><span class="footer-partner-name">Justice Leadership</span></a><a href="https://radiateprints.com/" target="_blank" rel="noopener noreferrer" class="footer-partner-badge"><img src="../images/radiate-prints-logo.png" alt="Radiate Prints &amp; Promo" class="footer-partner-logo" loading="lazy" style="height:34px;width:auto;max-height:34px;object-fit:contain;display:block;background:#fff;padding:4px 8px;border-radius:6px;"><span class="footer-partner-name">Radiate Prints &amp; Promo</span></a><a href="https://www.frontline-grading.com/" target="_blank" rel="noopener noreferrer" class="footer-partner-badge"><img src="../images/frontline-grading-logo.png" alt="Frontline Grading" class="footer-partner-logo" loading="lazy" style="height:34px;width:auto;max-height:34px;object-fit:contain;display:block;background:#fff;padding:4px 8px;border-radius:6px;"><span class="footer-partner-name">Frontline Grading</span></a></div>
             <div class="footer-bottom">
                 <p>&copy; 2024-2026 Carolina Cleaning Boys. All rights reserved.</p>
                 <p>Proudly serving Eastern NC and surrounding areas.</p>
-                <p><a href="../privacy-policy.html" class="footer-link">Privacy Policy</a> &nbsp;|&nbsp; <a href="../terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="../what-to-expect.html" class="footer-link">What to Expect</a> &nbsp;|&nbsp; <a href="https://pressure-wash-crm.vercel.app/account" class="footer-link">My account</a></p>
+                <p><a href="../privacy-policy.html" class="footer-link">Privacy Policy</a> &nbsp;|&nbsp; <a href="../terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="../what-to-expect.html" class="footer-link">What to Expect</a> &nbsp;|&nbsp; <a href="https://pressure-wash-crm.vercel.app/account" rel="nofollow" class="footer-link">My account</a></p>
             </div>
         </div>
     </footer>
@@ -450,6 +496,6 @@ oaiq('init', {
             document.body.style.overflow = '';
         }
     </script>
-<script src="../js/back-to-top.js" defer></script><script src="/js/analytics-config.js" defer></script>
+<script src="../js/back-to-top.js" defer></script><script src="/js/mobile-bar.js" defer></script><script src="/js/analytics-config.js" defer></script>
 </body>
 </html>
