@@ -11,6 +11,7 @@
  *   form_step_view       { step: 1|2|3, page_type }  step 1 when the form scrolls into view,
  *                                                   2 and 3 when js/quote-form.js shows them
  *   form_submit_success  { page_type }                when the CRM confirms the lead
+ *   generate_lead        { service, town, page_type }  same moment; this is the one marked as a key event in GA4
  *   phone_click          { page_type }                any tel: link
  *   email_click          { page_type }                any mailto: link
  *   quote_cta_click      { page_type }                "Get a FREE Quote" style buttons
@@ -36,6 +37,20 @@
     ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (x) { window.addEventListener(x, function () { setTimeout(go, 1500); }, { once: true, passive: true }); });
     if (document.readyState === 'complete') { setTimeout(go, 3000); } else { window.addEventListener('load', function () { setTimeout(go, 3000); }); }
   } catch (e) { /* analytics must never break the page */ }
+})();
+
+/*
+ * First page of the visit, for visitors who did NOT come from an ad (2026-12-15).
+ * ccb_attribution (the script in each page's <head>) is only saved when the address has an ad click ID or utm_,
+ * so free Google visitors reached the CRM with no landing page. js/quote-form.js uses this as the fallback.
+ * Kept 30 days; the first page wins. It never overrides an ad click.
+ */
+(function () {
+  try {
+    var KEY = 'ccb_first_page', old = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (old && old.landing_page && (Date.now() - old.captured_at) < 2592000000) return;
+    localStorage.setItem(KEY, JSON.stringify({ landing_page: location.href.split('#')[0], referrer: document.referrer, captured_at: Date.now() }));
+  } catch (e) { /* private mode: the form falls back to its own page */ }
 })();
 
 const GA4_ID = 'G-WTNJTD8VC9';
@@ -91,6 +106,29 @@ const GA4_ID = 'G-WTNJTD8VC9';
     });
   }
 
+  // ---- which service and town the lead is for ------------------------------
+  // Read just before the success message, because the lp/ pages replace the whole form.
+  // Only the service names and a town go to Google: never a name, phone, email or street.
+  function leadDetails() {
+    var form = document.getElementById('leadForm') || document.getElementById('quoteForm');
+    var out = { service: 'not set', town: 'not set' };
+    if (!form) return out;
+    var picked = [];
+    form.querySelectorAll('input[name="services"]:checked').forEach(function (c) { picked.push(c.value); });
+    var one = form.querySelector('[name="service_type"]');
+    if (!picked.length && one && one.value) picked.push(one.value);
+    if (!picked.length && typeof window.ccbComposeServiceType === 'function') picked.push(window.ccbComposeServiceType()); // lp/window-cleaning
+    if (picked.length) out.service = picked.sort().join(', ').slice(0, 100);
+    var cityEl = form.querySelector('[name="city"], #city');
+    var town = ((cityEl && cityEl.value) || '').split(',')[0].replace(/\s+/g, ' ').trim().replace(/ N\.?C\.?$/i, '');
+    if (town) {
+      out.town = /^[A-Za-z][A-Za-z .'-]{1,28}$/.test(town)
+        ? town.toLowerCase().replace(/(^|[ '-])[a-z]/g, function (m) { return m.toUpperCase(); })
+        : 'other'; // digits or anything odd: could be an address typed in the wrong box
+    }
+    return out;
+  }
+
   // ---- successful submission ---------------------------------------------
   // ccbShowSuccess is the page's own success handler (runs only after the CRM
   // confirms the lead). Wrap it so the original still runs exactly as before.
@@ -99,6 +137,7 @@ const GA4_ID = 'G-WTNJTD8VC9';
     var original = window.ccbShowSuccess;
     var wrapped = function () {
       try { send('form_submit_success'); } catch (e) { /* ignore */ }
+      try { send('generate_lead', leadDetails()); } catch (e) { /* ignore */ }
       return original.apply(this, arguments);
     };
     wrapped.__ga4 = true;

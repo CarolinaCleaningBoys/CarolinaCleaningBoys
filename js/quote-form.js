@@ -499,6 +499,13 @@ function submitForm(e) {
     var smsConsentEl = form.querySelector('#sms_consent');
 
     var ccbAttr = ccbGetAttribution();
+    // No ad click on record: send the first page of the visit instead (saved by js/analytics-config.js).
+    if (!ccbAttr.landing_page) {
+        var ccbFirst = {};
+        try { ccbFirst = JSON.parse(localStorage.getItem('ccb_first_page') || '{}') || {}; } catch (e5) {}
+        ccbAttr.landing_page = ccbFirst.landing_page || window.location.href.split('#')[0];
+        if (!ccbAttr.referrer) { ccbAttr.referrer = ccbFirst.referrer || ''; }
+    }
     var data = {
         property_type: propertyType ? propertyType.value : '',
         first_name: form.querySelector('#first_name').value,

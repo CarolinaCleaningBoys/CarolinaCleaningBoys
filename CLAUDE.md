@@ -415,3 +415,8 @@ Each page:
 - Always run `node scripts/check-form-scripts.js` after editing — same silent-form-death risk as every other page (see above).
 
 - **`scripts/check-form-scripts.js` also fails on a page that lost its stylesheet (2026-12-15).** A generated edit cut the whole `<link>`/`<style>` block out of `services/window-cleaning.html` and every script check still passed; only opening the page showed it. After any scripted edit to many pages, open a few in a browser.
+
+- **GA4 `generate_lead` (2026-12-15).** Sent by `js/analytics-config.js` with `service`, `town`, `page_type`, only after the CRM confirms the lead. It is the one to mark as a key event (`form_submit_success` stays for history). Never add name, phone, email or street to it.
+- **Landing page for non-ad visitors (2026-12-15).** `ccb_attribution` is only saved when the address has an ad click ID or utm_. `js/analytics-config.js` now also saves `ccb_first_page` (30 days, first page wins) and `js/quote-form.js` uses it only when there is no ad landing page.
+- **No star rating schema (2026-12-15).** `aggregateRating` and `review` were removed from all LocalBusiness/Service schema: Google does not show stars for reviews a business posts about itself. Visible reviews stay. Don't add it back.
+- **Every site footer has `.footer-find`** (Google profile + Facebook). The lp/ pages don't, on purpose.

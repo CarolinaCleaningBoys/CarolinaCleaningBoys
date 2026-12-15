@@ -567,3 +567,7 @@ section[id].win-reviews { scroll-margin-top: 90px; }
 
 /* Keep the decorative bubbles behind the FAQ text (they covered it on phones) */
 .faq-section > .container{position:relative;z-index:1}
+
+/* Footer: Google + Facebook line */
+.footer-find{margin-top:0.6rem;font-size:0.9rem}
+.footer-find a{text-decoration:underline}
