@@ -571,3 +571,6 @@ section[id].win-reviews { scroll-margin-top: 90px; }
 /* Footer: Google + Facebook line */
 .footer-find{margin-top:0.6rem;font-size:0.9rem}
 .footer-find a{text-decoration:underline}
+
+/* Town page intro: space between paragraphs */
+.intro-text p + p{margin-top:1rem}
