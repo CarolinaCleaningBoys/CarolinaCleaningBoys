@@ -371,6 +371,9 @@ Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebul
 - **lp/quote:** phones show only headline + review count above the form; `data-src-phone` on a `<video>` = smaller file under 900px wide (lazy-video.js); reviews are a swipe row with arrows, each review once.
 - **Commercial:** `/commercial/`, `/commercial/property-managers/`, `/commercial/hoas/`, `/commercial/restaurants-retail/` (`data-form-source="commercial_page"`). Zach confirmed 2026-12-15: recurring plans, multi-property quotes, before/after photos after every job, after-hours work, proof of insurance on request. No HOA jobs in the CRM yet: don't claim any. Only businesses already on our-work.html are named.
 - **All lp/ pages are noindex, follow** (Zach 2026-12-15). New town pages: `/locations/washington/` and `/locations/chocowinity/` (35 and 20 completed jobs).
+- **Window scope (Zach 2026-12-15):** a standard cleaning = outside glass + trim. Inside glass, taking screens out and putting them back, washing screens, and tracks/sills are each a SEPARATE charge. Never write that they're included.
+- **Consent text:** the SMS consent span on every form carries `data-nosnippet` so Google doesn't quote it in results. Keep it on new forms; never change the wording.
+- **Photo alt text** on town pages describes what is in the photo (2026-12-15). `images/locations/*.webp` are photos or maps of the towns, not our work.
 - **Window price range = $150 to $750** (Zach 2026-12-15; was $100 to $500).
 - **Clarity baseline for lp/quote (before this change):** 480 mobile views, ~6% start the form, 18 submits, 47 Next taps for ~28 starters. Compare 2 weeks after it goes live.
 
