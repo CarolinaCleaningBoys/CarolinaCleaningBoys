@@ -52,7 +52,8 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   └── analytics-config.js ← Microsoft Clarity (project zlifrawjen, since 2026-11-29; deferred, off on localhost; loaded by
 │                             every real page, so this is the one place to edit it) + GA4 events. Fires form_step_view (1-3),
 │                             form_submit_success, generate_lead, phone_click, text_click, email_click, quote_cta_click. Never touches Ads/Meta code.
-├── style.css              ← shared stylesheet for all pages
+├── style.css              ← shared base stylesheet for all pages
+├── ccb-ui.css             ← the 2026-12-20 design layer, loads after style.css (see Design System)
 ├── DESIGN.md               ← design-system reference (colors, fonts, brand voice/tone) — written for AI design tooling context, not a site page
 ├── PRODUCT.md               ← product/brand brief (audience, positioning, "anti-references") — written for AI design tooling context, not a site page
 ├── favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png,
@@ -131,15 +132,11 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 
 ## Design System
 
-**Fonts (Google Fonts):**
-- `Bevan` — display headings
-- `Libre Baskerville` — body / subheadings
+**The style guide is `DESIGN.md`** (redesigned 2026-12-20, approved by Zach). Fonts: Plus Jakarta Sans (headings, buttons) + Inter (body). Cream `#FAF9F6`, white cards, ink `#0F172A`, one orange `#FF7A1A` with dark text.
 
-**Colors (informal palette):**
-- Background: `#f5f0e8` (warm tan)
-- Dark navy: `#1a2b3c` (headers, hero sections)
-- Orange accent: `#e8823a` (CTAs, highlights, borders)
-- Text: `#444` / `#555`
+**How it is built:** `style.css` is the old base and was not edited. `ccb-ui.css` loads LAST in `<head>` and holds the whole new look: tokens at the top, numbered sections below. Make visual changes there and **bump `?v=` on every page** when it changes, or returning visitors keep the old file for hours. `js/site-ui.js` runs the mega menu, the moving highlight and the sticky quote card; the site works without it. `lp/` ad pages use neither and keep the old look.
+
+**Trap:** `style.css` styles the quote form with `#leadForm ...`, so overrides in `ccb-ui.css` need `#leadForm` too.
 
 **Key CSS classes in style.css:**
 - `.container` — max-width centered wrapper
@@ -161,55 +158,17 @@ Every page includes:
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17822819353');</script>
 <link rel="icon" type="image/x-icon" href="../favicon.ico">   <!-- or "favicon.ico" from root -->
 <link rel="stylesheet" href="../style.css">                    <!-- or "style.css" from root -->
-<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- fonts: copy the Plus Jakarta Sans + Inter lines from index.html -->
+<link rel="stylesheet" href="/ccb-ui.css?v=2">                 <!-- always last -->
 ```
 
-## Standard Nav (root-level paths shown; use `../` prefix for pages in subdirectories)
+## Standard Nav
 
-```html
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-<nav class="sidebar" id="sidebar">
-    <button class="sidebar-close" onclick="closeSidebar()">&times;</button>
-    <div class="sidebar-content">
-        <a href="index.html" class="sidebar-link">🏠 Home</a>
-        <div class="sidebar-divider"></div>
-        <span class="sidebar-label">Our Services</span>
-        <a href="services/pressure-washing.html" class="sidebar-link">💧 Pressure Washing</a>
-        <a href="services/soft-washing.html" class="sidebar-link">🧼 Soft-Washing</a>
-        <a href="services/surface-cleaning.html" class="sidebar-link">🧱 Surface Cleaning</a>
-        <a href="services/roof-cleaning.html" class="sidebar-link">🔝 Roof Cleaning</a>
-        <a href="services/gutter-cleaning.html" class="sidebar-link">🍂 Gutter Cleaning</a>
-        <div class="sidebar-divider"></div>
-        <a href="index.html#estimate-form" class="sidebar-link sidebar-cta" onclick="closeSidebar()">📋 Get a FREE Quote</a>
-        <a href="tel:252-359-0002" class="sidebar-link">📞 252-359-0002</a>
-    </div>
-</nav>
-<header class="header">
-    <nav class="nav container">
-        <button class="hamburger" onclick="toggleSidebar()">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-        <a href="index.html" class="logo">
-            <img src="images/logo-256.png" alt="Carolina Cleaning Boys Logo" class="logo-img" style="width:120px;height:auto;">
-        </a>
-        <div class="nav-contact">
-            <a href="mailto:carolinacleaningboys@gmail.com" class="nav-email">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2"/><path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2"/></svg>
-            </a>
-            <a href="index.html#estimate-form" class="nav-cta nav-cta-upgraded">
-                <span class="cta-icon">✨</span>
-                <span class="cta-text">FREE Quote<span class="cta-subtext"> - 24hr Response!</span></span>
-            </a>
-        </div>
-    </nav>
-</header>
-```
+Since 2026-12-20 every page has the same floating header (`.header` with the mega menu) plus the hamburger `.sidebar`. **Copy both from a live page of the same type** (`index.html`, `services/pressure-washing.html`, `locations/winterville/index.html`); only the quote link target differs (`#estimate-form`, `#hero-quote-form` or `/#estimate-form`). No emoji in menus. Every page ends with `<script src="/js/site-ui.js?v=1" defer></script>`.
 
 **"My account" link (added 2026-10-20) - every live page has it; copy it onto any new page.** Target `https://pressure-wash-crm.vercel.app/account` (the CRM's public customer account page).
 - Header: `<a href="https://pressure-wash-crm.vercel.app/account" class="nav-account">My account</a>` as the FIRST child of `.nav-contact` (plain text, not a button; `.nav-account` CSS is at the end of style.css and hides it at <=860px). The Service Areas hub (`locations/index.html`) wraps it and its quote button in a `.nav-contact` div.
-- Hamburger: `<a href="...account" class="sidebar-link">My account</a>` right after the What to Expect link (emoji pages use "👤 My account").
+- Hamburger: `<a href="...account" class="sidebar-link">My account</a>` right after the What to Expect link (no emoji).
 - Footer: appended to the Privacy | Terms | ... row in `.footer-bottom` as `&nbsp;|&nbsp; <a ... class="footer-link">My account</a>`; town pages (no link row) get it as its own `<p>` after the copyright line.
 - lp/ pages (no hamburger): small underlined `.lp-account` link under the service-area line in the header, and `&middot; My account` after Privacy Policy in the lp footer.
 
