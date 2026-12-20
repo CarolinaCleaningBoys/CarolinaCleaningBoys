@@ -6,7 +6,9 @@
  *
  * Updates: every <span data-review-count>N</span>, every element with
  * data-count="N" ... data-review-count, every JSON-LD "reviewCount": "N",
- * "N five-star/Five-Star/verified Google" text inside meta tags, and llms.txt.
+ * "N five-star/Five-Star/verified Google" text. Every night.
+ * On the 1st of each month (or FORCE_ROUNDED=1): the rounded "260+" in titles,
+ * meta descriptions, social tags and llms.txt, rounded DOWN to the nearest 10.
  *
  * KEY: use the Supabase anon (public) key, NOT service_role. This repo is
  * public. CRM migration 163 lets anon read google_review_snapshots only.
@@ -62,23 +64,49 @@ async function main() {
   const cur = currentCount(all);
   if (cur === null) { console.log('No <span data-review-count> found on the site; nothing changed.'); return; }
   console.log(`Snapshot ${row.snapshot_date}: ${n} reviews. Site currently shows ${cur}.`);
-  if (n === cur) { console.log('Already up to date.'); return; }
-  if (n < cur) { console.log(`New count ${n} is lower than ${cur}; refusing to lower it. Nothing changed.`); return; }
-  if (n - cur > MAX_JUMP) { console.log(`Jump of ${n - cur} is more than ${MAX_JUMP}; looks wrong. Nothing changed.`); return; }
 
   let changedFiles = 0;
-  for (const f of all) {
-    const s = fs.readFileSync(f, 'utf8');
-    let t = s
-      .replace(/<span data-review-count>\d+<\/span>/g, `<span data-review-count>${n}</span>`)
-      .replace(/data-count="\d+"(?=[^>]*data-review-count)/g, `data-count="${n}"`)
-      .replace(/(data-review-count>)\d+(<\/div>)/g, `$1${n}$2`)
-      .replace(/"reviewCount":\s*"\d+"/g, `"reviewCount": "${n}"`)
-      .replace(new RegExp(`\\b${cur}(\\s+(?:five-star|Five-Star|verified Google))`, 'g'), `${n}$1`);
-    if (t !== s) { fs.writeFileSync(f, t); changedFiles++; }
+  let trusted = cur; // becomes n only once n passes the safety checks below
+
+  // 1. NIGHTLY: the exact number in page text (<span data-review-count> etc.).
+  if (n === cur) console.log('Exact count already up to date.');
+  else if (n < cur) console.log(`New count ${n} is lower than ${cur}; refusing to lower it.`);
+  else if (n - cur > MAX_JUMP) console.log(`Jump of ${n - cur} is more than ${MAX_JUMP}; looks wrong. Exact count not changed.`);
+  else {
+    trusted = n;
+    for (const f of all) {
+      const s = fs.readFileSync(f, 'utf8');
+      let t = s
+        .replace(/<span data-review-count>\d+<\/span>/g, `<span data-review-count>${n}</span>`)
+        .replace(/data-count="\d+"(?=[^>]*data-review-count)/g, `data-count="${n}"`)
+        .replace(/(data-review-count>)\d+(<\/div>)/g, `$1${n}$2`)
+        .replace(/"reviewCount":\s*"\d+"/g, `"reviewCount": "${n}"`)
+        .replace(new RegExp(`\\b${cur}(\\s+(?:five-star|Five-Star|verified Google))`, 'g'), `${n}$1`);
+      if (t !== s) { fs.writeFileSync(f, t); changedFiles++; }
+    }
+    console.log(`Updated exact review count ${cur} -> ${n}.`);
   }
-  console.log(`Updated review count ${cur} -> ${n} in ${changedFiles} files.`);
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${n}\n`);
+
+  // 2. MONTHLY (1st of the month, UTC): the rounded "260+" in titles, meta descriptions,
+  //    social tags and llms.txt (Zach, 2026-12-19). Google shows titles for weeks, so they
+  //    carry a rounded-down number that changes once a month, never the exact count.
+  //    Uses the checked count, so a bad snapshot can't reach the titles either.
+  //    Only touches "NNN+" right before five-star / Google / reviews. Never lowers it.
+  if (new Date().getUTCDate() === 1 || process.env.FORCE_ROUNDED === '1') {
+    const rounded = Math.floor(trusted / 10) * 10;
+    const re = /\b(\d{2,4})\+(?=\s+(?:five-star|Five-Star|Google|reviews|Reviews)\b)/g;
+    let roundedFiles = 0;
+    for (const f of all) {
+      const s = fs.readFileSync(f, 'utf8');
+      const t = s.replace(re, (m, old) => (+old < rounded ? `${rounded}+` : m));
+      if (t !== s) { fs.writeFileSync(f, t); roundedFiles++; }
+    }
+    console.log(roundedFiles ? `Monthly rounded count set to ${rounded}+ in ${roundedFiles} files.` : `Monthly rounded count: nothing below ${rounded}+, left as is.`);
+    changedFiles += roundedFiles;
+  }
+
+  if (!changedFiles) { console.log('Nothing changed.'); return; }
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${trusted}\n`);
 }
 
 main();

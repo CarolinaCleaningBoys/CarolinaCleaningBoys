@@ -7,12 +7,13 @@
  * Until then this file does nothing at all.
  *
  * gtag.js is already loaded on every page for Google Ads; this only adds the
- * these events (GA4 only, sent with send_to = GA4_ID):
+ * these events (GA4 only, sent to BOTH properties in GA4_IDS; every event also carries page_path):
  *   form_step_view       { step: 1|2|3, page_type }  step 1 when the form scrolls into view,
  *                                                   2 and 3 when js/quote-form.js shows them
  *   form_submit_success  { page_type }                when the CRM confirms the lead
- *   generate_lead        { service, town, page_type }  same moment; this is the one marked as a key event in GA4
- *   phone_click          { page_type }                any tel: link
+ *   generate_lead        { service, town, form_id, page_type }  same moment, once per page load; mark this one as a key event in GA4
+ *   phone_click          { location, page_type }      any tel: link; location = phone_bar, menu, header, footer, form, hero or page
+ *   text_click           { location, page_type }      any sms: link, same locations
  *   email_click          { page_type }                any mailto: link
  *   quote_cta_click      { page_type }                "Get a FREE Quote" style buttons
  * It never touches the Google Ads conversion or the Meta Pixel.
@@ -54,6 +55,10 @@
 })();
 
 const GA4_ID = 'G-WTNJTD8VC9';
+// Both GA4 properties hang off the site's Google tag, so both get page views. Until 2026-12-19 our own events
+// went only to the older one, so the newer one looked like it had no leads. Once G-DZ9MM0LCKZ is detached in
+// the Google tag settings, take it out of this list.
+const GA4_IDS = [GA4_ID, 'G-DZ9MM0LCKZ'];
 
 (function () {
   if (!/^G-[A-Z0-9]+$/.test(GA4_ID) || GA4_ID === 'G-XXXXXXXXXX') return;
@@ -78,7 +83,8 @@ const GA4_ID = 'G-WTNJTD8VC9';
   function send(name, params) {
     params = params || {};
     params.page_type = pageType;
-    params.send_to = GA4_ID;
+    params.page_path = path;
+    params.send_to = GA4_IDS;
     try { window.gtag('event', name, params); } catch (e) { /* never break the page */ }
   }
 
@@ -111,8 +117,9 @@ const GA4_ID = 'G-WTNJTD8VC9';
   // Only the service names and a town go to Google: never a name, phone, email or street.
   function leadDetails() {
     var form = document.getElementById('leadForm') || document.getElementById('quoteForm');
-    var out = { service: 'not set', town: 'not set' };
+    var out = { service: 'not set', town: 'not set', form_id: 'not set' };
     if (!form) return out;
+    out.form_id = form.getAttribute('data-form-source') || form.id;
     var picked = [];
     form.querySelectorAll('input[name="services"]:checked').forEach(function (c) { picked.push(c.value); });
     var one = form.querySelector('[name="service_type"]');
@@ -132,12 +139,16 @@ const GA4_ID = 'G-WTNJTD8VC9';
   // ---- successful submission ---------------------------------------------
   // ccbShowSuccess is the page's own success handler (runs only after the CRM
   // confirms the lead). Wrap it so the original still runs exactly as before.
+  var leadSent = false; // one lead per page load, even if the success handler ever runs twice
   function watchSuccess() {
     if (typeof window.ccbShowSuccess !== 'function' || window.ccbShowSuccess.__ga4) return;
     var original = window.ccbShowSuccess;
     var wrapped = function () {
-      try { send('form_submit_success'); } catch (e) { /* ignore */ }
-      try { send('generate_lead', leadDetails()); } catch (e) { /* ignore */ }
+      if (!leadSent) {
+        leadSent = true;
+        try { send('form_submit_success'); } catch (e) { /* ignore */ }
+        try { send('generate_lead', leadDetails()); } catch (e) { /* ignore */ }
+      }
       return original.apply(this, arguments);
     };
     wrapped.__ga4 = true;
@@ -145,11 +156,26 @@ const GA4_ID = 'G-WTNJTD8VC9';
   }
 
   // ---- clicks ---------------------------------------------------------------
+  // Where on the page a phone or text link sits. First match wins.
+  function linkLocation(a) {
+    var spots = [
+      ['phone_bar', '.ccb-mobile-bar, .lp-sticky, .q-sticky'],
+      ['menu', '.sidebar'],
+      ['header', 'header'],
+      ['footer', 'footer'],
+      ['form', '#leadForm, #quoteFormWrap'],
+      ['hero', '.hero, .service-hero, .lp-hero, .q-hero']
+    ];
+    for (var i = 0; i < spots.length; i++) { if (a.closest(spots[i][1])) return spots[i][0]; }
+    return 'page';
+  }
+
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
     var href = (a.getAttribute('href') || '').toLowerCase();
-    if (href.indexOf('tel:') === 0) return send('phone_click');
+    if (href.indexOf('tel:') === 0) return send('phone_click', { location: linkLocation(a) });
+    if (href.indexOf('sms:') === 0) return send('text_click', { location: linkLocation(a) });
     if (href.indexOf('mailto:') === 0) return send('email_click');
     var text = (a.textContent || '').toLowerCase();
     if (text.indexOf('free quote') !== -1 || text.indexOf('free estimate') !== -1 || href === '#estimate-form') {

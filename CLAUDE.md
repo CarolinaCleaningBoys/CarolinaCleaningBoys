@@ -1,6 +1,6 @@
 # CLAUDE.md — Carolina Cleaning Boys Website
 
-Static HTML/CSS marketing site for Carolina Cleaning Boys, a pressure washing business in Greenville, NC. No build system — files are deployed directly, hosted on **GitHub Pages** (public repo), with Cloudflare sitting in front purely as DNS/CDN proxy (no Cloudflare Pages, no Workers).
+Static HTML/CSS marketing site for Carolina Cleaning Boys, a pressure washing business in Greenville, NC. No build system — files are deployed directly, hosted on **GitHub Pages** (public repo), with Cloudflare sitting in front as DNS/CDN proxy (no Cloudflare Pages, no Workers). Cloudflare also sends the site's real 301 redirects (Redirect Rules + a Bulk Redirect list): see "Location pages".
 
 ## File Structure
 
@@ -51,7 +51,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   ├── lazy-video.js      ← starts each <video data-src> only when it nears the screen (see Performance rules)
 │   └── analytics-config.js ← Microsoft Clarity (project zlifrawjen, since 2026-11-29; deferred, off on localhost; loaded by
 │                             every real page, so this is the one place to edit it) + GA4 events. Fires form_step_view (1-3),
-│                             form_submit_success, phone_click, email_click, quote_cta_click. Never touches Ads/Meta code.
+│                             form_submit_success, generate_lead, phone_click, text_click, email_click, quote_cta_click. Never touches Ads/Meta code.
 ├── style.css              ← shared stylesheet for all pages
 ├── DESIGN.md               ← design-system reference (colors, fonts, brand voice/tone) — written for AI design tooling context, not a site page
 ├── PRODUCT.md               ← product/brand brief (audience, positioning, "anti-references") — written for AI design tooling context, not a site page
@@ -61,7 +61,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 ├── terms-and-conditions.html
 ├── robots.txt
 ├── sitemap.xml             ← GENERATED: run `node scripts/build-sitemap.js` after adding/removing pages (skips noindex + redirect stubs).
-├── llms.txt                ← plain-text summary for AI search tools (facts only). Review count kept current by the nightly script.
+├── llms.txt                ← plain-text summary for AI search tools (facts only). Review count = rounded "260+", refreshed monthly by the review script.
 ├── _redirects              ← Cloudflare Pages 301 rules (old city URLs, Kenley, /index.html). GitHub Pages IGNORES it; active only
 │                             after a move to Cloudflare Pages.
 ├── README.md               ← short how-to (sitemap, review count, form checker).
@@ -74,7 +74,10 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   └── update-review-count.js ← nightly Google review count update (GitHub Action .github/workflows/update-review-count.yml,
 │                                12:15 UTC). Reads the CRM's google_review_snapshots with the Supabase ANON key (secret
 │                                SUPABASE_REVIEW_KEY; needs CRM migration 163). NEVER the service_role key: this repo is public.
-│                                Updates every <span data-review-count>, JSON-LD reviewCount, meta text and llms.txt.
+│                                Nightly: every <span data-review-count> (exact number in page text). On the 1st of each month:
+│                                the rounded "260+" (down to the nearest 10) in titles, meta/og/twitter text and llms.txt
+│                                (Zach 2026-12-19: Google shows titles for weeks, so they never carry the exact count).
+│                                Write new titles/meta as "NNN+ five-star reviews" / "NNN+ Reviews" so the script finds them.
 ├── services/               ← the 6 core service pages, linked from every page's nav
 │   ├── pressure-washing.html
 │   ├── soft-washing.html
@@ -350,6 +353,7 @@ All **22 original towns** use ONE template, `locations/{town}/index.html` (clean
 - **The town is spelled Kenly.** `locations/kenly/index.html` is the page; `locations/kenley/` and `locations/kenly/pressure-washing.html` are stubs. `knightdale/` is a stub to the hub.
 - Local details on town pages came from the old pages only (no invented landmarks). Keep it that way.
 - Redirect stubs: NO noindex tag (removed 2026-12-15: it can stop Google passing the old page's ranking to the new one), canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
+- **Real 301s come from the Cloudflare dashboard (checked 2026-12-19), in two layers.** (1) Redirect Rules (Free plan, 10 max): "Kenley to Kenly" (path starts with `/locations/kenley` → `/locations/kenly/`) and www→root. (2) The account Bulk Redirect list "raleighpages" (~110 entries): old service URLs of towns with no GitHub stub (Bailey, Black Creek, Hookerton, Wilson, Selma → their town page; Raleigh, Garner, Clayton and other unbuilt towns → `/locations/`). **A Redirect Rule beats a bulk entry**, so never add a wildcard rule like `/locations/*/x.html`: it would send the Raleigh-area URLs to 404s. Add per-URL entries to the bulk list instead. Check any old URL with `curl -s -o /dev/null -w "%{http_code} %{redirect_url}" <url>` (200 = GitHub stub, 301 = Cloudflare).
 
 Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebulon do **not** have pages, despite hero photos staged in `images/locations/`. Treat them as planned, not built.
 
@@ -366,6 +370,7 @@ Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebul
 **Clarity round 2 + reviews by service + commercial pages (2026-12-15):**
 - **Reviews must match the page's service (Zach's rule).** Window pages show window reviews, roof pages roof reviews, and so on: `.win-reviews` block above the FAQ on all 6 service pages, 3 cards on each `lp/` service page, labelled cards on lp/quote, `reviews.html` grouped with anchors `#windows #house-washing #driveways #roofs #gutters #decks-fences #more`. Never add a review that doesn't mention that service.
 - **Form errors:** `ccbValidateSection` in js/quote-form.js marks EVERY missing box at once (`.ccb-field-error` under the box, `.ccb-bad`, one summary line). No more pop-up alerts. Enter/Go in step 1 or 2 = Next.
+- **"Sent" / "didn't send" messages sit right above the button that was tapped (2026-12-19)** and scroll into view (`ccbPlaceMessage` in js/quote-form.js; `ccbShowError(msg, true)` + `ccbShowSuccess` on the 7 lp/ pages). They used to land off screen on phones, so a failed send looked like nothing happened. Never append them after the form.
 - **Autofill:** every field in all 46 forms has `autocomplete`/`inputmode`; State is a dropdown (NC first). Google's address box turns autofill off on the street field; `ccbKeepAddressAutofill` turns it back on for touch screens only. Residential is preselected (Commercial on `/commercial/`). Keep these attributes when adding a form.
 - **Ad/analytics scripts** (Google tag, Meta, OpenAI) load through `window.ccbLater` at the top of every page: 3 s after load, or 1.5 s after the first tap/scroll. Clarity does the same in analytics-config.js. Google Maps loads on form step 2 only (the eager tag on 5 service pages was removed).
 - **lp/quote:** phones show only headline + review count above the form; `data-src-phone` on a `<video>` = smaller file under 900px wide (lazy-video.js); reviews are a swipe row with arrows, each review once.
@@ -419,7 +424,9 @@ Each page:
 
 - **`scripts/check-form-scripts.js` also fails on a page that lost its stylesheet (2026-12-15).** A generated edit cut the whole `<link>`/`<style>` block out of `services/window-cleaning.html` and every script check still passed; only opening the page showed it. After any scripted edit to many pages, open a few in a browser.
 
-- **GA4 `generate_lead` (2026-12-15).** Sent by `js/analytics-config.js` with `service`, `town`, `page_type`, only after the CRM confirms the lead. It is the one to mark as a key event (`form_submit_success` stays for history). Never add name, phone, email or street to it.
+- **GA4 events go to BOTH properties (2026-12-19).** The Google tag feeds G-WTNJTD8VC9 (older, has the history) and G-DZ9MM0LCKZ (made 2026-10-17). Our own events used to go only to the older one, so the newer one showed no leads. `GA4_IDS` in `js/analytics-config.js` lists both; when one is detached in the Google tag settings, remove it there. `phone_click` and `text_click` carry `location` (phone_bar, menu, header, footer, form, hero, page).
+- **Headings split into styled spans need a real space between the spans** (`</span> <span`), or Google reads "PressureWashing" (fixed on 5 service pages 2026-12-19).
+- **GA4 `generate_lead` (2026-12-15).** Sent by `js/analytics-config.js` with `service`, `town`, `form_id`, `page_type`, once per page load, only after the CRM confirms the lead. It is the one to mark as a key event (`form_submit_success` stays for history). Never add name, phone, email or street to it.
 - **Landing page for non-ad visitors (2026-12-15).** `ccb_attribution` is only saved when the address has an ad click ID or utm_. `js/analytics-config.js` now also saves `ccb_first_page` (30 days, first page wins) and `js/quote-form.js` uses it only when there is no ad landing page.
 - **No star rating schema (2026-12-15).** `aggregateRating` and `review` were removed from all LocalBusiness/Service schema: Google does not show stars for reviews a business posts about itself. Visible reviews stay. Don't add it back.
 - **Every site footer has `.footer-find`** (Google profile + Facebook). The lp/ pages don't, on purpose.

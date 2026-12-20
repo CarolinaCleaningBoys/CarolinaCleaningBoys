@@ -406,6 +406,7 @@ function ccbFireTracking(phone, email, openaiEventId) {
 }
 
 function ccbSendLead(data, form, btn, originalBtnLabel) {
+    ccbClearSubmitError(); // a retry starts clean
     fetch('https://pressure-wash-crm.vercel.app/api/leads/web', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -423,35 +424,55 @@ function ccbSendLead(data, form, btn, originalBtnLabel) {
     });
 }
 
+// "Sent" and "didn't send" messages go inside the open step, right above its buttons. They used to be added after the
+// whole form, which on a phone is below the sticky button bar: a failed send looked like nothing happened (2026-12-19).
+function ccbPlaceMessage(form, el) {
+    var step = form.querySelector('.form-section.active') || form;
+    var nav = step.querySelector('.form-nav-buttons');
+    if (nav) { nav.parentNode.insertBefore(el, nav); } else { step.appendChild(el); }
+    try {
+        var header = document.querySelector('.header, .q-header');
+        var top = header ? header.getBoundingClientRect().bottom : 0;
+        var r = el.getBoundingClientRect();
+        // 120px = room for the sticky buttons. Already on screen: leave the page where it is.
+        if (r.top >= top && r.bottom <= window.innerHeight - 120) return;
+        el.scrollIntoView({ block: 'center' });
+    } catch (e) { /* never block the form */ }
+}
+function ccbClearSubmitError() {
+    var old = document.getElementById('leadFormSubmitError');
+    if (old) { old.parentNode.removeChild(old); }
+}
+
 function ccbShowSuccess(form, btn) {
+    ccbClearSubmitError();
     btn.textContent = 'Request Sent!';
     btn.disabled = true;
     var successMsg = document.createElement('p');
-    successMsg.style.cssText = 'margin-top:16px;font-size:1.1rem;color:#22c55e;font-weight:600;text-align:center;';
+    successMsg.setAttribute('role', 'status');
+    successMsg.style.cssText = 'margin:12px 0;padding:12px;border-radius:10px;background:#e8f7ee;font-size:1.1rem;color:#166534;font-weight:600;text-align:center;';
     successMsg.textContent = 'Thanks! We\u2019ll be in touch within 12 hours.';
-    form.appendChild(successMsg);
+    ccbPlaceMessage(form, successMsg);
 
     // 10-second fallback notice
     setTimeout(function() {
         var fallback = document.createElement('p');
         fallback.style.cssText = 'margin-top:8px;font-size:0.95rem;color:#555;text-align:center;';
         fallback.innerHTML = 'If you don\u2019t hear from us within 12 hours, call <a href="tel:252-359-0002" style="color:#3F647F;font-weight:700;">252-359-0002</a>.';
-        form.appendChild(fallback);
+        successMsg.insertAdjacentElement('afterend', fallback);
     }, 10000);
 }
 
 function ccbShowError(form, btn, originalBtnLabel) {
     btn.disabled = false;
     btn.textContent = originalBtnLabel || 'Submit Request';
-    var errorMsg = document.getElementById('leadFormSubmitError');
-    if (!errorMsg) {
-        errorMsg = document.createElement('p');
-        errorMsg.id = 'leadFormSubmitError';
-        errorMsg.setAttribute('role', 'alert');
-        errorMsg.style.cssText = 'margin-top:12px;font-size:0.95rem;color:#dc2626;font-weight:600;text-align:center;';
-        form.appendChild(errorMsg);
-    }
-    errorMsg.innerHTML = 'Something went wrong sending your request \u2014 please try again, or call <a href="tel:252-359-0002" style="color:#dc2626;text-decoration:underline;">252-359-0002</a>.';
+    ccbClearSubmitError();
+    var errorMsg = document.createElement('p');
+    errorMsg.id = 'leadFormSubmitError';
+    errorMsg.setAttribute('role', 'alert');
+    errorMsg.style.cssText = 'margin:12px 0;padding:12px;border-radius:10px;background:#fdecec;font-size:1rem;color:#b91c1c;font-weight:600;text-align:center;';
+    errorMsg.innerHTML = 'Something went wrong sending your request \u2014 please try again, or call <a href="tel:252-359-0002" style="color:#b91c1c;text-decoration:underline;">252-359-0002</a>.';
+    ccbPlaceMessage(form, errorMsg);
 }
 
 function ccbGetAttribution() {
