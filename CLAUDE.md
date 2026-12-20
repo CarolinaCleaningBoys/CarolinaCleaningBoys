@@ -136,6 +136,8 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 
 **How it is built:** `style.css` is the old base and was not edited. `ccb-ui.css` loads LAST in `<head>` and holds the whole new look: tokens at the top, numbered sections below. Make visual changes there and **bump `?v=` on every page** when it changes, or returning visitors keep the old file for hours. `js/site-ui.js` runs the mega menu, the moving highlight and the sticky quote card; the site works without it. `lp/` ad pages use neither and keep the old look.
 
+**Trap:** after a push, never request the new `?v=` file to see if it is live. Asked too early, Cloudflare saves the 404 under that address and the live site loses its styling (happened 2026-12-20). Poll the page HTML instead, and only open the file once the HTML shows the new number.
+
 **Trap:** `style.css` styles the quote form with `#leadForm ...`, so overrides in `ccb-ui.css` need `#leadForm` too.
 
 **Key CSS classes in style.css:**
@@ -159,7 +161,7 @@ Every page includes:
 <link rel="icon" type="image/x-icon" href="../favicon.ico">   <!-- or "favicon.ico" from root -->
 <link rel="stylesheet" href="../style.css">                    <!-- or "style.css" from root -->
 <!-- fonts: copy the Plus Jakarta Sans + Inter lines from index.html -->
-<link rel="stylesheet" href="/ccb-ui.css?v=2">                 <!-- always last -->
+<link rel="stylesheet" href="/ccb-ui.css?v=3">                 <!-- always last -->
 ```
 
 ## Standard Nav
