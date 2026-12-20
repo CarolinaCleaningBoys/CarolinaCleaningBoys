@@ -66,12 +66,14 @@ async function main() {
   console.log(`Snapshot ${row.snapshot_date}: ${n} reviews. Site currently shows ${cur}.`);
 
   let changedFiles = 0;
+  let trusted = cur; // becomes n only once n passes the safety checks below
 
   // 1. NIGHTLY: the exact number in page text (<span data-review-count> etc.).
   if (n === cur) console.log('Exact count already up to date.');
   else if (n < cur) console.log(`New count ${n} is lower than ${cur}; refusing to lower it.`);
   else if (n - cur > MAX_JUMP) console.log(`Jump of ${n - cur} is more than ${MAX_JUMP}; looks wrong. Exact count not changed.`);
   else {
+    trusted = n;
     for (const f of all) {
       const s = fs.readFileSync(f, 'utf8');
       let t = s
@@ -88,9 +90,10 @@ async function main() {
   // 2. MONTHLY (1st of the month, UTC): the rounded "260+" in titles, meta descriptions,
   //    social tags and llms.txt (Zach, 2026-12-19). Google shows titles for weeks, so they
   //    carry a rounded-down number that changes once a month, never the exact count.
+  //    Uses the checked count, so a bad snapshot can't reach the titles either.
   //    Only touches "NNN+" right before five-star / Google / reviews. Never lowers it.
   if (new Date().getUTCDate() === 1 || process.env.FORCE_ROUNDED === '1') {
-    const rounded = Math.floor(n / 10) * 10;
+    const rounded = Math.floor(trusted / 10) * 10;
     const re = /\b(\d{2,4})\+(?=\s+(?:five-star|Five-Star|Google|reviews|Reviews)\b)/g;
     let roundedFiles = 0;
     for (const f of all) {
@@ -103,7 +106,7 @@ async function main() {
   }
 
   if (!changedFiles) { console.log('Nothing changed.'); return; }
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${n}\n`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${trusted}\n`);
 }
 
 main();

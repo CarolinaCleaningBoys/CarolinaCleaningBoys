@@ -51,7 +51,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   ├── lazy-video.js      ← starts each <video data-src> only when it nears the screen (see Performance rules)
 │   └── analytics-config.js ← Microsoft Clarity (project zlifrawjen, since 2026-11-29; deferred, off on localhost; loaded by
 │                             every real page, so this is the one place to edit it) + GA4 events. Fires form_step_view (1-3),
-│                             form_submit_success, phone_click, email_click, quote_cta_click. Never touches Ads/Meta code.
+│                             form_submit_success, generate_lead, phone_click, text_click, email_click, quote_cta_click. Never touches Ads/Meta code.
 ├── style.css              ← shared stylesheet for all pages
 ├── DESIGN.md               ← design-system reference (colors, fonts, brand voice/tone) — written for AI design tooling context, not a site page
 ├── PRODUCT.md               ← product/brand brief (audience, positioning, "anti-references") — written for AI design tooling context, not a site page
@@ -423,7 +423,9 @@ Each page:
 
 - **`scripts/check-form-scripts.js` also fails on a page that lost its stylesheet (2026-12-15).** A generated edit cut the whole `<link>`/`<style>` block out of `services/window-cleaning.html` and every script check still passed; only opening the page showed it. After any scripted edit to many pages, open a few in a browser.
 
-- **GA4 `generate_lead` (2026-12-15).** Sent by `js/analytics-config.js` with `service`, `town`, `page_type`, only after the CRM confirms the lead. It is the one to mark as a key event (`form_submit_success` stays for history). Never add name, phone, email or street to it.
+- **GA4 events go to BOTH properties (2026-12-19).** The Google tag feeds G-WTNJTD8VC9 (older, has the history) and G-DZ9MM0LCKZ (made 2026-10-17). Our own events used to go only to the older one, so the newer one showed no leads. `GA4_IDS` in `js/analytics-config.js` lists both; when one is detached in the Google tag settings, remove it there. `phone_click` and `text_click` carry `location` (phone_bar, menu, header, footer, form, hero, page).
+- **Headings split into styled spans need a real space between the spans** (`</span> <span`), or Google reads "PressureWashing" (fixed on 5 service pages 2026-12-19).
+- **GA4 `generate_lead` (2026-12-15).** Sent by `js/analytics-config.js` with `service`, `town`, `form_id`, `page_type`, once per page load, only after the CRM confirms the lead. It is the one to mark as a key event (`form_submit_success` stays for history). Never add name, phone, email or street to it.
 - **Landing page for non-ad visitors (2026-12-15).** `ccb_attribution` is only saved when the address has an ad click ID or utm_. `js/analytics-config.js` now also saves `ccb_first_page` (30 days, first page wins) and `js/quote-form.js` uses it only when there is no ad landing page.
 - **No star rating schema (2026-12-15).** `aggregateRating` and `review` were removed from all LocalBusiness/Service schema: Google does not show stars for reviews a business posts about itself. Visible reviews stay. Don't add it back.
 - **Every site footer has `.footer-find`** (Google profile + Facebook). The lp/ pages don't, on purpose.
