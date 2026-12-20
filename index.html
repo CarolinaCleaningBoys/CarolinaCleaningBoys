@@ -395,6 +395,27 @@ ccbLater(function () { var s = document.createElement('script'); s.async = true;
         .ccb-win-count{display:none;align-items:center;gap:0.4rem;margin:0.4rem 0 0 1.5rem;font-size:0.85rem;color:var(--primary)}
         .ccb-win-count.show{display:flex}
         .ccb-win-count input{width:56px;flex:none;padding:0.4rem 0.5rem;text-align:center}
+        /* Before/after slider (2026-12-20). Kept here, not in style.css: browsers hold style.css for 4 hours,
+           and without these rules the two photos would show stacked at full size. */
+        .why-proof{display:grid;grid-template-columns:1fr;gap:1.5rem;justify-items:center;align-items:center;max-width:960px;margin:2rem auto 0}
+        .why-proof .why-choose-blurb{margin-top:0}
+        .why-proof-slider{width:100%;max-width:270px}
+        .why-proof-note{margin:0.6rem 0 0;font-size:0.9rem;line-height:1.5;color:#444;text-align:center}
+        @media (min-width:860px){.why-proof{grid-template-columns:270px 1fr;gap:3rem}.why-proof .why-choose-blurb{text-align:left}}
+        .ccb-ba{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.18);aspect-ratio:3/4;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+        .ccb-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+        .ccb-ba-after{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+        .ccb-ba-bar{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.5);pointer-events:none}
+        .ccb-ba-bar:after{content:"\25C0\FE0E\25B6\FE0E";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:#2E4F66;font:700 17px/48px Arial;text-align:center;letter-spacing:1px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+        .ccb-ba-tag{position:absolute;bottom:12px;font:400 15px/1 Bevan,serif;color:#fff;padding:8px 11px;border-radius:7px;pointer-events:none}
+        .ccb-ba-l{left:12px;background:#23648f}.ccb-ba-r{right:12px;background:#6b5a3a}
+        .ccb-ba input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-32px;width:calc(100% + 64px);max-width:none;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+        /* iPhones only drag a range control by its thumb, so the (invisible) thumb is a full-height strip over the bar.
+           The control is half a thumb wider on each side, which keeps the bar exactly under the finger. */
+        .ccb-ba input::-webkit-slider-runnable-track{height:100%}
+        .ccb-ba input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:100%}
+        .ccb-ba input::-moz-range-thumb{width:64px;height:100%;border:0}
+        .ccb-ba:has(input:focus-visible){outline:3px solid #6FAFD8;outline-offset:2px}
     </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -737,7 +758,26 @@ oaiq('init', {
                         <p>Owned and run by East Carolina University students, working to pay for school and build something real for our hometown.</p>
                     </article>
                 </div>
-                <p class="why-choose-blurb animate-on-scroll"><span data-review-count>267</span> five-star reviews didn't happen by accident — we show up, do the work right, and stand behind it. We're licensed and insured, so you're covered no matter what. We're also ECU students building something real in Greenville, not some faceless national chain. Support local, and get the job done right the first time.</p>
+                <div class="why-proof">
+                    <div class="why-proof-slider">
+                        <figure class="ccb-ba" style="--p:50%">
+                            <img src="images/work/before-after/gable-before.webp" width="660" height="880" loading="lazy" alt="Two-story vinyl siding covered in green and black algae before washing">
+                            <img class="ccb-ba-after" src="images/work/before-after/gable-after.webp" width="660" height="880" loading="lazy" alt="The same vinyl siding clean after washing">
+                            <span class="ccb-ba-tag ccb-ba-l">After</span><span class="ccb-ba-tag ccb-ba-r">Before</span><i class="ccb-ba-bar"></i>
+                            <input type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare before and after: vinyl siding wash">
+                        </figure>
+                        <p class="why-proof-note">Drag to see the difference.</p>
+                    </div>
+                    <p class="why-choose-blurb animate-on-scroll"><span data-review-count>267</span> five-star reviews didn't happen by accident — we show up, do the work right, and stand behind it. We're licensed and insured, so you're covered no matter what. We're also ECU students building something real in Greenville, not some faceless national chain. Support local, and get the job done right the first time.</p>
+                </div>
+                <script>
+                document.querySelectorAll('.ccb-ba').forEach(function (b) {
+                    var i = b.querySelector('input');
+                    function set() { b.style.setProperty('--p', i.value + '%'); }
+                    i.addEventListener('input', set);
+                    set();
+                });
+                </script>
             </div>
         </section>
 
