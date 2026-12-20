@@ -1,6 +1,6 @@
 # CLAUDE.md — Carolina Cleaning Boys Website
 
-Static HTML/CSS marketing site for Carolina Cleaning Boys, a pressure washing business in Greenville, NC. No build system — files are deployed directly, hosted on **GitHub Pages** (public repo), with Cloudflare sitting in front purely as DNS/CDN proxy (no Cloudflare Pages, no Workers).
+Static HTML/CSS marketing site for Carolina Cleaning Boys, a pressure washing business in Greenville, NC. No build system — files are deployed directly, hosted on **GitHub Pages** (public repo), with Cloudflare sitting in front as DNS/CDN proxy (no Cloudflare Pages, no Workers). Cloudflare also sends the site's real 301 redirects (Redirect Rules + a Bulk Redirect list): see "Location pages".
 
 ## File Structure
 
@@ -61,7 +61,7 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 ├── terms-and-conditions.html
 ├── robots.txt
 ├── sitemap.xml             ← GENERATED: run `node scripts/build-sitemap.js` after adding/removing pages (skips noindex + redirect stubs).
-├── llms.txt                ← plain-text summary for AI search tools (facts only). Review count kept current by the nightly script.
+├── llms.txt                ← plain-text summary for AI search tools (facts only). Review count = rounded "260+", refreshed monthly by the review script.
 ├── _redirects              ← Cloudflare Pages 301 rules (old city URLs, Kenley, /index.html). GitHub Pages IGNORES it; active only
 │                             after a move to Cloudflare Pages.
 ├── README.md               ← short how-to (sitemap, review count, form checker).
@@ -74,7 +74,10 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 │   └── update-review-count.js ← nightly Google review count update (GitHub Action .github/workflows/update-review-count.yml,
 │                                12:15 UTC). Reads the CRM's google_review_snapshots with the Supabase ANON key (secret
 │                                SUPABASE_REVIEW_KEY; needs CRM migration 163). NEVER the service_role key: this repo is public.
-│                                Updates every <span data-review-count>, JSON-LD reviewCount, meta text and llms.txt.
+│                                Nightly: every <span data-review-count> (exact number in page text). On the 1st of each month:
+│                                the rounded "260+" (down to the nearest 10) in titles, meta/og/twitter text and llms.txt
+│                                (Zach 2026-12-19: Google shows titles for weeks, so they never carry the exact count).
+│                                Write new titles/meta as "NNN+ five-star reviews" / "NNN+ Reviews" so the script finds them.
 ├── services/               ← the 6 core service pages, linked from every page's nav
 │   ├── pressure-washing.html
 │   ├── soft-washing.html
@@ -350,6 +353,7 @@ All **22 original towns** use ONE template, `locations/{town}/index.html` (clean
 - **The town is spelled Kenly.** `locations/kenly/index.html` is the page; `locations/kenley/` and `locations/kenly/pressure-washing.html` are stubs. `knightdale/` is a stub to the hub.
 - Local details on town pages came from the old pages only (no invented landmarks). Keep it that way.
 - Redirect stubs: NO noindex tag (removed 2026-12-15: it can stop Google passing the old page's ranking to the new one), canonical to the new URL, meta refresh, JS `location.replace`, visible link. GitHub Pages can't do real 301s; `_redirects` takes over after a Cloudflare Pages move.
+- **Real 301s come from the Cloudflare dashboard (checked 2026-12-19), in two layers.** (1) Redirect Rules (Free plan, 10 max): "Kenley to Kenly" (path starts with `/locations/kenley` → `/locations/kenly/`) and www→root. (2) The account Bulk Redirect list "raleighpages" (~110 entries): old service URLs of towns with no GitHub stub (Bailey, Black Creek, Hookerton, Wilson, Selma → their town page; Raleigh, Garner, Clayton and other unbuilt towns → `/locations/`). **A Redirect Rule beats a bulk entry**, so never add a wildcard rule like `/locations/*/x.html`: it would send the Raleigh-area URLs to 404s. Add per-URL entries to the bulk list instead. Check any old URL with `curl -s -o /dev/null -w "%{http_code} %{redirect_url}" <url>` (200 = GitHub stub, 301 = Cloudflare).
 
 Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebulon do **not** have pages, despite hero photos staged in `images/locations/`. Treat them as planned, not built.
 
