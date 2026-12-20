@@ -627,7 +627,8 @@ textarea.lp-field{resize:vertical}
 </script>
 
 <script>
-function ccbShowError(msg) {
+// atButton = a failed send: show it right above the button just tapped. Otherwise it sits above the form.
+function ccbShowError(msg, atButton) {
   var btn = document.getElementById('submitBtn');
   btn.disabled = false;
   btn.textContent = 'Get My Free Quote →';
@@ -635,6 +636,9 @@ function ccbShowError(msg) {
   if (errEl) {
     errEl.style.display = 'block';
     errEl.textContent = msg;
+    var spot = atButton ? btn : document.getElementById('quoteForm');
+    spot.parentNode.insertBefore(errEl, spot);
+    if (atButton) { try { errEl.scrollIntoView({ block: 'center' }); } catch (e) { /* never block the form */ } }
   }
 }
 
@@ -696,6 +700,13 @@ function ccbShowSuccess() {
     '<p>Thanks &mdash; we’ve got your details. A member of our Greenville crew will reach out within 12 hours to schedule your free estimate.</p>' +
     '<a href="tel:2523590002" class="lp-call-btn">Need it sooner? Call 252-359-0002</a>' +
     '</div>';
+  // The form just got much shorter, so bring the message back on screen, below the sticky header.
+  try {
+    var header = document.querySelector('.lp-header');
+    wrap.setAttribute('role', 'status');
+    wrap.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 12) + 'px';
+    wrap.scrollIntoView({ block: 'start' });
+  } catch (e) { /* never block the form */ }
 }
 
 document.getElementById('quoteForm').addEventListener('submit', function (e) {
@@ -791,7 +802,7 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
     ccbFireConversionTracking(payload.phone, payload.email, payload.openai_event_id);
   }).catch(function (err) {
     console.error('[CCB] Lead submit failed:', err);
-    ccbShowError('Something went wrong sending your request. Please try again, or call 252-359-0002.');
+    ccbShowError('Something went wrong sending your request. Please try again, or call 252-359-0002.', true);
   });
 });
 </script>
