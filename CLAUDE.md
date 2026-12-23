@@ -2,133 +2,24 @@
 
 Static HTML/CSS marketing site for Carolina Cleaning Boys, a pressure washing business in Greenville, NC. No build system — files are deployed directly, hosted on **GitHub Pages** (public repo), with Cloudflare sitting in front as DNS/CDN proxy (no Cloudflare Pages, no Workers). Cloudflare also sends the site's real 301 redirects (Redirect Rules + a Bulk Redirect list): see "Location pages".
 
-## File Structure
+## What a folder listing won't tell you
 
-Last verified against the actual files on disk on 2026-10-14. If you're reading this much later, a quick sanity check (`ls` the folders below) takes less time than trusting a stale tree.
+The layout is on disk: list the folders instead of trusting a tree written here. These are the parts a listing doesn't show.
 
-```
-/                          ← root
-├── index.html             ← homepage — posts leads straight to the CRM (not the old Google Form/Sheet flow)
-├── our-story.html         ← "About Us" page — FINISHED AND LIVE since 2026-09-24. Indexed, in sitemap.xml, and linked
-│                             in the hamburger sidebar on every page. (The old note here said it was an unpublished
-│                             local-only draft; that has been untrue since 2026-09-24.) Contains DATED COPY: the founder
-│                             bios say "master's expected spring 2027" — needs refreshing after they graduate.
-│                             Team section (2026-11-30): groups Sales / Pressure Washing / Window Cleaning, plain HTML cards
-│                             (600x600 WebP in images/, initials circle when no photo, no bio = no paragraph). How-to comment above the groups.
-├── what-to-expect.html    ← post-booking page texted to customers after they book ("What to Expect Before We Arrive").
-│                             Prep checklist, how each surface is cleaned, timing, weather, fees, payment + guarantee, FAQ.
-│                             Also publicly indexed so it doubles as a trust page for prospects. The CRM stores this exact
-│                             URL as a setting and texts it — don't rename or move the file without updating that setting.
-│                             Standing fees (moving, cancellation) and the payment-method wording (no percentages since 2026-10-27: cash, check, Zelle = lowest price; card, bank transfer, Venmo include processing) live here; they must stay in sync with
-│                             the AI agent's knowledge base or a customer gets two different answers.
-├── reviews.html           ← all written Google reviews (2026-12-15), window ones first. See "Window SEO build".
-├── our-work.html          ← "Our Work" client map. Built 2026-10-13, LAUNCHED 2026-10-14 (indexed, in sitemap.xml, in the
-│                             hamburger menu on every page, between Our Story and What to Expect). Map = self-hosted Leaflet
-│                             (vendor/) + free OpenStreetMap tiles, data from data/our-work-map.json. Businesses show as
-│                             gold stars + a card list below the map.
-├── data/
-│   └── our-work-map.json  ← PUBLIC file (this repo is public on GitHub). Homes are nudged 160–400 m off the real address and
-│                             carry only town + service types; only Zach-approved businesses are named. NEVER hand-edit it and
-│                             NEVER commit raw addresses anywhere in this repo. Regenerate with the CRM script
-│                             `CRM/scripts/build-our-work-map.cjs` (preview, then `--write`), which audits the output for names,
-│                             streets, zips, emails and phones and refuses to write if it finds any. New business names go in
-│                             that script's APPROVED list, only with Zach's OK.
-├── vendor/                ← self-hosted third-party JS: leaflet-1.9.4/ (BSD-2) and leaflet.markercluster-1.5.3/ (MIT),
-│                             each with its LICENSE file. Self-hosted so no outside CDN can break or track the page.
-├── js/
-│   ├── back-to-top.js     ← shared "back to top" button, loaded with `defer` on every live page. Injects its own button + CSS,
-│   │                         shows after 600px of scroll, and parks above the floating CTA / sticky lp bar.
-│   ├── quote-form.js      ← THE lead form logic for all 29 pages with #leadForm (homepage, 6 services, 22 towns) since 2026-10-14:
-│   │                         step navigation, window questions, CRM POST, Meta Lead + Ads conversion, success/error. The
-│   │                         page's <form data-form-source="full_form|service_page|location_hub"> sets form_source. One file =
-│   │                         one point of failure: run node scripts/check-form-scripts.js after ANY edit (it now parses js/*.js).
-│   ├── window-guide.js    ← under the #win_count box: an always-visible one-line hint + a 44px "How do we count windows?" button that
-│   │                         opens a panel (tap ANYWHERE on it, or "Got it"/Escape, closes it; was a nested <details> that rage-clicked
-│   │                         in Clarity, 2026-11-30) (Zach 2026-11-03). Shows
-│   │                         images/how-to-count-windows.webp (34 KB copy of the CRM's texted guide picture), downloaded only
-│   │                         when opened. Loaded by quote-form.js (only on pages with #win_count) and directly by
-│   │                         lp/window-cleaning. The CRM also texts the same picture to every window lead (welcome text).
-│   ├── lazy-video.js      ← starts each <video data-src> only when it nears the screen (see Performance rules)
-│   └── analytics-config.js ← Microsoft Clarity (project zlifrawjen, since 2026-11-29; deferred, off on localhost; loaded by
-│                             every real page, so this is the one place to edit it) + GA4 events. Fires form_step_view (1-3),
-│                             form_submit_success, generate_lead, phone_click, text_click, email_click, quote_cta_click. Never touches Ads/Meta code.
-├── style.css              ← shared base stylesheet for all pages
-├── ccb-ui.css             ← the 2026-12-20 design layer, loads after style.css (see Design System)
-├── DESIGN.md               ← design-system reference (colors, fonts, brand voice/tone) — written for AI design tooling context, not a site page
-├── PRODUCT.md               ← product/brand brief (audience, positioning, "anti-references") — written for AI design tooling context, not a site page
-├── favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png,
-│   android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest   ← favicon/PWA icon set
-├── privacy-policy.html
-├── terms-and-conditions.html
-├── robots.txt
-├── sitemap.xml             ← GENERATED: run `node scripts/build-sitemap.js` after adding/removing pages (skips noindex + redirect stubs).
-├── llms.txt                ← plain-text summary for AI search tools (facts only). Review count = rounded "260+", refreshed monthly by the review script.
-├── _redirects              ← Cloudflare Pages 301 rules (old city URLs, Kenley, /index.html). GitHub Pages IGNORES it; active only
-│                             after a move to Cloudflare Pages.
-├── README.md               ← short how-to (sitemap, review count, form checker).
-├── google551afceabee48996.html   ← Google Search Console ownership-verification file. Must keep this exact filename; don't rename or delete it.
-├── docs/
-│   └── ad-tracking-setup.md   ← plain-English writeup for Nick on how gclid/UTM tracking works on the lp/ pages
-├── scripts/
-│   ├── check-form-scripts.js  ← the lead-form safety checker referenced throughout "Known Patterns & Gotchas" below (HTML + js/*.js)
-│   ├── build-sitemap.js       ← rebuilds sitemap.xml (no deps)
-│   └── update-review-count.js ← nightly Google review count update (GitHub Action .github/workflows/update-review-count.yml,
-│                                12:15 UTC). Reads the CRM's google_review_snapshots with the Supabase ANON key (secret
-│                                SUPABASE_REVIEW_KEY; needs CRM migration 163). NEVER the service_role key: this repo is public.
-│                                Nightly: every <span data-review-count> (exact number in page text). On the 1st of each month:
-│                                the rounded "260+" (down to the nearest 10) in titles, meta/og/twitter text and llms.txt
-│                                (Zach 2026-12-19: Google shows titles for weeks, so they never carry the exact count).
-│                                Write new titles/meta as "NNN+ five-star reviews" / "NNN+ Reviews" so the script finds them.
-├── services/               ← the 6 core service pages, linked from every page's nav
-│   ├── pressure-washing.html
-│   ├── soft-washing.html
-│   ├── surface-cleaning.html
-│   ├── roof-cleaning.html
-│   ├── gutter-cleaning.html
-│   └── window-cleaning.html   ← added 2026-09-20
-├── locations/              ← 22 town pages, all one template (`locations/{town}/index.html`) since 2026-10-14 — see "Location pages"
-│   ├── index.html           ← the "Service Areas" hub: one card per town (A-Z), one link each to /locations/{town}/
-│   └── [town]/
-├── lp/                      ← LIVE standalone paid-traffic landing pages (what Google/Meta ads actually point to)
-│   ├── pressure-washing/index.html   ← served at carolinacleaningboys.com/lp/pressure-washing
-│   ├── soft-washing/index.html
-│   ├── surface-cleaning/index.html
-│   ├── roof-washing/index.html
-│   ├── gutter-cleaning/index.html
-│   ├── brand-awareness/index.html
-│   ├── window-cleaning/index.html   ← added 2026-09-20
-│   └── quote/index.html   ← added 2026-11-28: ONE general page for ALL Meta ads (every service; Meta visitors usually want
-│                             several things cleaned). Unlike the other lp/ pages it uses the SHARED 3-step #leadForm copied
-│                             byte-for-byte from index.html (only data-form-source="landing_page" differs) + js/quote-form.js,
-│                             same head tracking/pixels as index.html. Logo-only header, no nav, no internal links, footer =
-│                             phone + Privacy/Terms only (no "My account", Zach's call). No prices. noindex, not in sitemap.
-│                             Sticky phone CTA hides while the form is on screen. Hero promises a reply within 12 hours.
-│                             Hero (Nick, 2026-11-30): home page look (see-through house photo img_10000.webp, two-tone brand in header,
-│                             blue pills); phones = heading + trust pills, THEN form, THEN video (video has order:3 because style.css
-│                             gives .hero-form-card order:2). .q-hero uses overflow:clip so the form's sticky Next bar works.
-│                             Hero = house wash time-lapse (images/landing/quote/hero-house-wash-timelapse.mp4, from Video Editing
-│                             gd_house2.MOV). All photos/clips in images/landing/quote/ come from Desktop/CarolinaCleaningBoys/Video
-│                             Editing (02-Projects/hype-reel-1/clips; sw* clips are HDR, tone-map to SDR). Service cards (Nick, 2026-11-29):
-│                             a Before photo that fades to the matching After photo on hover, or when centred on screen on phones; tap
-│                             toggles. NO card videos (too distracting); only the hero keeps a video. Roof card = one split photo (clean left, dirty right), no hover.
-│                             Before/afters (images/landing/quote/ba/) = slider that loops forward forever (copy of slide 1 at the
-│                             end + scrollend jump), auto 5 s. How-it-works = slim 3-step strip under the hero form (2026-11-29).
-│                             Copy says "within 12 hours" (never "usually"). One universal page for all Meta ads. No prices.
-│                             Phones: one card at a time shows After (thin strip at screen centre). Test the phone path
-│                             from a computer with ?ccbtouch=1. Replaced media always gets a NEW filename (-v2, -v3...): phones and
-│                             Cloudflare keep serving the cached old file under the same name.
-├── Landing Pages/           ← NOT live — do not confuse with lp/ above. This is the raw design-tool export (zip files + their unpacked
-│                               contents: Claude Design ".dc.html" files, image-slot.js, support.js, uploads/, screenshots/) that the
-│                               lp/ pages were originally built from. It's an archive/source folder, not deployed anywhere. To change
-│                               a live landing page, edit the matching file under lp/, not here.
-└── images/                 ← logos (.png) and photos (.webp)
-    ├── work/                 ← before/after job photos, organized by category (driveway-concrete/, gutter-cleaning/, homepage/,
-    │                            pressure-washing/, roof-washing/, soft-washing/) — used mainly by the lp/ pages
-    ├── landing/              ← per-service image sets specifically for the lp/ pages (pressure-washing/, soft-washing/, etc.)
-    └── locations/            ← one hero photo per town (e.g. greenville.webp). Has MORE towns than locations/ currently has pages for
-                                 (e.g. raleigh, garner, zebulon, wendell, wake forest, smithfield, clayton, rolesville) — looks like
-                                 images pre-staged for expansion towns that don't have a page yet. Don't assume every file here has a matching page.
-```
+- **`lp/` is LIVE, `Landing Pages/` is not.** `lp/<name>/index.html` are the paid-traffic pages the ads point to. `Landing Pages/` is the raw design-tool export they were built from: an archive, not deployed. To change a live landing page, edit the file under `lp/`.
+- **`what-to-expect.html`**: the CRM stores this exact URL as a setting and texts it after booking. Don't rename or move it without updating that setting. Its standing fees (moving, cancellation) and payment wording must stay in sync with the AI agent's knowledge base, or a customer gets two different answers. No percentages since 2026-10-27: cash, check, Zelle = lowest price; card, bank transfer, Venmo include processing.
+- **`our-story.html`** has dated copy: the founder bios say "master's expected spring 2027". Refresh after they graduate.
+- **`data/our-work-map.json`** is a PUBLIC file (this repo is public on GitHub). Homes are nudged 160-400 m off the real address and carry only town + service types; only Zach-approved businesses are named. NEVER hand-edit it and NEVER commit raw addresses anywhere in this repo. Regenerate with the CRM script `CRM/scripts/build-our-work-map.cjs` (preview, then `--write`), which audits the output and refuses to write if it finds names, streets, zips, emails or phones. New business names go in that script's APPROVED list, only with Zach's OK.
+- **`vendor/`** (Leaflet) is self-hosted on purpose, so no outside CDN can break or track the page. Keep the LICENSE files.
+- **`js/quote-form.js`** is THE lead form logic for every page with `#leadForm`. The page's `<form data-form-source="...">` sets `form_source`. One file = one point of failure: see the first gotcha below.
+- **`js/window-guide.js`** shows `images/how-to-count-windows.webp`, a copy of the CRM's window guide picture. Keep the two the same.
+- **`js/analytics-config.js`** is the one place to edit Microsoft Clarity (project zlifrawjen) and the GA4 events. It never touches Ads or Meta code.
+- **`sitemap.xml` is GENERATED**: run `node scripts/build-sitemap.js` after adding or removing pages.
+- **`scripts/update-review-count.js`** runs nightly (GitHub Action, 12:15 UTC) and updates every `<span data-review-count>` with the exact number. On the 1st of each month it refreshes the rounded "260+" style count in titles, meta text and `llms.txt` (Zach: Google shows titles for weeks, so they never carry the exact count). Write new titles and meta as "NNN+ five-star reviews" / "NNN+ Reviews" so the script finds them. It reads the CRM with the Supabase ANON key (secret `SUPABASE_REVIEW_KEY`; needs CRM migration 163). NEVER the service_role key: this repo is public.
+- **`_redirects`** holds Cloudflare Pages 301 rules. GitHub Pages IGNORES it; it only works after a move to Cloudflare Pages.
+- **`google551afceabee48996.html`** is the Search Console ownership file. Keep the exact filename.
+- **`DESIGN.md` / `PRODUCT.md`** are design and brand briefs for AI design tools, not site pages.
+- **`lp/quote/`** (2026-11-28) is the ONE general page for all Meta ads. It uses the shared 3-step `#leadForm` copied byte-for-byte from `index.html` (only `data-form-source="landing_page"` differs). Decisions to keep: logo-only header, no nav, no internal links, no "My account" in the footer (Zach's call); no prices; copy says "within 12 hours" (never "usually"); no card videos, only the hero has a video (Nick: too distracting); `.q-hero` uses `overflow:clip` so the form's sticky Next bar works. Test the phone path from a computer with `?ccbtouch=1`. Replaced media always gets a NEW filename (`-v2`, `-v3`...): phones and Cloudflare keep serving the cached old file under the same name. The `sw*` source clips are HDR: tone-map to SDR.
 
 ## Design System
 
@@ -140,117 +31,16 @@ Last verified against the actual files on disk on 2026-10-14. If you're reading 
 
 **Trap:** `style.css` styles the quote form with `#leadForm ...`, so overrides in `ccb-ui.css` need `#leadForm` too.
 
-**Key CSS classes in style.css:**
-- `.container` — max-width centered wrapper
-- `.header` / `.nav` — sticky top nav bar
-- `.sidebar` / `.sidebar-overlay` — hamburger slide-out nav
-- `.hero` — homepage hero (full-bleed background image)
-- `.service-hero` — service page hero (gradient + animated text)
-- `.footer` / `.footer-content` / `.footer-bottom` — footer layout
-- `.btn .btn-primary` / `.btn-secondary` — CTA buttons
-- `.nav-cta .nav-cta-upgraded` — orange FREE Quote button in nav
-- `.floating-cta` — fixed bottom-right quote button (service pages)
-- `.animate-on-scroll` — fade-in on scroll (IntersectionObserver)
+## Shared page parts (head, nav, footer)
 
-## Standard Page Head
+There is no template system. For a new page, copy the head, nav, sidebar script and footer from a live page at the same folder depth. Never write them from memory or from an old copy.
 
-Every page includes:
-```html
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17822819353"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17822819353');</script>
-<link rel="icon" type="image/x-icon" href="../favicon.ico">   <!-- or "favicon.ico" from root -->
-<link rel="stylesheet" href="../style.css">                    <!-- or "style.css" from root -->
-<!-- fonts: copy the Plus Jakarta Sans + Inter lines from index.html -->
-<link rel="stylesheet" href="/ccb-ui.css?v=3">                 <!-- always last -->
-```
-
-## Standard Nav
-
-Since 2026-12-20 every page has the same floating header (`.header` with the mega menu) plus the hamburger `.sidebar`. **Copy both from a live page of the same type** (`index.html`, `services/pressure-washing.html`, `locations/winterville/index.html`); only the quote link target differs (`#estimate-form`, `#hero-quote-form` or `/#estimate-form`). No emoji in menus. Every page ends with `<script src="/js/site-ui.js?v=1" defer></script>`.
 
 **"My account" link (added 2026-10-20) - every live page has it; copy it onto any new page.** Target `https://pressure-wash-crm.vercel.app/account` (the CRM's public customer account page).
 - Header: `<a href="https://pressure-wash-crm.vercel.app/account" class="nav-account">My account</a>` as the FIRST child of `.nav-contact` (plain text, not a button; `.nav-account` CSS is at the end of style.css and hides it at <=860px). The Service Areas hub (`locations/index.html`) wraps it and its quote button in a `.nav-contact` div.
 - Hamburger: `<a href="...account" class="sidebar-link">My account</a>` right after the What to Expect link (no emoji).
 - Footer: appended to the Privacy | Terms | ... row in `.footer-bottom` as `&nbsp;|&nbsp; <a ... class="footer-link">My account</a>`; town pages (no link row) get it as its own `<p>` after the copyright line.
 - lp/ pages (no hamburger): small underlined `.lp-account` link under the service-area line in the header, and `&middot; My account` after Privacy Policy in the lp footer.
-
-**Required sidebar JS** (include at bottom of every page):
-```html
-<script>
-    function toggleSidebar() {
-        document.getElementById('sidebar').classList.toggle('active');
-        document.getElementById('sidebarOverlay').classList.toggle('active');
-        document.body.style.overflow = document.getElementById('sidebar').classList.contains('active') ? 'hidden' : '';
-    }
-    function closeSidebar() {
-        document.getElementById('sidebar').classList.remove('active');
-        document.getElementById('sidebarOverlay').classList.remove('active');
-        document.body.style.overflow = '';
-    }
-</script>
-```
-
-## Standard Footer
-
-Service pages (`services/`) use relative `../` paths. Root pages use direct paths.
-
-```html
-<footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <a href="../index.html" class="footer-logo">
-                    <img src="../images/logo-256-white.png" alt="Carolina Cleaning Boys Logo" class="footer-logo-img" style="height:100px!important;width:100px!important;max-width:none!important;object-fit:contain!important;display:block!important;">
-                </a>
-                <p class="footer-desc">Professional pressure washing, soft-washing, and exterior cleaning services. Proudly student-owned and operated by ECU students. "Turning Dirt into Degrees"</p>
-                <div class="footer-social">
-                    <a href="https://www.facebook.com/profile.php?id=61558735994193" target="_blank" rel="noopener noreferrer"><!-- FB SVG --></a>
-                </div>
-            </div>
-            <div class="footer-contact">
-                <h3>Contact Us</h3>
-                <address>
-                    <p>📍 Greenville, North Carolina</p>
-                    <p><a href="tel:252-359-0002" class="footer-link">📞 252-359-0002</a></p>
-                    <p><a href="mailto:carolinacleaningboys@gmail.com" class="footer-link">✉️ carolinacleaningboys@gmail.com</a></p>
-                </address>
-            </div>
-            <div class="footer-services">
-                <h3>Services</h3>
-                <ul>
-                    <li><a href="pressure-washing.html" class="footer-link">Pressure Washing</a></li>
-                    <li><a href="soft-washing.html" class="footer-link">Soft-Washing</a></li>
-                    <li><a href="surface-cleaning.html" class="footer-link">Surface Cleaning</a></li>
-                    <li><a href="roof-cleaning.html" class="footer-link">Roof Cleaning</a></li>
-                    <li><a href="gutter-cleaning.html" class="footer-link">Gutter Cleaning</a></li>
-                </ul>
-            </div>
-        </div>
-        </div>
-        <div class="footer-partners">
-            <span class="footer-partners-label">Partners</span>
-            <a href="https://campuscribsrentals.com" target="_blank" rel="noopener noreferrer" class="footer-partner-badge">
-                <img src="../images/campus-cribs-logo.png" alt="Campus Cribs Rentals" class="footer-partner-logo" style="height:30px;width:auto;max-height:30px;object-fit:contain;display:block;">
-                <span class="footer-partner-name">Campus Cribs Rentals</span>
-            </a>
-            <a href="https://www.justiceleadership.com/" target="_blank" rel="noopener noreferrer" class="footer-partner-badge">
-                <img src="../images/justice-leadership-logo.png" alt="Justice Leadership" class="footer-partner-logo" style="height:30px;width:auto;max-height:30px;object-fit:contain;display:block;">
-                <span class="footer-partner-name">Justice Leadership</span>
-            </a>
-            <a href="https://radiateprints.com/" target="_blank" rel="noopener noreferrer" class="footer-partner-badge">
-                <img src="../images/radiate-prints-logo.png" alt="Radiate Prints &amp; Promo" class="footer-partner-logo" style="height:30px;width:auto;max-height:30px;object-fit:contain;display:block;background:#fff;padding:3px;border-radius:4px;">
-                <span class="footer-partner-name">Radiate Prints &amp; Promo</span>
-            </a>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Carolina Cleaning Boys. All rights reserved.</p>
-            <p><a href="../privacy-policy.html" class="footer-link">Privacy Policy</a> &nbsp;|&nbsp; <a href="../terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a></p>
-        </div>
-    </div>
-</footer>
-```
-
-**Note:** Root pages (`index.html`, `privacy-policy.html`, `terms-and-conditions.html`) use `images/` (no `../`). Service pages use `../images/`. Location pages use `../../images/`.
 
 ## Business Info
 
@@ -267,7 +57,7 @@ Service pages (`services/`) use relative `../` paths. Root pages use direct path
 
 **Since 2026-10-14 this code lives in ONE shared file, `js/quote-form.js`, loaded by all 29 form pages, so a syntax error there kills every form on the site at once. The checker parses it too.** The script holding `submitForm` posts leads directly to the CRM (`https://pressure-wash-crm.vercel.app/api/leads/web`, normal CORS `fetch()`, real success/error JSON is read — see `ccbSendLead`/`ccbShowSuccess`/`ccbShowError`), and fires the Meta Pixel + Google Ads conversions **only after a confirmed success**. If that script has *any* syntax error, the whole block fails to load, `submitForm` never exists, and the Submit button silently does nothing: **no lead reaches the CRM, no Gmail, no conversions — all at once, with no visible error.** This has broken real lead capture at least three times (2026-06-05, 2026-07-08, and 14 location pages + soft-washing found 2026-07-12), plus a separate file-truncation incident on 2026-07-12 that left `index.html` missing its closing `</script></body></html>` in production for over a month (fixed 2026-07-16 alongside the Apps-Script-to-CRM switch).
 
-**As of 2026-07-16, `index.html` (the homepage form) was switched off the old Google Apps Script / Sheet flow onto this direct CRM POST** (Phase 1 of a planned site-wide switch — other pages may still reference the old flow until migrated). Its payload shape is NOT identical to the `lp/` pages documented below: it sends `street_address` (not `address`), `services` as a comma-joined string (not `service_type`), a nested `attribution` object (not flat UTM/click-ID fields), and no `zip`/`message` fields (uses `additional_info` instead). The CRM's `/api/leads/web` route must accept both shapes — confirm this on the CRM side (`CRM/src/app/api/leads/web/route.ts`) before/after this kind of migration, since a schema mismatch there would now surface as an honest "Something went wrong" error to real customers instead of a silent Apps Script failure.
+**Two payload shapes.** The shared form (`js/quote-form.js`) sends `street_address` (not `address`), `services` as a comma-joined string (not `service_type`), a nested `attribution` object (not flat UTM/click-ID fields) and `additional_info` (no `zip`/`message`). The `lp/` pages send the flat shape described under "Landing Pages". The CRM route (`CRM/src/app/api/leads/web/route.ts`) must accept both: a mismatch shows real customers "Something went wrong".
 
 Two failure modes seen so far:
 1. **Smart/curly quotes** (`‘ ’ “ ”`) replacing straight quotes (`'` `"`) as string delimiters — happens automatically when code is pasted through Word, Google Docs, a chat window, or some AI tools. Curly quotes are invalid JS delimiters. (Curly quotes *inside* a string, e.g. `'We'll be in touch'`, are harmless — only delimiters break it.)
@@ -280,9 +70,6 @@ Two failure modes seen so far:
 
 After ANY edit to a form or its script, run `node scripts/check-form-scripts.js` and confirm it prints `OK`.
 
-**Service page `<style>` bug (already fixed in surface-cleaning, roof-cleaning, gutter-cleaning):**
-These pages had the `</style>` tag closing the style block after the SEO fix CSS, leaving the FAQ accordion CSS rendered as raw text on the page. The fix is to keep the `</style>` after the FAQ CSS, not before it.
-
 **Reviews (updated 2026-10-13):**
 - The homepage carousel (`index.html` `.reviews-carousel`) holds 50 real Google reviews, newest first, copied verbatim from Zach's Google Takeout export (first name + last initial). The carousel arrows loop at both ends (`ccbCarouselStep`).
 - **Never use reviews from family members or our own team** (e.g. Nick W., Marion D.). They were removed sitewide on 2026-10-13: homepage cards, homepage JSON-LD review list, three lp/ pages, and four location pages. When adding reviews, check the reviewer isn't a Willer, Dewar, or crew member.
@@ -290,16 +77,6 @@ These pages had the `</style>` tag closing the style block after the SEO fix CSS
 
 **Cloudflare email obfuscation:**
 Email addresses in deployed HTML are replaced with Cloudflare-obfuscated spans. Write plain `mailto:` links in source — Cloudflare handles obfuscation on the CDN side.
-
-**Logo files:**
-- `images/logo-256.png` — colored logo on transparent bg, used in **nav** (120px wide)
-- `images/logo-256-white.png` — white logo on transparent bg, used in **footer** (100px, needs `!important` overrides)
-- `images/logo-512.png` — colored, used for PWA/site manifest icons
-- `images/logo-1200.png` — colored, used for OG/social meta images (1200×629)
-- `images/logo-1236.png` — high-res colored version (1236×1077)
-- `images/campus-cribs-logo.png` — Campus Cribs Rentals partner logo (footer)
-- `images/justice-leadership-logo.png` — Justice Leadership partner logo, white on transparent (footer)
-- `images/radiate-prints-logo.png` — Radiate Prints & Promo partner logo (footer; full-color with black text, needs white background chip on dark footer)
 
 **Path conventions:**
 - Pages in `services/` reference root assets with `../` (e.g., `../style.css`, `../images/logo-256.png`)
@@ -357,13 +134,6 @@ Towns like Clayton, Garner, Raleigh, Rolesville, Wake Forest, Wendell, and Zebul
 - Footer links use `#c4e0f2` (WCAG AA contrast, even inside the 0.85-opacity footer). Don't revert to the darker blue.
 - **The Meta Pixel is deferred** (2026-10-16, Zach approved): the snippet on every page loads fbevents.js on the first scroll/tap/key press or 3s after page load. fbq still queues init/PageView/Lead immediately, so events aren't lost. Keep this when adding pages (copy the snippet from an existing page). Homepage median 77 -> 91. Headless/automated browsers never send Meta events, so test the fbq queue, not network requests.
 - **Meta "Lead" = a successful form submit ONLY, always with the shared `eventID`** (sha256 of email, else digits-only phone; the CRM's server event uses the same id). Phone/CTA taps send Meta **`Contact`** (brand-awareness LP, changed 2026-10-28): a Lead with no eventID can never be deduplicated and inflated Meta's Lead count. Meta also has a "Business connected" web-only Conversions API (Nick, 2026-05-31) that mirrors every pixel event server-side, so Events Manager's raw "server" count ≈ browser + CRM; that is expected. To compare against reality, use the CRM's `rate_limits` keys `leads_web:ip:1h:*` (one hit per real form POST).
-
-**FAQ accordion JS** (used in service pages):
-```js
-function toggleFaq(btn) {
-    btn.parentElement.classList.toggle('active');
-}
-```
 
 ## Landing Pages (`lp/`)
 
