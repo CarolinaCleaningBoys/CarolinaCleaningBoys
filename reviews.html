@@ -93,37 +93,8 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1251424400160038&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<script>
-(function() {
-    try {
-        var params = ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
-        var qs = new URLSearchParams(window.location.search);
-        var hasParams = false;
-        for (var i = 0; i < params.length; i++) {
-            if (qs.get(params[i])) { hasParams = true; break; }
-        }
-        var bundle = { landing_page: window.location.href, referrer: document.referrer };
-        for (var j = 0; j < params.length; j++) {
-            var val = qs.get(params[j]);
-            if (val) { bundle[params[j]] = val; }
-        }
-        if (!bundle.gclid) {
-            var cookieMatch = document.cookie.match(/(?:^|;\s*)_gcl_aw=([^;]+)/);
-            if (cookieMatch) {
-                var parts = cookieMatch[1].split('.');
-                if (parts.length >= 3) {
-                    bundle.gclid = parts.slice(2).join('.');
-                    hasParams = true;
-                }
-            }
-        }
-        if (hasParams) {
-            bundle.captured_at = Date.now(); localStorage.setItem('ccb_attribution', JSON.stringify(bundle));
-        }
-    } catch(e) {}
-})();
-</script>
 <link rel="stylesheet" href="/ccb-ui.css?v=3">
+<script src="/js/attribution.js" defer></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>

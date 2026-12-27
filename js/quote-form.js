@@ -476,6 +476,9 @@ function ccbShowError(form, btn, originalBtnLabel) {
 }
 
 function ccbGetAttribution() {
+    // js/attribution.js re-reads the address and returns the newest ad click. The line below it is the
+    // fallback for a page where that file did not load.
+    try { if (window.ccbAttribution) { var _t = window.ccbAttribution.forForm(); if (_t && _t.landing_page) return _t; } } catch (_e0) {}
     try { return (function(){try{var _a=JSON.parse(localStorage.getItem('ccb_attribution'))||{};if(!_a.captured_at||(Date.now()-_a.captured_at)>7776000000){return {};}return _a;}catch(_e){return {};}})() || {}; } catch(e) { return {}; }
 }
 

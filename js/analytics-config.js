@@ -42,7 +42,7 @@
 
 /*
  * First page of the visit, for visitors who did NOT come from an ad (2026-12-15).
- * ccb_attribution (the script in each page's <head>) is only saved when the address has an ad click ID or utm_,
+ * ccb_attribution (js/attribution.js) is only saved when the address has an ad click ID or utm_,
  * so free Google visitors reached the CRM with no landing page. js/quote-form.js uses this as the fallback.
  * Kept 30 days; the first page wins. It never overrides an ad click.
  */

@@ -205,6 +205,7 @@ textarea.lp-field{resize:vertical}
 /* side padding: the "padding:Npx 0" rules above wiped out .wrap's 24px gutters, so text touched the screen edge on phones */
 .lp-header-inner,.lp-hero-inner,.lp-trust-inner{padding-left:24px;padding-right:24px}
 </style>
+<script src="/js/attribution.js" defer></script>
 </head>
 <body>
 
@@ -462,61 +463,6 @@ textarea.lp-field{resize:vertical}
 </div>
 
 <script>
-(function () {
-  try {
-    var params = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','gbraid','wbraid','oppref'];
-    var qs = new URLSearchParams(window.location.search);
-    var bundle = {};
-    var hasParams = false;
-    for (var i = 0; i < params.length; i++) {
-      var val = qs.get(params[i]);
-      if (val) { bundle[params[i]] = val; hasParams = true; }
-    }
-    // _gcl_aw cookie fallback: recover gclid when the URL param was lost
-    if (!bundle.gclid) {
-      var cookieMatch = document.cookie.match(/(?:^|;\s*)_gcl_aw=([^;]+)/);
-      if (cookieMatch) {
-        var parts = cookieMatch[1].split('.');
-        if (parts.length >= 3) { bundle.gclid = parts.slice(2).join('.'); hasParams = true; }
-      }
-    }
-    // __oppref cookie fallback: OpenAI appends this click ID to every ad
-    // landing URL and its SDK mirrors it into a first-party cookie (~30d).
-    if (!bundle.oppref) {
-      var opprefMatch = document.cookie.match(/(?:^|;\s*)__oppref=([^;]+)/);
-      if (opprefMatch) { bundle.oppref = decodeURIComponent(opprefMatch[1]); hasParams = true; }
-    }
-    // Fall back to attribution already captured on another CCB page this visit
-    try {
-      var stored = JSON.parse(localStorage.getItem('ccb_attribution') || '{}');
-      if (stored && stored.captured_at && (Date.now() - stored.captured_at) < 7776000000) {
-        for (var j = 0; j < params.length; j++) {
-          if (!bundle[params[j]] && stored[params[j]]) bundle[params[j]] = stored[params[j]];
-        }
-      }
-    } catch (e2) {}
-
-    for (var k = 0; k < params.length; k++) {
-      var name = params[k];
-      var el = document.getElementById(name);
-      if (el && bundle[name]) el.value = bundle[name];
-    }
-
-    // Landing page is known on every visit, even with no ad params — always record it
-    var lpEl = document.getElementById('landing_page');
-    if (lpEl) lpEl.value = window.location.href;
-
-    if (hasParams) {
-      bundle.landing_page = window.location.href;
-      bundle.referrer = document.referrer;
-      bundle.captured_at = Date.now();
-      localStorage.setItem('ccb_attribution', JSON.stringify(bundle));
-    }
-  } catch (e) {}
-})();
-</script>
-
-<script>
 // atButton = a failed send: show it right above the button just tapped. Otherwise it sits above the form.
 function ccbShowError(msg, atButton) {
   var btn = document.getElementById('submitBtn');
@@ -638,6 +584,9 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
     if (el.type === 'checkbox') return el.checked;
     return el.value;
   }
+
+  // Read the ad click again now (js/attribution.js), in case the browser blocked saving it.
+  try { if (window.ccbAttribution) window.ccbAttribution.fillInputs(); } catch (eA) { /* never block the form */ }
 
   var payload = {
     first_name: val('first_name'),

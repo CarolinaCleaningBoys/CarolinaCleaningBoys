@@ -266,61 +266,8 @@ oaiq('init', {
 } catch (e) { console.error('[CCB] OpenAI pixel init failed:', e); }
 </script>
 <!-- End OpenAI Ads Pixel -->
-<script>
-(function() {
-    var params = ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content','oppref'];
-    var existing = localStorage.getItem('ccb_attribution');
-    var qs = new URLSearchParams(window.location.search);
-    var hasParams = false;
-    for (var i = 0; i < params.length; i++) {
-        if (qs.get(params[i])) { hasParams = true; break; }
-    }
-    var urlHasParams = hasParams;
-    if (true) {
-        var bundle = { landing_page: window.location.href, referrer: document.referrer };
-        for (var j = 0; j < params.length; j++) {
-            var val = qs.get(params[j]);
-            if (val) { bundle[params[j]] = val; }
-        }
-        if (!bundle.gclid) {
-            var cookieMatch = document.cookie.match(/(?:^|;\s*)_gcl_aw=([^;]+)/);
-            if (cookieMatch) {
-                var parts = cookieMatch[1].split('.');
-                if (parts.length >= 3) {
-                    bundle.gclid = parts.slice(2).join('.');
-                    hasParams = true;
-                }
-            }
-        }
-        // __oppref cookie fallback: OpenAI appends this click ID to every ad
-        // landing URL and its SDK mirrors it into a first-party cookie (~30d).
-        if (!bundle.oppref) {
-            var opprefMatch = document.cookie.match(/(?:^|;\s*)__oppref=([^;]+)/);
-            if (opprefMatch) {
-                bundle.oppref = decodeURIComponent(opprefMatch[1]);
-                hasParams = true;
-            }
-        }
-        // No ad params on this URL means this is a later pageview in the same
-        // visit, not a new click. Keep what the original click recorded rather
-        // than overwriting it with a cookie-only bundle that lost every utm_*.
-        if (!urlHasParams) {
-            try {
-                var prior = JSON.parse(localStorage.getItem('ccb_attribution') || '{}');
-                if (prior && prior.captured_at && (Date.now() - prior.captured_at) < 7776000000) {
-                    for (var m2 = 0; m2 < params.length; m2++) {
-                        if (!bundle[params[m2]] && prior[params[m2]]) { bundle[params[m2]] = prior[params[m2]]; }
-                    }
-                }
-            } catch (e3) {}
-        }
-        if (hasParams) {
-            bundle.captured_at = Date.now(); localStorage.setItem('ccb_attribution', JSON.stringify(bundle));
-        }
-    }
-})();
-</script>
 <link rel="stylesheet" href="/ccb-ui.css?v=3">
+<script src="/js/attribution.js" defer></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
