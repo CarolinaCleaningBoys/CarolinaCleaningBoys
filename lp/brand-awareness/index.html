@@ -808,14 +808,15 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
 </script>
 
 <script>
-// Secondary conversion: any remaining tel: call links (header phone, "call us"
-// links, sticky call icon) fire the Google Ads conversion and a Meta "Contact"
-// event on click, separate from the form submit handled above.
+// Tapping a tel: call link (header phone, "call us" links, sticky call icon)
+// sends a Meta "Contact" event, separate from the form submit handled above.
+// Google gets NO conversion here (removed 2026-12-28): it used to send the $150
+// form-lead conversion, so every call tap counted as a form lead in Google Ads.
 // Meta gets Contact, NOT Lead (2026-10-28, Zach): a tap has no form data, so it
 // can't carry the shared eventID and could never be deduplicated, which
 // inflated Meta's Lead count. Lead is reserved for real form submissions.
 (function () {
-  function fireCtaConversion() {
+  function sendCallTap() {
     try {
       if (typeof fbq === 'function') {
         fbq('track', 'Contact');
@@ -823,19 +824,11 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
         console.warn('[CCB] Meta pixel unavailable, Contact event not sent.');
       }
     } catch (err) { console.error('[CCB] Meta Contact tracking failed:', err); }
-
-    try {
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', { send_to: 'AW-17822819353/JIJRCJvpxuwbEJnIyrJC', value: 150.0, currency: 'USD' });
-      } else {
-        console.warn('[CCB] gtag unavailable, Google Ads conversion not sent.');
-      }
-    } catch (err) { console.error('[CCB] Google Ads conversion failed:', err); }
   }
 
   var ctas = document.querySelectorAll('.js-cta');
   for (var i = 0; i < ctas.length; i++) {
-    ctas[i].addEventListener('click', fireCtaConversion);
+    ctas[i].addEventListener('click', sendCallTap);
   }
 })();
 </script>
