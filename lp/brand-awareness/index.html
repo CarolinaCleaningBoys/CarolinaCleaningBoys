@@ -759,7 +759,7 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
 <script>
 // Tapping a tel: call link (header phone, "call us" links, sticky call icon)
 // sends a Meta "Contact" event, separate from the form submit handled above.
-// Google gets NO conversion here (removed 2026-12-26): it used to send the $150
+// Google gets NO conversion here (removed 2026-12-28): it used to send the $150
 // form-lead conversion, so every call tap counted as a form lead in Google Ads.
 // Meta gets Contact, NOT Lead (2026-10-28, Zach): a tap has no form data, so it
 // can't carry the shared eventID and could never be deduplicated, which
