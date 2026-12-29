@@ -507,7 +507,7 @@ function ccbFireConversionTracking(phone, email, openaiEventId) {
   // Google Ads conversion. Also isolated.
   try {
     if (typeof gtag === 'function') {
-      gtag('event', 'conversion', { send_to: 'AW-17822819353/JIJRCJvpxuwbEJnIyrJC', value: 150.0, currency: 'USD' });
+      gtag('event', 'conversion', Object.assign({ send_to: 'AW-17822819353/JIJRCJvpxuwbEJnIyrJC', value: 150.0, currency: 'USD' }, openaiEventId ? { transaction_id: openaiEventId } : {}));
     } else {
       console.warn('[CCB] gtag unavailable, Google Ads conversion not sent.');
     }
