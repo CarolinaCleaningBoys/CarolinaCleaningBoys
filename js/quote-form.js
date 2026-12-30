@@ -268,7 +268,34 @@ function ccbCountLine(checkboxId, countId, label, unit, suffix) {
     return label + ': yes' + suffixPart;
 }
 
+// Screens (Zach 2026-12-30): how many they have, then whether to clean none, all or some. Every part is optional.
+// The CRM's window draft reads this line, so change the wording there first (CRM src/lib/quote-drafts/windows-draft.ts).
+function ccbWholeNumber(id) {
+    var el = document.getElementById(id);
+    var raw = el ? (el.value || '').trim() : '';
+    var n = raw === '' ? NaN : Math.floor(Number(raw));
+    return n >= 0 ? n : null;
+}
+
+function ccbScreensLine() {
+    var have = ccbWholeNumber('win_screens_have');
+    if (have === null) return '';
+    if (have === 0) return 'Screens: none';
+    var line = 'Screens: ' + have;
+    var cleanEl = document.getElementById('win_screens_clean');
+    var want = cleanEl ? cleanEl.value : 'no';
+    if (want === 'all') return line + ' - clean them';
+    if (want !== 'some') return line;
+    var some = ccbWholeNumber('win_screens_some');
+    if (some === null) return line + ' - clean some';
+    if (some === 0) return line;
+    return line + (some >= have ? ' - clean them' : ' - clean ' + some);
+}
+
 function ccbComposeWindowDetails() {
+    var panel = document.getElementById('windowDetailsPanel');
+    if (panel && panel.style.display === 'none') return ''; // Windows was unticked: don't send its old answers
+
     var lines = [];
 
     var winCountEl = document.getElementById('win_count');
@@ -283,7 +310,7 @@ function ccbComposeWindowDetails() {
         lines.push('Windows: ' + inoutLabel);
     }
 
-    var screens = ccbCountLine('win_screens', 'win_screens_count', 'Screens', '', ' - clean them');
+    var screens = ccbScreensLine();
     if (screens) lines.push(screens);
 
     var stormEl = document.getElementById('win_storm');
@@ -351,11 +378,38 @@ function ccbComposeAdditionalInfo(typedValue) {
         cb.addEventListener('change', sync);
         sync();
     }
-    wireCount('win_screens', 'win_screens_wrap');
     wireCount('win_deep_track', 'win_deep_track_wrap');
     wireCount('win_hard_water', 'win_hard_water_wrap');
     wireCount('win_overspray', 'win_overspray_wrap');
     wireCount('win_hard_reach', 'win_hard_reach_wrap');
+})();
+
+// Show each screens question only when it applies. A hidden one is emptied, so an old answer is never sent.
+(function () {
+    var have = document.getElementById('win_screens_have');
+    var clean = document.getElementById('win_screens_clean');
+    var some = document.getElementById('win_screens_some');
+    var cleanWrap = document.getElementById('win_screens_clean_wrap');
+    var someWrap = document.getElementById('win_screens_some_wrap');
+    var note = document.getElementById('win_screens_note');
+    if (!have || !clean || !some || !cleanWrap || !someWrap || !note) return;
+    function sync() {
+        var count = ccbWholeNumber('win_screens_have');
+        var hasScreens = count > 0;
+        // Wait until they leave the box before emptying: retyping 12 as 15 passes through blank.
+        if (!hasScreens && document.activeElement !== have) clean.value = 'no';
+        var wantsSome = hasScreens && clean.value === 'some';
+        if (clean.value !== 'some') some.value = '';
+        cleanWrap.style.display = hasScreens ? '' : 'none';
+        someWrap.style.display = wantsSome ? '' : 'none';
+        var tooMany = wantsSome && ccbWholeNumber('win_screens_some') > count;
+        note.textContent = tooMany ? 'You have ' + count + ', so we\'ll put down all of them.' : '';
+    }
+    have.addEventListener('input', sync);
+    have.addEventListener('blur', sync);
+    clean.addEventListener('change', sync);
+    some.addEventListener('input', sync);
+    sync();
 })();
 
 function ccbNewEventId() {

@@ -69,7 +69,7 @@ Two failure modes seen so far:
 - `.githooks/pre-commit` — runs the checker on staged HTML and blocks the commit if anything is broken. **Activate once per clone:** `git config core.hooksPath .githooks`.
 - `.github/workflows/check-forms.yml` — runs the checker on every push/PR, so a broken form is caught before Cloudflare deploys it.
 
-After ANY edit to a form or its script, run `node scripts/check-form-scripts.js` and confirm it prints `OK`. After an edit to `js/attribution.js`, `js/quote-form.js`, an `lp/` form or a redirect page, also run `node scripts/test-attribution.js` (offline ad-click journeys, prints the payloads).
+After ANY edit to a form or its script, run `node scripts/check-form-scripts.js` and confirm it prints `OK`. If `js/quote-form.js` changed, bump its `?v=` on every page (browsers keep the old file for hours). After an edit to `js/attribution.js`, `js/quote-form.js`, an `lp/` form or a redirect page, also run `node scripts/test-attribution.js` (offline ad-click journeys, prints the payloads).
 
 **Reviews (updated 2026-10-13):**
 - The homepage carousel (`index.html` `.reviews-carousel`) holds 50 real Google reviews, newest first, copied verbatim from Zach's Google Takeout export (first name + last initial). The carousel arrows loop at both ends (`ccbCarouselStep`).
